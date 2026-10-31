@@ -9,7 +9,7 @@ Every picture we need, with its prompt **already put together**. No assembling n
 1. **Find the next picture.** Start at the top and go in order: ⭐ MVP first, then ➕ Optional.
 2. **Set up your AI tool** using the little table above each prompt:
    - 📎 **Upload**: attach the reference picture(s) listed, if your tool allows it.
-   - 📐 **Shape**: pick this shape or aspect ratio.
+   - 📐 **Shape**: the prompt already asks for this shape. If your tool also has a shape or aspect-ratio setting, pick it there too, just to be safe.
 3. **Copy the whole grey box** (there's a copy button in its top-right corner on GitHub) and paste it into the AI tool.
 4. **Make 3–4 versions.** Put them all in `art/drafts/`.
 5. **Pick the best**, check it against the list at the end of ART_GUIDE.md, and save it exactly where **💾 Save as** says.
@@ -38,7 +38,7 @@ Every picture we need, with its prompt **already put together**. No assembling n
 
 | 📎 Upload | 📐 Shape | 💾 Save as |
 |---|---|---|
-| `art/reference/ref_rowan.png` | Portrait 4:5 (or 2:3) | `art/characters/r01_rowan_select.png` |
+| `art/reference/ref_rowan.png` | Portrait 2:3 | `art/characters/r01_rowan_select.png` |
 
 ```text
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
@@ -50,6 +50,7 @@ COMPOSITION (match the reference image): Rowan, waist-up, in the left and center
 A white-tailed deer doe is clearly visible beside her.
 
 FORMAT: a tall storybook panel showing ONE girl with her animal, painted with soft, ragged watercolor edges that fade into cream paper, like the reference image. No name, no words.
+IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -66,6 +67,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 ROWAN (match the reference image exactly): a 13-year-old girl with long wavy chestnut-brown hair worn half-up, half-down with thin braids, fair skin with light freckles, soft hazel-green eyes and a gentle, watchful expression. She wears a sage-green hooded shawl with leaf embroidery on the sleeve over a cream linen blouse, brown leather straps and a belt with small pouches, olive trousers and brown boots, and a round brass pendant engraved with deer antlers. Body language: still and careful, leaning slightly forward, head tilted as if listening, hands close to her body. In this picture: standing still and at ease, slightly turned, one hand holding her pendant, head tilted as if listening to something far away.
 
 FORMAT: full body, standing of ONE character in her own typical pose and body language, facing slightly to the left, on a plain flat cream background with nothing else, so it can be cut out easily.
+IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -82,6 +84,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 ROWAN (match the reference image exactly): a 13-year-old girl with long wavy chestnut-brown hair worn half-up, half-down with thin braids, fair skin with light freckles, soft hazel-green eyes and a gentle, watchful expression. She wears a sage-green hooded shawl with leaf embroidery on the sleeve over a cream linen blouse, brown leather straps and a belt with small pouches, olive trousers and brown boots, and a round brass pendant engraved with deer antlers. Body language: still and careful, leaning slightly forward, head tilted as if listening, hands close to her body. In this picture: shown head and shoulders in four different expressions.
 
 FORMAT: a 2-by-2 grid of the SAME character's head and shoulders, same outfit and same angle in every square, showing four expressions: top-left neutral (soft, listening), top-right happy (shy, gentle smile), bottom-left worried (eyes wide, hand at her pendant), bottom-right determined (quiet, firm gaze). Plain cream background.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -92,7 +95,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 
 | 📎 Upload | 📐 Shape | 💾 Save as |
 |---|---|---|
-| `art/reference/ref_morgan.png` | Portrait 4:5 (or 2:3) | `art/characters/m01_morgan_select.png` |
+| `art/reference/ref_morgan.png` | Portrait 2:3 | `art/characters/m01_morgan_select.png` |
 
 ```text
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
@@ -104,6 +107,7 @@ COMPOSITION (match the reference image): Morgan, waist-up, center-right, standin
 A chestnut horse with a white blaze is clearly visible beside her.
 
 FORMAT: a tall storybook panel showing ONE girl with her animal, painted with soft, ragged watercolor edges that fade into cream paper, like the reference image. No name, no words.
+IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -120,6 +124,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 MORGAN (match the reference image exactly): a 14-year-old girl with auburn-brown hair pulled up into a messy high bun with loose strands, fair skin with freckles, warm brown eyes and a confident, friendly look. She wears a cream work shirt with rolled sleeves, a rust-red neckerchief, a layered brown leather vest with buckled straps and belts, a fingerless leather glove and wrist bracer, dark trousers and riding boots, and a small iron horseshoe charm. Body language: upright and grounded, square shoulders, chin up, feet planted, hands strong and ready to help. In this picture: standing with her feet planted wide and shoulders square, chin up, thumbs hooked in her belt, ready to step in and help.
 
 FORMAT: full body, standing of ONE character in her own typical pose and body language, facing slightly to the right, on a plain flat cream background with nothing else, so it can be cut out easily.
+IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -136,6 +141,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 MORGAN (match the reference image exactly): a 14-year-old girl with auburn-brown hair pulled up into a messy high bun with loose strands, fair skin with freckles, warm brown eyes and a confident, friendly look. She wears a cream work shirt with rolled sleeves, a rust-red neckerchief, a layered brown leather vest with buckled straps and belts, a fingerless leather glove and wrist bracer, dark trousers and riding boots, and a small iron horseshoe charm. Body language: upright and grounded, square shoulders, chin up, feet planted, hands strong and ready to help. In this picture: shown head and shoulders in four different expressions.
 
 FORMAT: a 2-by-2 grid of the SAME character's head and shoulders, same outfit and same angle in every square, showing four expressions: top-left neutral (calm, steady), top-right happy (big open grin), bottom-left worried (jaw tight, brows down), bottom-right determined (fierce, chin up). Plain cream background.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -146,7 +152,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 
 | 📎 Upload | 📐 Shape | 💾 Save as |
 |---|---|---|
-| `art/reference/ref_ellis.png` | Portrait 4:5 (or 2:3) | `art/characters/e01_ellis_select.png` |
+| `art/reference/ref_ellis.png` | Portrait 2:3 | `art/characters/e01_ellis_select.png` |
 
 ```text
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
@@ -158,6 +164,7 @@ COMPOSITION (match the reference image): Ellis sitting on crumbling pale limesto
 A gray fox is clearly visible beside her.
 
 FORMAT: a tall storybook panel showing ONE girl with her animal, painted with soft, ragged watercolor edges that fade into cream paper, like the reference image. No name, no words.
+IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -174,6 +181,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 ELLIS (match the reference image exactly): a 13-year-old girl with very big, voluminous, long dark-brown curly hair worn fully down (natural dark color all the way to the tips), light tan skin with freckles, dark brown eyes and a clever, thoughtful expression. She wears a charcoal-gray jacket over a dark vest, a slate-blue neckerchief, fingerless gloves, dark gray trousers, worn boots, a small silver star pin, a silver fox-head pendant and a brown leather satchel. Body language: low and coiled, crouching or leaning, glancing sideways with a half-smile, one hand pointing or gesturing. In this picture: crouched low on one knee, glancing sideways with a sly half-smile, one hand pointing off to the side as if she just spotted another way out.
 
 FORMAT: full body, crouching low on one knee of ONE character in her own typical pose and body language, facing slightly to the left, on a plain flat cream background with nothing else, so it can be cut out easily.
+IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -190,6 +198,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 ELLIS (match the reference image exactly): a 13-year-old girl with very big, voluminous, long dark-brown curly hair worn fully down (natural dark color all the way to the tips), light tan skin with freckles, dark brown eyes and a clever, thoughtful expression. She wears a charcoal-gray jacket over a dark vest, a slate-blue neckerchief, fingerless gloves, dark gray trousers, worn boots, a small silver star pin, a silver fox-head pendant and a brown leather satchel. Body language: low and coiled, crouching or leaning, glancing sideways with a half-smile, one hand pointing or gesturing. In this picture: shown head and shoulders in four different expressions.
 
 FORMAT: a 2-by-2 grid of the SAME character's head and shoulders, same outfit and same angle in every square, showing four expressions: top-left neutral (thinking, one eyebrow slightly up), top-right happy (sly half-smile), bottom-left worried (biting her lip, glancing away), bottom-right determined (narrowed eyes, small smirk). Plain cream background.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -213,6 +222,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 JONAH: a 16-year-old boy messenger with shaggy light-brown hair, sunburned cheeks and nervous blue eyes, wearing a wide-brimmed tan hat, a faded red neckerchief, a worn cream shirt, a brown homespun vest and a leather shoulder bag full of letters. Body language: restless, shoulders a little hunched, clutching his bag strap. In this picture: standing with both hands clutching his bag strap, glancing nervously over his shoulder.
 
 FORMAT: full body, standing of ONE character in his own typical pose and body language, facing slightly to the left, on a plain flat cream background with nothing else, so it can be cut out easily.
+IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -231,6 +241,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 JONAH: a 16-year-old boy messenger with shaggy light-brown hair, sunburned cheeks and nervous blue eyes, wearing a wide-brimmed tan hat, a faded red neckerchief, a worn cream shirt, a brown homespun vest and a leather shoulder bag full of letters. Body language: restless, shoulders a little hunched, clutching his bag strap. In this picture: shown head and shoulders in four different expressions.
 
 FORMAT: a 2-by-2 grid of the SAME character's head and shoulders, same outfit and same angle in every square, showing four expressions: top-left neutral, top-right hopeful, bottom-left scared, bottom-right sad. Plain cream background.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -249,6 +260,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 JOSEFA: a Tejana woman in her mid-thirties with dark hair in a low braid under a dark blue rebozo shawl, calm, determined brown eyes, a cream cotton blouse and a long dark skirt. Body language: protective, one arm always near her son. In this picture: standing protectively with one arm held out to the side as if keeping a child behind her, looking toward danger with calm determination.
 
 FORMAT: full body, standing of ONE character in her own typical pose and body language, facing slightly to the right, on a plain flat cream background with nothing else, so it can be cut out easily.
+IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -265,6 +277,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 TOMÁS: an 11-year-old Tejano boy with short black hair and curious eyes, wearing an oversized straw hat, a white cotton shirt and trousers, and a small striped serape over one shoulder. Body language: curious, peeking around things, trying to look braver than he feels. In this picture: standing with his chin up and fists at his sides, trying hard to look brave, hat tipped back.
 
 FORMAT: full body, standing of ONE character in his own typical pose and body language, facing slightly to the left, on a plain flat cream background with nothing else, so it can be cut out easily.
+IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -281,6 +294,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 WILL: a skinny 17-year-old Texian volunteer with messy blond hair, a too-big gray wool coat, a battered slouch hat and a long rifle that looks too big for him. Body language: nervous but trying to stand tall. In this picture: standing as tall as he can, holding his too-big rifle awkwardly across his body, with a nervous smile.
 
 FORMAT: full body, standing of ONE character in his own typical pose and body language, facing slightly to the right, on a plain flat cream background with nothing else, so it can be cut out easily.
+IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -297,6 +311,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 CAPTAIN REED: a weathered Texian officer in his forties with a short gray-streaked beard and sharp, suspicious eyes, wearing a dark frock coat, a slouch hat and a pistol belt. Body language: arms crossed, looking down at people. In this picture: standing with arms crossed, looking down with narrowed eyes as if questioning someone.
 
 FORMAT: full body, standing of ONE character in his own typical pose and body language, facing slightly to the left, on a plain flat cream background with nothing else, so it can be cut out easily.
+IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -313,6 +328,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 TENIENTE ORTIZ: a Mexican army lieutenant in his thirties with a neat mustache, wearing a dark blue coat with red collar and cuffs, white crossbelts and a tall black shako hat. Body language: straight-backed and formal, serious but polite. In this picture: standing straight and formal, one gloved hand resting on his sword hilt, with a serious but polite expression.
 
 FORMAT: full body, standing of ONE character in his own typical pose and body language, facing slightly to the right, on a plain flat cream background with nothing else, so it can be cut out easily.
+IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -336,6 +352,7 @@ THE CHRONO-COMPASS: a palm-sized brass instrument that looks like an antique poc
 SUBJECT: The Chrono-Compass lying open on its side, a crack running across the glass face, its blue glow flickering weakly over the tiny gears. No people.
 
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -354,6 +371,7 @@ THE CHRONO-COMPASS: a palm-sized brass instrument that looks like an antique poc
 SUBJECT: Close-up of two young hands in worn sleeves holding the Chrono-Compass, which is blazing with bright blue-white light, streaks of light spiraling out between the fingers. Only the hands and the device; no faces.
 
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -370,6 +388,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: Just the paper surface: soft fibers, gentle grain and faint uneven tone. No people, no drawings.
 
 FORMAT: a flat, evenly lit, seamless texture of warm cream rag paper, with no objects or drawings, filling the whole picture.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -386,6 +405,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: A small, simple ink-and-wash emblem of a deer's head with antlers, facing forward, like the little emblem next to Rowan's name on the reference board. Bold, clear shape that reads well when tiny. No people.
 
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -402,6 +422,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: A small, simple ink-and-wash emblem of a horseshoe, open end up, like the little emblem next to Morgan's name on the reference board. Bold, clear shape that reads well when tiny. No people.
 
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -418,6 +439,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: A small, simple ink-and-wash emblem of a gray fox's head, facing forward, like the little emblem next to Ellis's name on the reference board. Bold, clear shape that reads well when tiny. No people.
 
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -444,6 +466,7 @@ CAMERA: wide establishing shot, framed by a live oak branch along the top right,
 MOOD & LIGHT: warm golden sunset, hopeful and mysterious.
 
 FORMAT: a wide title-screen background with no characters, keeping the left third as calm, open sky where the game's logo will go. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -465,6 +488,7 @@ CAMERA: wide establishing shot, framed by a crumbling stone archway in the foreg
 MOOD & LIGHT: tense moonlit night, cool indigo shadows and the warm glow of work lights.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -486,6 +510,7 @@ CAMERA: looking straight into the tunnel, ink and watercolor strokes spiraling t
 MOOD & LIGHT: blazing blue-white light against deep indigo darkness, awe and danger.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -507,6 +532,7 @@ CAMERA: low hidden view from inside the brush, framed by dark foreground leaves,
 MOOD & LIGHT: cold blue dawn fog with warm shafts of sunlight, tense.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -528,6 +554,7 @@ CAMERA: wide establishing shot, framed by a dark cabin corner in the foreground,
 MOOD & LIGHT: warm golden sunset, tense and quiet.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -549,6 +576,7 @@ CAMERA: low close-up from beside the wheel, dust kicking up, log cabins soft and
 MOOD & LIGHT: warm golden late light, urgent.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -570,6 +598,7 @@ CAMERA: street-level shot, the flat-roofed houses leading the eye toward the dom
 MOOD & LIGHT: gray winter light, worried and hurried.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -591,6 +620,7 @@ CAMERA: low view from behind a stack of crates, the alley leading the eye toward
 MOOD & LIGHT: tense night, deep indigo shadows and warm lantern light.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -614,6 +644,7 @@ MOOD & LIGHT: cold, pale winter light, gray-brown grass, uneasy.
 The top of the church front is flat and broken, no curved parapet.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -637,6 +668,7 @@ MOOD & LIGHT: gray winter light with a warm glow from the campfire, tense but hu
 The top of the church front is flat and broken, no curved parapet.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -658,6 +690,7 @@ CAMERA: low view from inside the wall looking out through the gap, broken adobe 
 MOOD & LIGHT: tense moonlit night, distant orange cannon flashes on the horizon, smoke drifting.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -679,6 +712,7 @@ CAMERA: medium-wide shot from the back of the room, framed by a rough wooden doo
 MOOD & LIGHT: cold gray daylight and warm candlelight, serious and historic.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -700,6 +734,7 @@ CAMERA: wide shot from outside the fort wall, framed by a broken wooden gate.
 MOOD & LIGHT: quiet, sad, still evening, thin smoke far away; no bodies, no violence.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -721,6 +756,7 @@ CAMERA: wide shot with the road leading into the rain, a dropped chair and an op
 MOOD & LIGHT: gray rainy afternoon, desperate but determined.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -742,6 +778,7 @@ CAMERA: high angle looking down from the near bank, the rope leading the eye acr
 MOOD & LIGHT: gray rainy afternoon, dangerous and urgent.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -763,6 +800,7 @@ CAMERA: wide shot framed by dripping oak branches in the foreground.
 MOOD & LIGHT: gray rainy afternoon, weary but tense.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -784,6 +822,7 @@ CAMERA: hidden low view through tall grass, blades of grass blurred in the foreg
 MOOD & LIGHT: warm late-afternoon light, quiet and tense.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -805,6 +844,7 @@ CAMERA: wide shot from the edge of a live oak grove, dark oak trunks framing the
 MOOD & LIGHT: hazy smoky battlefield light, dramatic; no gore, everything distant.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -826,6 +866,7 @@ CAMERA: wide shot from behind, the oak trees framing the light, the figure tiny 
 MOOD & LIGHT: deep indigo twilight with blazing blue-white light, peaceful and bittersweet.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -847,6 +888,7 @@ CAMERA: wide shot, the fence line leading the eye toward the setting sun.
 MOOD & LIGHT: warm golden sunset, peaceful and hopeful.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -868,6 +910,7 @@ CAMERA: wide shot from a low hill, a path leading down to the cabin, framed by a
 MOOD & LIGHT: warm golden sunset, bittersweet but hopeful.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -889,6 +932,7 @@ CAMERA: wide shot from across the river, the river leading the eye toward the sk
 MOOD & LIGHT: eerie dusk with slightly wrong colors, mysterious and uneasy.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -910,6 +954,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: Tall, golden-green Texas prairie grass with a few seed heads, drawn with loose ink and watercolor. No people.
 
 FORMAT: only tall prairie grass along the bottom of the picture, on a plain flat white background with nothing else, so it can be cut out and placed in front of other scenes.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -931,6 +976,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: Three Mexican army soldiers of 1836 standing together: dark blue coats with red collars and cuffs, white crossbelts, light trousers, tall black shako hats, muskets with bayonets. One young and nervous, one older and tired, one looking off to the side. Ordinary people, not villains.
 
 FORMAT: a full-body group of three figures standing together, on a plain flat cream background with nothing else, so it can be cut out easily.
+IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -947,6 +993,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: Three Texian volunteers of 1836 standing together in everyday frontier clothes: homespun shirts, a frock coat, slouch hats, long rifles, no uniforms. One young, one bearded and older, one Tejano volunteer in a wide-brimmed hat and serape.
 
 FORMAT: a full-body group of three figures standing together, on a plain flat cream background with nothing else, so it can be cut out easily.
+IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -970,6 +1017,7 @@ CAMERA: medium-wide shot, dark oak trunks framing the window, smoke and golden l
 MOOD & LIGHT: hazy golden light and glowing blue-white magic, urgent and wondrous.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -993,6 +1041,7 @@ CAMERA: medium shot, waist-up, wildflowers in the foreground.
 MOOD & LIGHT: warm golden sunset, quiet and reflective.
 
 FORMAT: a complete illustrated moment with the characters in the scene, like one frame of a hand-painted animated film. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1016,6 +1065,7 @@ CAMERA: medium shot, waist-up, a horse grazing far in the background.
 MOOD & LIGHT: warm golden sunset, proud and reflective.
 
 FORMAT: a complete illustrated moment with the characters in the scene, like one frame of a hand-painted animated film. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1039,6 +1089,7 @@ CAMERA: medium shot, waist-up, ruins framing her.
 MOOD & LIGHT: warm golden sunset, clever and reflective.
 
 FORMAT: a complete illustrated moment with the characters in the scene, like one frame of a hand-painted animated film. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1055,6 +1106,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: A hand-drawn map of Texas in 1836 on old, slightly stained paper: the Gulf of Mexico coastline, rivers drawn as wavy ink lines flowing to the coast, small ink dots for towns, a simple compass rose in one corner. No words, no labels, no letters anywhere. No people.
 
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1073,6 +1125,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 JOSEFA: a Tejana woman in her mid-thirties with dark hair in a low braid under a dark blue rebozo shawl, calm, determined brown eyes, a cream cotton blouse and a long dark skirt. Body language: protective, one arm always near her son. In this picture: shown head and shoulders in four different expressions.
 
 FORMAT: a 2-by-2 grid of the SAME character's head and shoulders, same outfit and same angle in every square, showing four expressions: top-left neutral, top-right grateful, bottom-left worried, bottom-right stern. Plain cream background.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1093,6 +1146,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 CAPTAIN REED: a weathered Texian officer in his forties with a short gray-streaked beard and sharp, suspicious eyes, wearing a dark frock coat, a slouch hat and a pistol belt. Body language: arms crossed, looking down at people. In this picture: shown head and shoulders in four different expressions.
 
 FORMAT: a 2-by-2 grid of the SAME character's head and shoulders, same outfit and same angle in every square, showing four expressions: top-left stern, top-right doubtful, bottom-left suspicious, bottom-right impressed. Plain cream background.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1113,6 +1167,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 TOMÁS: an 11-year-old Tejano boy with short black hair and curious eyes, wearing an oversized straw hat, a white cotton shirt and trousers, and a small striped serape over one shoulder. Body language: curious, peeking around things, trying to look braver than he feels. In this picture: shown head and shoulders in four different expressions.
 
 FORMAT: a 2-by-2 grid of the SAME character's head and shoulders, same outfit and same angle in every square, showing four expressions: top-left neutral, top-right happy, bottom-left scared, bottom-right brave. Plain cream background.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1133,6 +1188,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 WILL: a skinny 17-year-old Texian volunteer with messy blond hair, a too-big gray wool coat, a battered slouch hat and a long rifle that looks too big for him. Body language: nervous but trying to stand tall. In this picture: shown head and shoulders in four different expressions.
 
 FORMAT: a 2-by-2 grid of the SAME character's head and shoulders, same outfit and same angle in every square, showing four expressions: top-left neutral, top-right nervous, bottom-left relieved, bottom-right brave. Plain cream background.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1158,6 +1214,7 @@ MOOD & LIGHT: quiet, sad, still dawn, pale pink and gray light; nothing violent 
 The top of the church front is flat and broken, no curved parapet.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1179,6 +1236,7 @@ CAMERA: medium-wide shot, framed by a rough wooden doorway in the foreground.
 MOOD & LIGHT: candlelit night, deep indigo shadows, warm and safe but worried.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1200,6 +1258,7 @@ CAMERA: wide shot from behind tall reeds on the near bank, the river leading the
 MOOD & LIGHT: cold blue dawn fog, quiet and tense.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1221,6 +1280,7 @@ CAMERA: low hidden view from among the cornstalks, the path leading the eye forw
 MOOD & LIGHT: warm golden late light with long shadows, sneaky.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1242,6 +1302,7 @@ CAMERA: low hidden view from under the fallen tree, branches framing every edge.
 MOOD & LIGHT: cold blue dawn fog, tense.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1263,6 +1324,7 @@ CAMERA: low close-up beside the wheel, rain streaking down.
 MOOD & LIGHT: gray rainy afternoon, straining and urgent.
 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1279,6 +1341,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: A handwritten document on a rough wooden table beside a quill, an ink pot and a burning candle, March 1836. The handwriting is only blurry, unreadable ink squiggles, with no real letters or words. No people.
 
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1300,6 +1363,7 @@ CAMERA: wide, simple composition with lots of calm space.
 MOOD & LIGHT: warm golden afternoon, gentle and inviting.
 
 FORMAT: a wide, soft background with no characters that fades into plain cream paper toward the edges, quiet and simple so three character panels can sit on top. Wide landscape composition.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1316,6 +1380,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: Dark live oak branches with small leaves and a little Spanish moss, drawn with loose ink and watercolor. No people.
 
 FORMAT: only oak branches and leaves along the top and the left and right edges of the picture, on a plain flat white background with nothing else, so it can be cut out and placed in front of other scenes.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1332,6 +1397,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: Soft gray watercolor smoke drifting in wisps. No people.
 
 FORMAT: only smoke wisps along the bottom and the left and right edges of the picture, on a plain flat white background with nothing else, so it can be cut out and placed in front of other scenes.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1348,6 +1414,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: Low Texas brush, small bushes and a prickly pear cactus, drawn with loose ink and watercolor. No people.
 
 FORMAT: only brush and bushes along the bottom of the picture, on a plain flat white background with nothing else, so it can be cut out and placed in front of other scenes.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1364,6 +1431,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: The crumbling edge of an old adobe wall with a few loose bricks. No people.
 
 FORMAT: only a broken adobe wall edge along the left side of the picture, on a plain flat white background with nothing else, so it can be cut out and placed in front of other scenes.
+IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1380,6 +1448,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: A family fleeing in 1836, walking together and carrying bundles: a father with a heavy pack, a mother holding a small child, an older girl carrying a chicken basket. Tired but determined, wearing simple homespun clothes and shawls.
 
 FORMAT: a full-body group of figures walking together, on a plain flat cream background with nothing else, so it can be cut out easily.
+IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1398,6 +1467,7 @@ SUBJECT: A homemade white cloth flag from 1835 hanging from a wooden pole, with 
 The flag has NO words or letters on it.
 
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1416,6 +1486,7 @@ THE CHRONO-COMPASS: a palm-sized brass instrument that looks like an antique poc
 SUBJECT: The Chrono-Compass, shiny and new, lid open, glowing a steady calm blue. No people.
 
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1432,6 +1503,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: Rowan's round brass pendant engraved with deer antlers, on a thin leather cord, slightly worn. No people.
 
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1448,6 +1520,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: Morgan's small iron horseshoe charm on a braided leather bracelet. No people.
 
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1464,6 +1537,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: Ellis's small silver fox-head pendant on a thin dark chain. No people.
 
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1480,6 +1554,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: An open leather-bound field journal with blank cream pages, a ribbon bookmark and a pencil tucked in the binding. The pages are completely blank. No people.
 
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1496,6 +1571,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: A folded, creased letter sealed with red wax, a little smudged with dirt, tied with string. No readable writing. No people.
 
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1512,6 +1588,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: A worn brown leather satchel with a buckled flap, a bread loaf and a rolled bandage peeking out. No people.
 
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1528,6 +1605,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: Soft overlapping ochre and gray watercolor stains on cream paper. No people.
 
 FORMAT: a flat, evenly lit, seamless texture of watercolor wash stains, with no objects or drawings, filling the whole picture.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1544,6 +1622,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: Rough torn edges of cream paper with soft fibers along the tear. No people.
 
 FORMAT: a flat, evenly lit, seamless texture of torn paper edges, with no objects or drawings, filling the whole picture.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1560,6 +1639,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: One wide, rough, horizontal black ink brush stroke with dry-brush edges, like the black banner behind the game title on the reference board. No people.
 
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
@@ -1576,6 +1656,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 SUBJECT: Three faded, uneven ink rubber-stamp marks on cream paper in a row: a circle, a five-pointed star and an X. No people.
 
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
 
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```

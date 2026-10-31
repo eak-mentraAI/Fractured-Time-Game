@@ -309,7 +309,7 @@ Choose the **shape** in your AI tool too. Always pick the **biggest size** the t
 | F5 | Full illustrated moment (with characters) | Landscape 3:2 |
 | F6 | Foreground layer | Landscape 3:2 |
 | F7 | Paper texture | Square 1:1 |
-| F8 | Character select panel | Portrait 4:5 (or 2:3) |
+| F8 | Character select panel | Portrait 2:3 |
 
 **F1: Background scene**
 ```

@@ -66,9 +66,15 @@ def fill(block, *values):
 # 2. Picture definitions
 # ---------------------------------------------------------------------------
 
+SHAPE_TEXT = {
+    "Landscape 3:2": "IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).",
+    "Portrait 2:3": "IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).",
+    "Square 1:1": "IMAGE SHAPE: square image, 1:1 aspect ratio.",
+}
+
 SHAPES = {
     "F1": "Landscape 3:2", "F2": "Portrait 2:3", "F3": "Square 1:1", "F4": "Square 1:1",
-    "F5": "Landscape 3:2", "F6": "Landscape 3:2", "F7": "Square 1:1", "F8": "Portrait 4:5 (or 2:3)",
+    "F5": "Landscape 3:2", "F6": "Landscape 3:2", "F7": "Square 1:1", "F8": "Portrait 2:3",
 }
 
 REF = {
@@ -628,7 +634,7 @@ def assemble(p, B, F):
     fmt = p.get("fmt_text") or fill(F[p["fmt"]], *p["fmt_fill"])
     if p.get("pronoun"):
         fmt = fmt.replace("her own", f"{p['pronoun']} own")
-    parts.append(fmt)
+    parts.append(fmt + "\n" + SHAPE_TEXT[SHAPES[p["fmt"]]])
     avoid = B["avoid"]
     if p.get("modern"):
         avoid = avoid.replace("modern objects, ", "")
@@ -663,7 +669,7 @@ Every picture we need, with its prompt **already put together**. No assembling n
 1. **Find the next picture.** Start at the top and go in order: ⭐ MVP first, then ➕ Optional.
 2. **Set up your AI tool** using the little table above each prompt:
    - 📎 **Upload**: attach the reference picture(s) listed, if your tool allows it.
-   - 📐 **Shape**: pick this shape or aspect ratio.
+   - 📐 **Shape**: the prompt already asks for this shape. If your tool also has a shape or aspect-ratio setting, pick it there too, just to be safe.
 3. **Copy the whole grey box** (there's a copy button in its top-right corner on GitHub) and paste it into the AI tool.
 4. **Make 3–4 versions.** Put them all in `art/drafts/`.
 5. **Pick the best**, check it against the list at the end of ART_GUIDE.md, and save it exactly where **💾 Save as** says.
