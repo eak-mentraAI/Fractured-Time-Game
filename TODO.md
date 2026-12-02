@@ -14,8 +14,15 @@ Source assets: [spec v0.3](docs/design/Texas_Fractured_Time_Game_Spec_v0.3.docx)
 - [x] Spec v0.3 is authoritative. `art/reference/ref_style_storyboard.png` is an art-style reference only.
 - [x] Chapter flow follows spec v0.3, with the Declaration shown as a dated flashback card in the Spring 1836 montage.
 - [x] Ending rules and every state variable are locked in [docs/GAME_STATE.md](docs/GAME_STATE.md), the gameplay rules contract. Paradox = Time Ripples ≥ 70.
-- [x] Art direction, AI prompts and the full art list are in [ART_GUIDE.md](ART_GUIDE.md) (53 MVP + 38 optional images).
+- [x] Art direction, AI prompts and the full art list are in [ART_GUIDE.md](ART_GUIDE.md) (56 MVP + 38 optional images).
 - [x] Controller: a standard Bluetooth **Xbox Wireless** or **PlayStation DualShock 4 / DualSense** controller instead of an arcade encoder. Safari maps both to the Gamepad API "standard" layout. Show Xbox A/B/X/Y glyphs by default, and PlayStation shapes when `gamepad.id` matches DualShock/DualSense. Touch stays as the fallback.
+
+**Resolved (1 Dec 2026, pre-engineering review)**
+- [x] **Script:** first draft written in [docs/script/](docs/script/README.md) (dialogue, chapter cards, archive entries, toasts, tutorial, 12 epilogues, recap).
+- [ ] **Script review:** read the draft, and say yes or no to the 9 story inventions listed in docs/script/README.md. Engineering can use the draft as-is in the meantime.
+- [x] **Cut-outs:** portraits, props and icons stay on their cream paper and are shown as field-note cards. Only the 9 full-body pictures get background removal in the asset pipeline (reviewed by a person).
+- [x] **Audio and fonts:** the audio system is built and wired to events, but the first build ships silent. Two open-licence fonts are bundled. Sound comes in M3.
+- [x] **Jonah full body (C-01) redone.** The old `c01_jonah_body.png` was a copy of his expression sheet. The new one was generated with his approved expression sheet as the reference.
 
 **Still open**
 - [ ] Target iPad model and iPadOS version; pair the controller and test it in Safari **and** as an installed home-screen app (M0).
@@ -119,9 +126,9 @@ Follow the v0.3 flow: Title → Select → Tutorial → Fracture → Gonzales �
 ## 9. Art & audio production
 
 - [x] Style guide, character descriptions and AI prompts → [ART_GUIDE.md](ART_GUIDE.md)
-- [x] Ready-to-paste prompts for all 91 images → [ART_PROMPTS.md](ART_PROMPTS.md) (regenerate with `python3 tools/build_art_prompts.py`)
+- [x] Ready-to-paste prompts for all 94 images → [ART_PROMPTS.md](ART_PROMPTS.md) (regenerate with `python3 tools/build_art_prompts.py`)
 - [x] API generator: `tools/generate_art.py` (OpenAI `gpt-image-2.6-sunburst`, ~6¢/image). Drafts go to `art/drafts/`, and `promote` copies reviewed ones to their final path. The key comes from the environment and is never stored in this repo.
-- [ ] Generate the 53 MVP images in ART_GUIDE.md §8A (characters first, using the locked references in `art/reference/`); the 38 optional images come after
+- [ ] Generate the 56 MVP images in ART_GUIDE.md §8A (characters first, using the locked references in `art/reference/`); the 38 optional images come after
 - [ ] Asset spec: resolution, layer naming, export format (WebP/AVIF + PNG fallback), texture-memory budget per scene
 - [ ] UI kit: stamped field-note panels, choice cards, timer bar, button glyphs, chapter cards
 - [ ] Audio: sparse score cues, ambient beds per location, UI confirm/tension SFX, all local (AAC/MP3 for Safari)

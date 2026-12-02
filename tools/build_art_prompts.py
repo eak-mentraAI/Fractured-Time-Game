@@ -179,7 +179,7 @@ pic(id="E-03", title="Ellis expressions", mvp=True, file="art/characters/e03_ell
 pic(id="C-01", title="Jonah full body", mvp=True, file="art/characters/c01_jonah_body.png",
     fmt="F2", fmt_fill=("full body, standing", "left"), pronoun="his",
     chars=[("jonah", "standing with both hands clutching his bag strap, glancing nervously over his shoulder")],
-    refs=[REF["story"] + " (style only)"])
+    refs=["art/characters/c02_jonah_expressions.png"])
 pic(id="C-02", title="Jonah expressions", mvp=True, file="art/characters/c02_jonah_expressions.png",
     fmt="F3", fmt_fill=tuple(EXPRESSIONS["jonah"]),
     chars=[("jonah", "shown head and shoulders in four different expressions")],
@@ -206,6 +206,10 @@ pic(id="C-11", title="Teniente Ortiz full body", mvp=True, file="art/characters/
     refs=[REF["story"] + " (style only)"])
 
 # --- A3 Props & icons (MVP) ------------------------------------------------
+pic(id="C-15", title="Lucy and Isaac", mvp=True, file="art/characters/c15_lucy_isaac.png",
+    fmt="F2", refs=[REF["story"] + " (style only)"], transparent=True,
+    fmt_text="FORMAT: a full-body pair of figures walking together, on a plain flat cream background with nothing else, so it can be cut out easily.",
+    subject="LUCY AND ISAAC: a Black woman in her late twenties and her 8-year-old son, walking together on a muddy road in 1836 Texas. They are escaping slavery and heading west toward the Mexican army lines, which promised freedom. Lucy wears a plain homespun dress, a faded blue head wrap and a shawl, and carries a small cloth bundle on her shoulder; her free hand holds Isaac's hand. Isaac wears a simple linen shirt and trousers and carries a water gourd. Both look forward with calm, quiet determination and hope: strong, dignified, purposeful people with their own plan, not victims and not afraid. Muddy boots and hems. Respectful, historically grounded portrayal.")
 pic(id="D-02", title="Chrono-Compass, cracked", mvp=True, file="art/props/d02_compass_cracked.png",
     fmt="F4", compass="cracked",
     subject="The Chrono-Compass lying open on its side, a crack running across the glass face, its blue glow flickering weakly over the tiny gears. No people.")
@@ -250,6 +254,12 @@ pic(id="U-10", title="Biology icon", mvp=True, file="art/ui/u10_icon_biology.png
 pic(id="U-11", title="Physics icon", mvp=True, file="art/ui/u11_icon_physics.png",
     fmt="F4", refs=[REF["board"] + " (style only)"],
     subject="A small, simple ink-and-wash emblem of a wooden lever balanced on a triangular stone fulcrum, lifting a small round weight, with a curved motion line. It's the game's \"physics can be used here\" icon, so make it bold, clear and readable when tiny, in the same emblem style as the deer, horseshoe and fox emblems on the reference board. No people.")
+pic(id="U-12", title="Compass HUD, strong power", mvp=True, file="art/ui/u12_hud_compass_strong.png",
+    fmt="F4", compass="unbroken", transparent=True, refs=[REF["board"] + " (style only)"],
+    subject="A small, simple ink-and-wash emblem of the Chrono-Compass seen from directly above, round and clear, glowing with a strong, steady blue light around its rim. It's the always-on Device Power indicator in the corner of the game screen, so make it bold and readable when tiny. Transparent background, nothing else. No people.")
+pic(id="U-13", title="Compass HUD, low power", mvp=True, file="art/ui/u13_hud_compass_low.png",
+    fmt="F4", compass="cracked", transparent=True, refs=[REF["board"] + " (style only)"],
+    subject="The same small ink-and-wash emblem of the Chrono-Compass seen from directly above, but its glass is cracked and its blue glow is weak and flickering, almost out. It's the low Device Power indicator in the corner of the game screen, so make it bold and readable when tiny. Transparent background, nothing else. No people.")
 pic(id="S-01", title="Title screen", mvp=True, file="art/scenes/s01_title.png", fmt="F1", refs=[REF["board"]],
     extra=MISSION_RUINS,
     fmt_text="FORMAT: a wide title-screen background with no characters, keeping the left third as calm, open sky where the game's logo will go. Wide landscape composition.",

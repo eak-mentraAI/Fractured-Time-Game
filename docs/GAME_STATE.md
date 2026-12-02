@@ -31,6 +31,17 @@ Audience: middle-school players. Rules are kept simple enough that a player can 
 | Science cues | The girls never carry visible science gear. A glowing **flask** (chemistry), **leaf under a hand lens** (biology) or **lever** (physics) icon shows when a science puzzle is ready (art U-09, U-10, U-11). |
 | Choice buttons | Four options map to face buttons A / B / X / Y (Cross / Circle / Square / Triangle on PlayStation). A character-only option *replaces* one slot. Full input map in §5d. |
 
+### Rule clarifications (locked 1 Dec 2026)
+
+| Topic | Decision |
+|---|---|
+| Science puzzles are mandatory | When a science cue icon appears, the story waits until the player opens the puzzle. A puzzle can't be skipped. |
+| Ellis's third try | Ellis's third try on a science puzzle **spends her recovery** (`recoveries_left −1`). With no recovery left she gets two tries like everyone else. |
+| QTE numbers | Press counts, window lengths and stage timings live in content data as tunable values. The technical spec proposes starting values; playtesting adjusts them. Modifiers such as "window +1 s" apply to those values. |
+| Interrogation variant | At `suspicion ≥ 70`, S1 opens with Captain Reed's interrogation. It's a dialogue variant only, with no extra effects. The harder knowledge claim is already covered by `C5_CLAIM` option A. |
+| Save slots | Three. |
+| Demo order | The demo snapshot is applied **before** `CHEM_BATTERY`, so the battery bonus adds to the `max(current, 40)` floor. |
+
 ## 0b. Premise: Project Witness
 
 - **Who:** Rowan, Morgan and Ellis are student researchers in a university summer program in present-day San Antonio, the **Temporal Archaeology Lab**, run by **Dr. Vega**. To everyone in 1835, they're from the future.
@@ -55,6 +66,7 @@ Audience: middle-school players. Rules are kept simple enough that a player can 
 | `josefa` | Josefa Treviño | Fictional Tejana mother, Béxar | "The family" in `family_trust`. She reads your secret message, hides you in Béxar and chooses to vouch for you. |
 | `tomas` | Tomás Treviño | Josefa's 11-year-old son | Possible final companion. If you've earned the family's trust, he shows you a safe ford in the Runaway Scrape. |
 | `will` | Will Carter | Fictional 17-year-old Texian volunteer | Fallback final companion. Walks you to Gonzales if you act confused at P0; otherwise has one line at Gonzales, so he's never a stranger. |
+| `lucy` | Lucy and her son Isaac | Fictional: a Black woman (late 20s) and her 8-year-old son escaping slavery, Runaway Scrape | Heading west toward the Mexican army lines, which promised freedom. They have their own plan; the player is never their rescuer. Art C-15. |
 | `reed` | Captain Reed | Fictional Texian officer, San Jacinto camp | Asks the knowledge question |
 | `ortiz` | Teniente Ortiz | Fictional Mexican army lieutenant, Gonzales | Mexican viewpoint. Says why he is there: *"Mexico's government sent us for the cannon. These are Mexico's laws and Mexico's land."* |
 | — | The Chrono-Compass | The damaged time device | What the spec calls "the device" |
@@ -290,7 +302,7 @@ Then: records += `alamo`. If `courier_fate=lost`, the journal adds a memorial: *
 
 **M2 Goliad (Mar 27), content note → card only, PG-level aftermath:** records += `goliad`. **Rowan only:** "Listen to the hidden survivor" (Yes/No): Yes → records += `goliad_testimony`.
 
-**M3 Runaway Scrape:** `C4_AID → PHYS_LEVER (A only) → C4_WAGON (A only) → C4_CROSSING (unless C4_WAGON ✓ or X) → CHEM_WATER → exit`
+**M3 Runaway Scrape:** `C4_AID → M3_ROAD → PHYS_LEVER (A only) → C4_WAGON (A only) → C4_CROSSING (unless C4_WAGON ✓ or X) → CHEM_WATER → exit`
 
 **Choice `C4_AID`** "Who do you help?" (timeout → B). If `shelter_available`, the stuck wagon belongs to the Treviños.
 
@@ -304,6 +316,15 @@ Then: records += `alamo`. If `courier_fate=lost`, the journal adds a memorial: *
 | Y | Continue on | `montage_choice=leave`; if `shelter_available`, family_trust −1 | C4_CROSSING |
 
 **Jonah callback:** if `courier_fate=safe`, he's among the people on the road and greets you (dialogue only).
+
+**Choice `M3_ROAD`** (after `C4_AID`, before the QTEs) Lucy and her son Isaac are walking the other way, west toward the Mexican lines. Lucy explains in her own words: Mexico's army has promised freedom, and they're going to take it. (timeout → B)
+
+| Btn | Option | Effects |
+|---|---|---|
+| A | Share food from your kit | supplies −1 (if any). Lucy: "We'll remember the girl who shared." |
+| B | Wish them a safe journey | no change. Isaac waves goodbye. |
+
+Both outcomes are respectful; neither changes a meter that affects the ending. Shown with a short line linking to the `slavery_in_texas` Archive card.
 
 - **QTE `C4_WAGON`**: physical, alternating rhythm, 10 s (+ `qte_mods`). ✓ supplies +1, suspicion −5, family_trust +1 if `shelter_available` · ✗ supplies −1, device_integrity −10 (Morgan: no device damage).
 - **QTE `C4_CROSSING`**: physical, timed press ("step on the stones"), 5 presses. ✓ supplies +1 · ✗ supplies −1, device_integrity −15.
@@ -675,7 +696,7 @@ Delayed callbacks (spec: "every decision has a traceable consequence"):
 | Escape difficulty | 1–4 (hardest: help ✗ or hide, power < 40, no intel) |
 | Endings per character | Stranded via C6 Y always; Paradox as above; Protector via A ✓ or X; Observer via B. All 4 reachable for all 3 characters in full and demo, including with Classroom mode (Stranded via Y). Must be confirmed by automated tests. |
 
-**Decisions per run:** 8 (P0, C1, C2, C3_LETTER, C3, M3, C5, C6), +1 for Rowan (Goliad), +1 when S1_COMPANION is offered = **8–10** (spec 8–12). Plus 5 chemistry puzzles (6 with the tutorial) and 2–3 biology/physics moments. Demo: 5 decisions, 3 chemistry puzzles, 1 physics moment.
+**Decisions per run:** 9 (P0, C1, C2, C3_LETTER, C3, M3, M3_ROAD, C5, C6), +1 for Rowan (Goliad), +1 when S1_COMPANION is offered = **9–11** (spec 8–12). Plus 5 chemistry puzzles (6 with the tutorial) and 2–3 biology/physics moments. Demo: 5 decisions, 3 chemistry puzzles, 1 physics moment.
 
 **QTEs per run:** range 3–9 (Ellis up to 10), typically 5–7. Demo 2–5. (Approved exception to spec, §0.)
 
@@ -683,7 +704,7 @@ Delayed callbacks (spec: "every decision has a traceable consequence"):
 
 ## 9. What the player sees (HUD & journal)
 
-- **During play:** no meters on screen. The science cue (flask, leaf or lever) appears when a science puzzle is ready. Toasts follow the §4 toast rule. Ripple warnings appear at 40 and 60.
+- **During play:** the only meter on screen is a small **compass icon** in the corner showing Device Power (art U-12 strong, U-13 when under 40). The science cue (flask, leaf or lever) appears when a science puzzle is ready. Toasts follow the §4 toast rule. Ripple warnings appear at 40 and 60.
 - **Compass screen** (DEVICE in explore, or tap the icon):
   - 👁 Eyes on You: Unnoticed (0–39) · Watched (40–69) · Suspected (70+)
   - 🌀 Time Ripples: Calm (0–39) · Rippling (40–69) · Breaking (70+)

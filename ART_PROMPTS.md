@@ -18,13 +18,13 @@ Every picture we need, with its prompt **already put together**. No assembling n
 > 💡 If a picture comes out wrong, look at **Part 9: Fixing Problems** in ART_GUIDE.md and add the fix sentence to the end of the prompt.
 
 
-**91 pictures: ⭐ 53 MVP + ➕ 38 optional. ✅ 91 finished so far** (ticks update automatically when the file is in its folder).
+**94 pictures: ⭐ 56 MVP + ➕ 38 optional. ✅ 94 finished so far** (ticks update automatically when the file is in its folder).
 
 ## Contents
 
 - **⭐ A1. Main characters** (9): R-01, R-02, R-03, M-01, M-02, M-03, E-01, E-02, E-03
-- **⭐ A2. Supporting characters** (7): C-01, C-02, C-03, C-05, C-07, C-09, C-11
-- **⭐ A3. Props & icons** (14): D-02, D-03, D-11, D-12, D-13, D-14, D-15, U-01, U-06, U-07, U-08, U-09, U-10, U-11
+- **⭐ A2. Supporting characters** (8): C-01, C-02, C-03, C-05, C-07, C-09, C-11, C-15
+- **⭐ A3. Props & icons** (16): D-02, D-03, D-11, D-12, D-13, D-14, D-15, U-01, U-06, U-07, U-08, U-09, U-10, U-11, U-12, U-13
 - **⭐ A4. Scenes** (22): S-01, P-01, P-02, P-03, G-01, G-02, B-01, B-03, A-01, A-02, A-03, N-02, N-04, N-05, N-07, J-01, J-02, J-03, X-01, X-02, X-03, X-04
 - **⭐ A5. Foreground** (1): F-01
 - **➕ B. Optional (most useful first)** (38): C-13, C-12, J-04, R-04, M-04, E-04, N-01, C-04, C-10, C-06, C-08, A-04, B-02, G-03, G-04, P-04, N-06, N-03, S-02, F-02, F-03, F-04, F-05, C-14, D-16, D-17, D-07, D-01, D-04, D-05, D-06, D-08, D-09, D-10, U-02, U-03, U-04, U-05
@@ -232,16 +232,18 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 
 ---
 
-## ⭐ A2. Supporting characters (7)
+## ⭐ A2. Supporting characters (8)
 
 ### ✅ C-01 · Jonah full body
 
 | 📎 Upload | 📐 Shape | 💾 Save as |
 |---|---|---|
-| `art/reference/ref_style_storyboard.png` (style only) | Portrait 2:3 | `art/characters/c01_jonah_body.png` |
+| `art/characters/c02_jonah_expressions.png` | Portrait 2:3 | `art/characters/c01_jonah_body.png` |
+
+> ⚠️ Make the picture in the 📎 Upload column **first**, so you can use it as the reference here.
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -373,10 +375,29 @@ IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
 ```
 
+### ✅ C-15 · Lucy and Isaac
+
+| 📎 Upload | 📐 Shape | 💾 Save as |
+|---|---|---|
+| `art/reference/ref_style_storyboard.png` (style only) | Portrait 2:3 | `art/characters/c15_lucy_isaac.png` |
+
+```text
+REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+
+Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
+
+SUBJECT: LUCY AND ISAAC: a Black woman in her late twenties and her 8-year-old son, walking together on a muddy road in 1836 Texas. They are escaping slavery and heading west toward the Mexican army lines, which promised freedom. Lucy wears a plain homespun dress, a faded blue head wrap and a shawl, and carries a small cloth bundle on her shoulder; her free hand holds Isaac's hand. Isaac wears a simple linen shirt and trousers and carries a water gourd. Both look forward with calm, quiet determination and hope: strong, dignified, purposeful people with their own plan, not victims and not afraid. Muddy boots and hems. Respectful, historically grounded portrayal.
+
+FORMAT: a full-body pair of figures walking together, on a plain flat cream background with nothing else, so it can be cut out easily.
+IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
+
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+```
+
 
 ---
 
-## ⭐ A3. Props & icons (14)
+## ⭐ A3. Props & icons (16)
 
 ### ✅ D-02 · Chrono-Compass, cracked
 
@@ -643,6 +664,48 @@ REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawin
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
 SUBJECT: A small, simple ink-and-wash emblem of a wooden lever balanced on a triangular stone fulcrum, lifting a small round weight, with a curved motion line. It's the game's "physics can be used here" icon, so make it bold, clear and readable when tiny, in the same emblem style as the deer, horseshoe and fox emblems on the reference board. No people.
+
+FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
+
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+```
+
+### ✅ U-12 · Compass HUD, strong power
+
+| 📎 Upload | 📐 Shape | 💾 Save as |
+|---|---|---|
+| `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/ui/u12_hud_compass_strong.png` |
+
+```text
+REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+
+Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
+
+THE CHRONO-COMPASS: a palm-sized brass instrument that looks like an antique pocket compass, with a unbroken glass face, tiny visible gears and a soft blue glow shining from inside.
+
+SUBJECT: A small, simple ink-and-wash emblem of the Chrono-Compass seen from directly above, round and clear, glowing with a strong, steady blue light around its rim. It's the always-on Device Power indicator in the corner of the game screen, so make it bold and readable when tiny. Transparent background, nothing else. No people.
+
+FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+IMAGE SHAPE: square image, 1:1 aspect ratio.
+
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+```
+
+### ✅ U-13 · Compass HUD, low power
+
+| 📎 Upload | 📐 Shape | 💾 Save as |
+|---|---|---|
+| `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/ui/u13_hud_compass_low.png` |
+
+```text
+REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+
+Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
+
+THE CHRONO-COMPASS: a palm-sized brass instrument that looks like an antique pocket compass, with a cracked glass face, tiny visible gears and a soft blue glow shining from inside.
+
+SUBJECT: The same small ink-and-wash emblem of the Chrono-Compass seen from directly above, but its glass is cracked and its blue glow is weak and flickering, almost out. It's the low Device Power indicator in the corner of the game screen, so make it bold and readable when tiny. Transparent background, nothing else. No people.
 
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.

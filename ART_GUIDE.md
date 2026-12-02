@@ -29,7 +29,7 @@ This guide has everything you need to make the game's art with an AI image tool.
 5. 🏞️ Scene Builder
 6. 🖼️ Format Blocks
 7. 📜 History Cheat-Sheet
-8. ✅ Art Checklist (⭐ MVP 53 + optional 38)
+8. ✅ Art Checklist (⭐ MVP 56 + optional 38)
 9. 🛠️ Fixing Problems
 
 ---
@@ -388,9 +388,9 @@ Add a **location block** after `SCENE:` to help the AI. Then check your picture 
 Tries go in `art/drafts/`. Finished pictures go into these folders: `art/characters/`, `art/props/`, `art/scenes/`, `art/foreground/`, `art/ui/`.
 File names are all lowercase with underscores, starting with the ID (for example `g01_gonzales_town.png`).
 
-### ⭐ Part A: MVP (53 pictures). Make these first.
+### ⭐ Part A: MVP (56 pictures). Make these first.
 
-With these 53, the whole game is playable from start to finish, with all 4 endings. Work **top to bottom**: characters first, so everything else can match them.
+With these 56, the whole game is playable from start to finish, with all 4 endings. Work **top to bottom**: characters first, so everything else can match them.
 
 #### A1. 👧 Main characters (9) → `art/characters/`
 | ✅ | ID | What | Format | File |
@@ -407,7 +407,7 @@ With these 53, the whole game is playable from start to finish, with all 4 endin
 
 > 🔍 **Silhouette check** after R-02, M-02 and E-02: put them side by side, squint, and make sure you can tell who is who just from the shape (Part 2a).
 
-#### A2. 🧑‍🤝‍🧑 Supporting characters (7) → `art/characters/`
+#### A2. 🧑‍🤝‍🧑 Supporting characters (8) → `art/characters/`
 | ✅ | ID | What | Format | File |
 |---|---|---|---|---|
 | ✅ | C-01 | Jonah full body | F2 full body | `c01_jonah_body.png` |
@@ -417,8 +417,9 @@ With these 53, the whole game is playable from start to finish, with all 4 endin
 | ✅ | C-07 | Will full body | F2 full body | `c07_will_body.png` |
 | ✅ | C-09 | Captain Reed full body | F2 full body | `c09_reed_body.png` |
 | ✅ | C-11 | Teniente Ortiz full body | F2 full body | `c11_ortiz_body.png` |
+| ✅ | C-15 | Lucy and her son Isaac, escaping slavery toward the Mexican lines (Runaway Scrape) | F2 pair, transparent | `c15_lucy_isaac.png` |
 
-#### A3. 🧭 Props, science & icons (14) → `art/props/` and `art/ui/`
+#### A3. 🧭 Props, science & icons (16) → `art/props/` and `art/ui/`
 | ✅ | ID | What | Format | File |
 |---|---|---|---|---|
 | ✅ | D-02 | Chrono-Compass, cracked, glow flickering | F4 | `props/d02_compass_cracked.png` |
@@ -435,6 +436,8 @@ With these 53, the whole game is playable from start to finish, with all 4 endin
 | ✅ | U-09 | 🧪 Chemistry icon: a flask (appears when chemistry can be used) | F4 | `ui/u09_icon_flask.png` |
 | ✅ | U-10 | 🌿 Biology icon: a leaf under a hand lens | F4 | `ui/u10_icon_biology.png` |
 | ✅ | U-11 | ⚙️ Physics icon: a lever on a fulcrum | F4 | `ui/u11_icon_physics.png` |
+| ✅ | U-12 | 🔋 Compass HUD icon, strong power (always on screen) | F4, transparent | `ui/u12_hud_compass_strong.png` |
+| ✅ | U-13 | 🔋 Compass HUD icon, low power (under 40) | F4, transparent | `ui/u13_hud_compass_low.png` |
 
 #### A4. 🏞️ Scenes (22) → `art/scenes/`
 | ✅ | ID | Chapter | What | Format | File |
@@ -467,7 +470,7 @@ With these 53, the whole game is playable from start to finish, with all 4 endin
 |---|---|---|---|---|
 | ✅ | F-01 | Tall prairie grass along the bottom (used for every sneaking scene) | F6 | `f01_grass.png` |
 
-> 🧩 **How 53 pictures cover the whole game:** chapter cards, ending cards and the recap are built **in the game** by putting scenes, characters and hand-lettered titles together. Sneaking challenges reuse a scene with the grass layer (F-01) in front. The return window at San Jacinto is the vortex (P-02) glowing over the battlefield (J-03). The wagon challenge zooms into the road scene (N-05).
+> 🧩 **How 56 pictures cover the whole game:** chapter cards, ending cards and the recap are built **in the game** by putting scenes, characters and hand-lettered titles together. Sneaking challenges reuse a scene with the grass layer (F-01) in front. The return window at San Jacinto is the vortex (P-02) glowing over the battlefield (J-03). The wagon challenge zooms into the road scene (N-05).
 
 ### ➕ Part B: Optional (38 pictures). Only after the MVP is done.
 
