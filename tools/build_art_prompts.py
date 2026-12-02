@@ -101,7 +101,7 @@ EXPRESSIONS = {
 
 # Location blocks from ART_GUIDE.md §7
 LOC = {
-    "modern": "a quiet research site at night near old Spanish mission ruins, portable lights and equipment cases, the modern San Antonio skyline glowing far away",
+    "modern": "a quiet research site at night near old Spanish mission ruins, portable lights, equipment cases and a folding table of glass beakers, flasks and chemistry equipment, the modern San Antonio skyline glowing far away",
     "gonzales": "the small frontier town of Gonzales on the Guadalupe River, log cabins and simple wooden houses, dirt roads, autumn grass",
     "bexar": "the streets of San Antonio de Béxar in December 1835, flat-roofed stone and adobe houses, a dusty plaza, the stone church of San Fernando with its dome",
     "alamo": "the old Alamo mission in winter 1836, a roofless weathered stone church with a flat broken top edge, long adobe walls around a big dusty courtyard, wooden cannon platforms",
@@ -112,6 +112,9 @@ LOC = {
 }
 
 NO_HUMP = "The top of the church front is flat and broken, no curved parapet."
+GONZALES_RULE = "Gonzales in 1835 has only log cabins and simple wooden buildings: no stone church, no mission, no bluebonnets."
+SAN_JACINTO_RULE = "Flat coastal prairie and marsh: no mountains, no hills, no desert, no cactus. NO modern Texas flag (the red-white-and-blue lone-star flag did not exist until 1839); the Texian volunteers carry only a few small, plain homemade banners."
+MISSION_RUINS = "The ruins are Spanish mission ruins of pale limestone, like the old missions of San Antonio, with no cypress trees and no European castle towers."
 
 # Each picture:
 #   id, title, mvp, file, fmt, fmt_fill (values for the format's blanks) or fmt_text (custom),
@@ -121,7 +124,11 @@ P = []
 
 def pic(**kw):
     kw.setdefault("chars", [])
-    kw.setdefault("refs", [])
+    if not kw.get("refs"):
+        # No design to match: attach a concept board as a style-only reference so every picture
+        # shares the same look (storyboard for scenes, character board for props and textures).
+        board = REF["story"] if kw["fmt"] in ("F1", "F5", "F6") else REF["board"]
+        kw["refs"] = [board + " (style only)"]
     kw.setdefault("fmt_fill", ())
     P.append(kw)
 
@@ -134,7 +141,7 @@ def scene(where, who, before, now, after, focal, camera, mood):
 pic(id="R-01", title="Rowan + deer select panel", mvp=True, file="art/characters/r01_rowan_select.png",
     fmt="F8", chars=[("rowan", "looking up and off to the side with quiet curiosity, one hand near her pendant")],
     refs=[REF["rowan"]], comp="comp_rowan",
-    extra="A white-tailed deer doe is clearly visible beside her.")
+    extra="A white-tailed deer doe is clearly visible beside her. " + MISSION_RUINS)
 pic(id="R-02", title="Rowan full body", mvp=True, file="art/characters/r02_rowan_body.png",
     fmt="F2", fmt_fill=("full body, standing", "left"),
     chars=[("rowan", "standing still and at ease, slightly turned, one hand holding her pendant, head tilted as if listening to something far away")],
@@ -158,7 +165,7 @@ pic(id="M-03", title="Morgan expressions", mvp=True, file="art/characters/m03_mo
 pic(id="E-01", title="Ellis + fox select panel", mvp=True, file="art/characters/e01_ellis_select.png",
     fmt="F8", chars=[("ellis", "sitting on old stone ruins, forearm resting on her knee, glancing sideways with a thoughtful look")],
     refs=[REF["ellis"]], comp="comp_ellis",
-    extra="A gray fox is clearly visible beside her.")
+    extra="A gray fox is clearly visible beside her. " + MISSION_RUINS)
 pic(id="E-02", title="Ellis full body", mvp=True, file="art/characters/e02_ellis_body.png",
     fmt="F2", fmt_fill=("full body, crouching low on one knee", "left"),
     chars=[("ellis", "crouched low on one knee, glancing sideways with a sly half-smile, one hand pointing off to the side as if she just spotted another way out")],
@@ -205,6 +212,21 @@ pic(id="D-02", title="Chrono-Compass, cracked", mvp=True, file="art/props/d02_co
 pic(id="D-03", title="Chrono-Compass in two hands", mvp=True, file="art/props/d03_compass_hands.png",
     fmt="F4", compass="cracked",
     subject="Close-up of two young hands in worn sleeves holding the Chrono-Compass, which is blazing with bright blue-white light, streaks of light spiraling out between the fingers. Only the hands and the device; no faces.")
+pic(id="D-11", title="Chemistry field kit", mvp=True, file="art/props/d11_chem_kit.png",
+    fmt="F4",
+    subject="A scientist's chemistry field kit that could pass in 1836: an open leather roll holding a row of small corked glass vials with colored liquids and powders, a glass dropper, folded paper packets and a small brass balance scale. Glass, brass, leather and cloth only, nothing plastic. No people.")
+pic(id="D-12", title="Voltaic pile battery", mvp=True, file="art/props/d12_voltaic_pile.png",
+    fmt="F4", compass="cracked",
+    subject="A homemade voltaic pile battery standing in a shallow clay dish: a short stack of alternating copper coins and gray iron washers with thin cloth disks soaked in salt water between them. Two thin copper wires run from the top and bottom of the stack to the Chrono-Compass, whose blue glow is flickering back to life. No people.")
+pic(id="D-13", title="Indicator jars", mvp=True, file="art/props/d13_indicator_jars.png",
+    fmt="F4",
+    subject="A row of five small glass jars on a wooden lab table, each holding red-cabbage juice that has changed color: bright pink, red-purple, purple, blue-green and yellow-green, from acid to base. A cut purple cabbage and a glass dropper lie beside them. No people.")
+pic(id="D-14", title="Water filter", mvp=True, file="art/props/d14_water_filter.png",
+    fmt="F4",
+    subject="A handmade water filter from 1836: a cloth funnel hanging from a wooden frame, filled with layers of gravel, sand and black charcoal, with clear water dripping into a wooden bucket below. Beside it, a tin pot of muddy brown river water. No people.")
+pic(id="D-15", title="Invisible ink letter", mvp=True, file="art/props/d15_invisible_ink.png",
+    fmt="F4",
+    subject="A sheet of old paper held just above a candle flame by a hand at the edge of the picture. Hidden brown lines are appearing on the paper as it warms, like secret writing in lemon juice. The writing is only blurry, unreadable squiggles, with no real letters or words. A cut lemon sits beside the candle.")
 pic(id="U-01", title="Paper texture", mvp=True, file="art/ui/u01_paper.png",
     fmt="F7", fmt_fill=("warm cream rag paper",),
     subject="Just the paper surface: soft fibers, gentle grain and faint uneven tone. No people, no drawings.")
@@ -219,7 +241,17 @@ pic(id="U-08", title="Fox icon", mvp=True, file="art/ui/u08_icon_fox.png",
     subject="A small, simple ink-and-wash emblem of a gray fox's head, facing forward, like the little emblem next to Ellis's name on the reference board. Bold, clear shape that reads well when tiny. No people.")
 
 # --- A4 Scenes (MVP) -------------------------------------------------------
+pic(id="U-09", title="Chemistry flask icon", mvp=True, file="art/ui/u09_icon_flask.png",
+    fmt="F4", refs=[REF["board"] + " (style only)"],
+    subject="A small, simple ink-and-wash emblem of a round-bottomed glass chemistry flask with a cork, half full of glowing blue-green liquid with a few tiny bubbles rising. It's the game's \"science can be used here\" icon, so make it bold, clear and readable when tiny, in the same emblem style as the deer, horseshoe and fox emblems on the reference board. No people.")
+pic(id="U-10", title="Biology icon", mvp=True, file="art/ui/u10_icon_biology.png",
+    fmt="F4", refs=[REF["board"] + " (style only)"],
+    subject="A small, simple ink-and-wash emblem of a single green oak leaf seen through a round brass hand lens, the veins of the leaf magnified. It's the game's \"biology can be used here\" icon, so make it bold, clear and readable when tiny, in the same emblem style as the deer, horseshoe and fox emblems on the reference board. No people.")
+pic(id="U-11", title="Physics icon", mvp=True, file="art/ui/u11_icon_physics.png",
+    fmt="F4", refs=[REF["board"] + " (style only)"],
+    subject="A small, simple ink-and-wash emblem of a wooden lever balanced on a triangular stone fulcrum, lifting a small round weight, with a curved motion line. It's the game's \"physics can be used here\" icon, so make it bold, clear and readable when tiny, in the same emblem style as the deer, horseshoe and fox emblems on the reference board. No people.")
 pic(id="S-01", title="Title screen", mvp=True, file="art/scenes/s01_title.png", fmt="F1", refs=[REF["board"]],
+    extra=MISSION_RUINS,
     fmt_text="FORMAT: a wide title-screen background with no characters, keeping the left third as calm, open sky where the game's logo will go. Wide landscape composition.",
     scene=scene("the Texas Hill Country in spring, late golden sunset",
                 "no people",
@@ -230,9 +262,10 @@ pic(id="S-01", title="Title screen", mvp=True, file="art/scenes/s01_title.png", 
                 "wide establishing shot, framed by a live oak branch along the top right, a carpet of bluebonnets in the foreground leading the eye toward the ruins",
                 "warm golden sunset, hopeful and mysterious"))
 pic(id="P-01", title="Modern research site", mvp=True, file="art/scenes/p01_research_site.png", fmt="F1", modern=True,
+    extra=MISSION_RUINS,
     scene=scene(f"modern-day San Antonio, Texas, late at night, clear and still: {LOC['modern']}",
                 "no main characters; equipment only",
-                "a research team has set up a secret experiment",
+                "a team of three student scientists has set up a secret experiment",
                 "portable lights and equipment cases sit among the old stone mission ruins",
                 "a small brass device on a tripod is starting to glow blue",
                 "the small glowing brass device on its tripod in the middle of the ruins",
@@ -257,6 +290,7 @@ pic(id="P-03", title="1835 woods, riders approaching", mvp=True, file="art/scene
                 "low hidden view from inside the brush, framed by dark foreground leaves, sunbeams slanting through the mist",
                 "cold blue dawn fog with warm shafts of sunlight, tense"))
 pic(id="G-01", title="Gonzales town by the river", mvp=True, file="art/scenes/g01_gonzales_town.png", fmt="F1",
+    extra=GONZALES_RULE,
     scene=scene(f"early October 1835, late afternoon with a dusty golden sky: {LOC['gonzales']}",
                 "no main characters; small groups of settlers in the middle distance",
                 "riders have just brought news that Mexican soldiers are coming",
@@ -266,6 +300,7 @@ pic(id="G-01", title="Gonzales town by the river", mvp=True, file="art/scenes/g0
                 "wide establishing shot, framed by a dark cabin corner in the foreground, a dirt road leading toward the cannon",
                 "warm golden sunset, tense and quiet"))
 pic(id="G-02", title="Cannon close-up", mvp=True, file="art/scenes/g02_cannon_closeup.png", fmt="F1",
+    extra=GONZALES_RULE,
     scene=scene("Gonzales, early October 1835, late afternoon",
                 "no main characters; only the strong hands and homespun sleeves of settlers gripping the wooden cart wheel",
                 "Mexican soldiers have come to take the town's cannon back",
@@ -313,6 +348,7 @@ pic(id="A-02", title="Inside the Alamo courtyard", mvp=True, file="art/scenes/a0
                 "medium-wide shot, framed by a wooden cannon platform in the foreground, the old church front in the background",
                 "gray winter light with a warm glow from the campfire, tense but human"))
 pic(id="A-03", title="Night escape from the Alamo", mvp=True, file="art/scenes/a03_alamo_escape.png", fmt="F1",
+    extra=NO_HUMP,
     scene=scene("outside the Alamo walls, early March 1836, night",
                 "no people",
                 "cannon fire has broken part of the old adobe wall",
@@ -367,6 +403,7 @@ pic(id="J-01", title="Texian army camp", mvp=True, file="art/scenes/j01_army_cam
                 "wide shot framed by dripping oak branches in the foreground",
                 "gray rainy afternoon, weary but tense"))
 pic(id="J-02", title="Recon through tall grass", mvp=True, file="art/scenes/j02_recon_grass.png", fmt="F1",
+    extra=SAN_JACINTO_RULE,
     scene=scene(f"April 20, 1836, late afternoon: {LOC['sanjacinto']}",
                 "no main characters; Mexican army soldiers in dark blue coats resting and working behind their barricade, tents behind them",
                 "a scout has crept close to the enemy camp",
@@ -376,6 +413,7 @@ pic(id="J-02", title="Recon through tall grass", mvp=True, file="art/scenes/j02_
                 "hidden low view through tall grass, blades of grass blurred in the foreground",
                 "warm late-afternoon light, quiet and tense"))
 pic(id="J-03", title="San Jacinto battlefield", mvp=True, file="art/scenes/j03_battlefield.png", fmt="F1",
+    extra=SAN_JACINTO_RULE,
     scene=scene(f"April 21, 1836, mid-afternoon: {LOC['sanjacinto']}",
                 "no main characters; tiny distant lines of Texian volunteers charging across the open prairie toward the Mexican camp, small flags, everything far away",
                 "the Texian army has suddenly attacked",
@@ -428,14 +466,17 @@ pic(id="F-01", title="Tall grass layer", mvp=True, file="art/foreground/f01_gras
 
 # --- B Optional ------------------------------------------------------------
 pic(id="C-13", title="Mexican army soldiers (group)", mvp=False, file="art/characters/c13_mexican_soldiers.png",
+    transparent=True,
     fmt="F2", refs=[REF["story"] + " (style only)"],
     fmt_text="FORMAT: a full-body group of three figures standing together, on a plain flat cream background with nothing else, so it can be cut out easily.",
     subject="Three Mexican army soldiers of 1836 standing together: dark blue coats with red collars and cuffs, white crossbelts, light trousers, tall black shako hats, muskets with bayonets. One young and nervous, one older and tired, one looking off to the side. Ordinary people, not villains.")
 pic(id="C-12", title="Texian volunteers (group)", mvp=False, file="art/characters/c12_texian_group.png",
+    transparent=True,
     fmt="F2", refs=[REF["story"] + " (style only)"],
     fmt_text="FORMAT: a full-body group of three figures standing together, on a plain flat cream background with nothing else, so it can be cut out easily.",
     subject="Three Texian volunteers of 1836 standing together in everyday frontier clothes: homespun shirts, a frock coat, slouch hats, long rifles, no uniforms. One young, one bearded and older, one Tejano volunteer in a wide-brimmed hat and serape.")
 pic(id="J-04", title="Return Window in the oak grove", mvp=False, file="art/scenes/j04_return_window.png", fmt="F1",
+    extra=SAN_JACINTO_RULE,
     window=True,
     scene=scene(f"April 21, 1836, late afternoon: {LOC['sanjacinto']}",
                 "no people",
@@ -458,13 +499,14 @@ pic(id="M-04", title="Morgan epilogue", mvp=False, file="art/characters/m04_morg
                 "the adventure is over", "Morgan thinks about the people she protected", "she is about to turn and wave to someone",
                 "Morgan's face, softly lit by the sunset", "medium shot, waist-up, a horse grazing far in the background", "warm golden sunset, proud and reflective"))
 pic(id="E-04", title="Ellis epilogue", mvp=False, file="art/characters/e04_ellis_epilogue.png", fmt="F5",
+    animals="No fox and no other animals in this picture.",
     chars=[("ellis", "perched on a low stone wall, turning a small brass compass in her fingers with a satisfied half-smile")],
-    refs=[REF["ellis"]],
+    refs=[REF["ellis"]], extra=MISSION_RUINS,
     scene=scene("old stone ruins on a Texas hill at sunset", "Ellis (described above)",
                 "the adventure is over", "Ellis remembers every clever escape", "she is already planning the next one",
                 "Ellis's face and the compass, softly lit by the sunset", "medium shot, waist-up, ruins framing her", "warm golden sunset, clever and reflective"))
 pic(id="N-01", title="Map of Texas, 1836", mvp=False, file="art/scenes/n01_texas_map.png", fmt="F4",
-    subject="A hand-drawn map of Texas in 1836 on old, slightly stained paper: the Gulf of Mexico coastline, rivers drawn as wavy ink lines flowing to the coast, small ink dots for towns, a simple compass rose in one corner. No words, no labels, no letters anywhere. No people.")
+    subject="A hand-drawn explorer's map of the Texas region in 1836 on old, slightly stained paper: only the Gulf of Mexico coastline and the rivers drawn as wavy ink lines flowing to the coast, with NO state outline, NO border lines and NO panhandle shape (the modern borders did not exist yet), the land simply fading into the paper at the edges, small ink dots for towns, a simple compass rose in one corner. No words, no labels, no letters anywhere. No people.")
 pic(id="C-04", title="Josefa expressions", mvp=False, file="art/characters/c04_josefa_expressions.png",
     fmt="F3", fmt_fill=tuple(EXPRESSIONS["josefa"]),
     chars=[("josefa", "shown head and shoulders in four different expressions")],
@@ -501,6 +543,7 @@ pic(id="B-02", title="Inside the Treviño home", mvp=False, file="art/scenes/b02
                 "medium-wide shot, framed by a rough wooden doorway in the foreground",
                 "candlelit night, deep indigo shadows, warm and safe but worried"))
 pic(id="G-03", title="Soldiers across the river", mvp=False, file="art/scenes/g03_soldiers_river.png", fmt="F1",
+    extra=GONZALES_RULE,
     scene=scene("the banks of the Guadalupe River near Gonzales, early October 1835, early morning",
                 "no main characters; a line of Mexican army cavalry soldiers in dark blue coats with red trim, waiting on horseback on the far bank",
                 "soldiers have arrived to demand the town's cannon",
@@ -510,6 +553,7 @@ pic(id="G-03", title="Soldiers across the river", mvp=False, file="art/scenes/g0
                 "wide shot from behind tall reeds on the near bank, the river leading the eye across",
                 "cold blue dawn fog, quiet and tense"))
 pic(id="G-04", title="Sneaking path in Gonzales", mvp=False, file="art/scenes/g04_sneak_path.png", fmt="F1",
+    extra=GONZALES_RULE,
     scene=scene("behind the log cabins of Gonzales, early October 1835, late afternoon",
                 "no main characters; settlers' shadows far off near the cabins",
                 "everyone's attention is on the cannon",
@@ -562,9 +606,16 @@ pic(id="F-05", title="Wall edge layer", mvp=False, file="art/foreground/f05_wall
     fmt="F6", fmt_fill=("a broken adobe wall edge", "left side"),
     subject="The crumbling edge of an old adobe wall with a few loose bricks. No people.")
 pic(id="C-14", title="Fleeing family (group)", mvp=False, file="art/characters/c14_refugee_family.png",
+    transparent=True,
     fmt="F2", refs=[REF["story"] + " (style only)"],
     fmt_text="FORMAT: a full-body group of figures walking together, on a plain flat cream background with nothing else, so it can be cut out easily.",
     subject="A family fleeing in 1836, walking together and carrying bundles: a father with a heavy pack, a mother holding a small child, an older girl carrying a chicken basket. Tired but determined, wearing simple homespun clothes and shawls.")
+pic(id="D-16", title="Boiling cloths", mvp=False, file="art/props/d16_boiling_cloths.png",
+    fmt="F4",
+    subject="A dented iron pot of water boiling over a small campfire, strips of clean white cloth swirling in it, a little sack of salt and a wooden spoon beside it. No people.")
+pic(id="D-17", title="Drying gunpowder", mvp=False, file="art/props/d17_drying_powder.png",
+    fmt="F4",
+    subject="A small amount of damp dark gunpowder spread thin on a flat cloth to dry in bright sunshine on a wooden plank, far from any fire, an empty powder horn beside it. Calm and safe. No people.")
 pic(id="D-07", title="Come and Take It flag", mvp=False, file="art/props/d07_gonzales_flag.png",
     fmt="F4", extra="The flag has NO words or letters on it.",
     subject="A homemade white cloth flag from 1835 hanging from a wooden pole, with a simple black cannon shape and a single black five-pointed star above it. No people.")
@@ -607,8 +658,22 @@ pic(id="U-05", title="Ink stamp marks", mvp=False, file="art/ui/u05_stamps.png",
 # 3. Assemble
 # ---------------------------------------------------------------------------
 
+def reference_note(refs):
+    """Tell the image model how to use each uploaded reference."""
+    if not refs:
+        return None
+    if all("style only" in r for r in refs):
+        return ("REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting "
+                "and lighting style, but NOT its people, faces, words, panel borders or layout.")
+    return ("REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same "
+            "face, hair, clothing, colors, accessories and art style.")
+
+
 def assemble(p, B, F):
     parts = [B["spine"]]
+    note = reference_note(p["refs"])
+    if note:
+        parts.insert(0, note)
     for key, action in p["chars"]:
         parts.append(fill(B[key], f"In this picture: {action}."))
     if p.get("compass"):
@@ -631,6 +696,12 @@ def assemble(p, B, F):
         parts.append(f"SUBJECT: {p['subject']}")
     if p.get("extra"):
         parts.append(p["extra"])
+    if p.get("animals"):
+        parts.append(p["animals"])
+    if p.get("expr"):
+        parts.append("IMPORTANT: this is a character expression sheet, NOT a scene. Show exactly four separate "
+                     "head-and-shoulders portraits of the same person in a 2-by-2 grid, on a plain cream background "
+                     "with no scenery, no buildings and no other people.")
     fmt = p.get("fmt_text") or fill(F[p["fmt"]], *p["fmt_fill"])
     if p.get("pronoun"):
         fmt = fmt.replace("her own", f"{p['pronoun']} own")
@@ -685,7 +756,9 @@ def main():
     ids = [p["id"] for p in P]
     assert len(ids) == len(set(ids)), "duplicate IDs"
     mvp = sum(p["mvp"] for p in P)
-    out = [HEADER, f"**{len(P)} pictures: ⭐ {mvp} MVP + ➕ {len(P) - mvp} optional.**\n\n## Contents\n"]
+    done = sum((ROOT / p["file"]).exists() for p in P)
+    out = [HEADER, f"**{len(P)} pictures: ⭐ {mvp} MVP + ➕ {len(P) - mvp} optional. ✅ {done} finished so far** "
+                   "(ticks update automatically when the file is in its folder).\n\n## Contents\n"]
     for title, pred in SECTIONS:
         items = [p for p in P if pred(p)]
         out.append(f"- **{title}** ({len(items)}): " + ", ".join(p["id"] for p in items))
@@ -695,7 +768,8 @@ def main():
         out.append(f"\n---\n\n## {title} ({len(items)})\n")
         for p in items:
             refs = "<br>".join(f"`{r.split(' (')[0]}`" + (" (style only)" if "style only" in r else "") for r in p["refs"]) or "nothing"
-            out.append(f"### ☐ {p['id']} · {p['title']}\n")
+            box = "✅" if (ROOT / p["file"]).exists() else "☐"
+            out.append(f"### {box} {p['id']} · {p['title']}\n")
             out.append("| 📎 Upload | 📐 Shape | 💾 Save as |\n|---|---|---|")
             out.append(f"| {refs} | {SHAPES[p['fmt']]} | `{p['file']}` |\n")
             if any(r.startswith("art/characters/") for r in p["refs"]):

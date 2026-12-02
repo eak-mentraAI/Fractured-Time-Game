@@ -14,7 +14,7 @@ Source assets: [spec v0.3](docs/design/Texas_Fractured_Time_Game_Spec_v0.3.docx)
 - [x] Spec v0.3 is authoritative. `art/reference/ref_style_storyboard.png` is an art-style reference only.
 - [x] Chapter flow follows spec v0.3, with the Declaration shown as a dated flashback card in the Spring 1836 montage.
 - [x] Ending rules and every state variable are locked in [docs/GAME_STATE.md](docs/GAME_STATE.md), the gameplay rules contract. Paradox = Time Ripples ≥ 70.
-- [x] Art direction, AI prompts and the full art list are in [ART_GUIDE.md](ART_GUIDE.md) (45 MVP + 36 optional images).
+- [x] Art direction, AI prompts and the full art list are in [ART_GUIDE.md](ART_GUIDE.md) (53 MVP + 38 optional images).
 - [x] Controller: a standard Bluetooth **Xbox Wireless** or **PlayStation DualShock 4 / DualSense** controller instead of an arcade encoder. Safari maps both to the Gamepad API "standard" layout. Show Xbox A/B/X/Y glyphs by default, and PlayStation shapes when `gamepad.id` matches DualShock/DualSense. Touch stays as the fallback.
 
 **Still open**
@@ -39,6 +39,7 @@ Source assets: [spec v0.3](docs/design/Texas_Fractured_Time_Game_Spec_v0.3.docx)
 - [ ] `GameState` type + initial state (all vars from §6 plus `characterId`, `tutorialCompleted`, `visitedNodes`, `choiceLog`)
 - [ ] Condition/predicate language (e.g. `{ var: "suspicion", gte: 70 }`, `{ characterId: "rowan" }`, `all/any/not`)
 - [ ] Effect language (add/set/clamp/addToSet), with clamping to declared ranges
+- [ ] `science_puzzle` interaction kind (untimed, 3 answers, discipline, specialty bonuses, note unlocks on right *or* wrong)
 - [ ] Pure reducer: `(state, event) → state` for choice / timeout / QTE success / fail
 - [ ] Transition resolver + deterministic outcomes (same state + input = same result)
 - [ ] `CharacterCatalog` (immutable data) + `CharacterAdvantageResolver` (timing multipliers, extra recovery, detection window, all data-driven)
@@ -107,6 +108,8 @@ Follow the v0.3 flow: Title → Select → Tutorial → Fracture → Gonzales �
 - [ ] **C5 Road to San Jacinto:** knowledge claim (credible / doubted / exposed); recon stealth QTE; Ellis-specific talk-past-guard option
 - [ ] **C6 Eighteen Minutes, Apr 21 1836:** companion choice (help / leave / hide & activate / give device); multi-stage extraction QTE
 - [ ] **Endings:** Observer / Protector / Stranded / Paradox illustrated cards + 12 character epilogue lines
+- [ ] **Science puzzles** (critical requirement): 6 chemistry + 3 biology/physics, per GAME_STATE.md §5b, each with a Science Notebook card labeled "Known in 1836?"; science cue icons (flask / leaf / lever)
+- [ ] Science teacher review of every Science Notebook card (accuracy, grade level, safety wording)
 - [ ] Delayed callbacks: saved courier or helped family reappears later (at least 2)
 - [ ] Each character: ≥2 visibly different dialogue/interaction moments (acceptance gate #3)
 - [ ] Historical anchor entries: date, place, summary, sources, review status, "fictionalized" flag
@@ -115,8 +118,9 @@ Follow the v0.3 flow: Title → Select → Tutorial → Fracture → Gonzales �
 ## 9. Art & audio production
 
 - [x] Style guide, character descriptions and AI prompts → [ART_GUIDE.md](ART_GUIDE.md)
-- [x] Ready-to-paste prompts for all 81 images → [ART_PROMPTS.md](ART_PROMPTS.md) (regenerate with `python3 tools/build_art_prompts.py`)
-- [ ] Generate the 45 MVP images in ART_GUIDE.md §8A (characters first, using the locked references in `art/reference/`); the 36 optional images come after
+- [x] Ready-to-paste prompts for all 91 images → [ART_PROMPTS.md](ART_PROMPTS.md) (regenerate with `python3 tools/build_art_prompts.py`)
+- [x] API generator: `tools/generate_art.py` (OpenAI `gpt-image-2.6-sunburst`, ~6¢/image). Drafts go to `art/drafts/`, and `promote` copies reviewed ones to their final path. The key comes from the environment and is never stored in this repo.
+- [ ] Generate the 53 MVP images in ART_GUIDE.md §8A (characters first, using the locked references in `art/reference/`); the 38 optional images come after
 - [ ] Asset spec: resolution, layer naming, export format (WebP/AVIF + PNG fallback), texture-memory budget per scene
 - [ ] UI kit: stamped field-note panels, choice cards, timer bar, button glyphs, chapter cards
 - [ ] Audio: sparse score cues, ambient beds per location, UI confirm/tension SFX, all local (AAC/MP3 for Safari)

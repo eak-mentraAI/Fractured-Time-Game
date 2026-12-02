@@ -24,15 +24,17 @@ Audience: middle-school players. Rules are kept simple enough that a player can 
 | Ending priority | Stranded > Paradox > Protector > Observer |
 | Choice timer | 12 s by default (the longest the spec allows, picked for younger players). Can be stretched or turned off in Settings. |
 | QTE failure | Never a game over. A failed QTE changes the story or the meters. |
+| **Science team** *(user requirement, overrides spec v0.3)* | Rowan, Morgan and Ellis are a team of **student scientists** in a summer research program. The girl you pick is the one the fracture throws into 1835. The other two stay in the present as her lab teammates: they teach the tutorial and appear in the endings. |
+| **Chemistry** *(critical requirement)* | Chemistry is a core mechanic, not decoration. Every chapter has a **chemistry puzzle** (§5b) solved with real science that existed in 1836. **Biology and physics moments** add variety, but chemistry stays the core. Each girl has a chemistry specialty, and the journal has a **Science Notebook** next to the history Archive. |
 | Choice buttons | Four options map to face buttons A / B / X / Y (Cross / Circle / Square / Triangle on PlayStation). A character-only option *replaces* one slot. |
 
 ## 1. Cast & key names
 
 | ID | Name | Who | Notes |
 |---|---|---|---|
-| `rowan` | Rowan | Playable, 13, the Observer (deer) | |
-| `morgan` | Morgan | Playable, 14, the Protector (horse) | |
-| `ellis` | Ellis | Playable, 13, the Strategist (fox) | |
+| `rowan` | Rowan | Playable, 13, the Observer (deer) | **Analytical chemist**: tests, indicators, identifying substances |
+| `morgan` | Morgan | Playable, 14, the Protector (horse) | **Medical chemist**: clean water, antiseptics, remedies |
+| `ellis` | Ellis | Playable, 13, the Strategist (fox) | **Reaction chemist / inventor**: reactions, electricity, building things |
 | `courier` | Jonah Pryor | Fictional 16-year-old Alamo courier | Emotional centerpiece. Possible final companion. |
 | `josefa` | Josefa Treviño | Fictional Tejana mother, Béxar | "The family" in `family_trust` |
 | `tomas` | Tomás Treviño | Josefa's 11-year-old son | Possible final companion |
@@ -61,7 +63,7 @@ Real historical figures (Houston, Santa Anna, Travis, delegates) are seen only a
 | `family_trust` | int −2..+2 | 0 | Trust in the Treviño family (journal) | ≥1 → shelter, their wagon in the Scrape, Josefa vouches for you, Tomás can be your companion |
 | `courier_trust` | int −2..+2 | 0 | Trust in Jonah (journal) | Changes his dialogue; flavors the Protector epilogue |
 | **Resources** | | | | |
-| `supplies` | int 0–3 | 1 | 🎒 icons | Spend to help people or repair the device |
+| `supplies` | int 0–3 | 1 | 🎒 **Field Kit** icons | Salt, vinegar, charcoal, copper wire, clean cloth. Spend to help people, or to retry a failed device repair. |
 | `recoveries_left` | int 0–1 | from character (Ellis 1, others 0) | "Second chance" badge | Retry one failed sneak, trick or escape QTE |
 | **Story choices** | | | | |
 | `cover_identity` | `unset \| louisiana \| confused \| fled \| truth` | `unset` | — | Gonzales dialogue; whether the San Jacinto knowledge claim is believed |
@@ -83,6 +85,9 @@ Real historical figures (Houston, Santa Anna, Travis, delegates) are seen only a
 | `ending` | `unset \| observer \| protector \| stranded \| paradox` | `unset` | Ending card | Computed once (§7) |
 | **Archive** | | | | |
 | `historical_records` | set of record IDs | ∅ | Journal "Archive x / 9" | Archive entries, recap, Observer epilogue |
+| `science_notes` | set of note IDs | ∅ | Journal "Science Notebook x / 9" | Unlocked by every chemistry puzzle, **right or wrong**, so you always learn the science |
+
+Science note IDs (9): chemistry `acids_bases`, `fire_triangle`, `oxidation`, `sterilization`, `filtration`, `electrochemistry` · physics `simple_machines`, `speed_of_sound` · biology `animal_behavior`.
 
 Record IDs (9): `gonzales`, `gonzales_mexican_view`, `bexar`, `alamo`, `declaration`, `goliad`, `goliad_testimony`, `runaway_scrape`, `san_jacinto`.
 
@@ -97,6 +102,16 @@ Record IDs (9): `gonzales`, `gonzales_mexican_view`, `bexar`, `alamo`, `declarat
 ---
 
 ## 3. Character advantages (data, not code)
+
+**Science specialties** (used in the science puzzles, §5b):
+
+| Character | Specialty | In chemistry puzzles |
+|---|---|---|
+| Rowan | Analytical chemist | **"Run a test first"**: in any science puzzle she can cross out one wrong option before answering. Bonus on the biology puzzle (`BIO_BIRDS`). |
+| Morgan | Medical chemist | Correct answers on **medicine, water and force** puzzles (`CHEM_WOUNDS`, `CHEM_WATER`, `PHYS_LEVER`) give a bonus effect |
+| Ellis | Reaction chemist / inventor | Correct answers on **build and measure** puzzles (`CHEM_INK`, `CHEM_BATTERY`, `PHYS_SOUND`) give a bonus effect; her recovery can also retry a failed science puzzle |
+
+**Action advantages:**
 
 | Character | Advantage | Numbers | Character-only options |
 |---|---|---|---|
@@ -123,6 +138,7 @@ QTE categories: **stealth** (P0_HIDE, C1_SNEAK, C2_STREETS, S_RECON), **physical
   - Counts: telling someone the future (truth +25, warn Jonah +20, reveal plans +25), someone seeing the device work (`exposeDevice` +15), leading others along a route you only know from the device (+10; smaller because nobody learns where it came from).
   - Doesn't count: using the device privately (checking it, repairing it, reading your own records), or helping people with ordinary skills and supplies.
   - The device screen shows this rule the first time the meter moves.
+- **Science and Time Ripples:** chemistry that was **known in 1836** is safe to use. Explaining science that **hadn't been discovered yet** (germ theory, for example) raises Time Ripples like any other future knowledge. Every Science Notebook entry is labeled "Known in 1836" or "Not discovered until [year]", so players learn when ideas came from.
 - **`exposeDevice` macro:** `timeline_risk +15`, `suspicion +10`, `device_exposed = true`.
 - **Feedback:** every effect that changes a relationship or meter shows a short toast, e.g. "Jonah will remember that." or "🌀 Time ripples."
 - **Determinism:** same state + same inputs = same result. No random rolls.
@@ -165,6 +181,8 @@ Riders find you in the brush with the Chrono-Compass glowing.
 - **QTE `C1_CANNON`**: physical, alternating rhythm, 10 s. ✓ suspicion −5 ("one of us") · ✗ device_integrity −10.
 - **QTE `C1_SNEAK`**: stealth, move/freeze, 15 s. ✓ nothing · ✗ suspicion +10.
 
+**Chemistry puzzle:** `CHEM_POWDER` (§5b), after the choice and before the QTE.
+
 **Exit:** records += `gonzales`.
 
 ### C2 — Road to Béxar (Dec 1835)
@@ -183,6 +201,8 @@ Riders find you in the brush with the Chrono-Compass glowing.
 
 - **QTE `C2_STREETS`**: stealth, move/freeze, 15 s. ✓ nothing · ✗ suspicion +10, device_integrity −10.
 - **QTE `C2_TRICK`**: trick, timed decision, 8 s. ✓ nothing · ✗ suspicion +15.
+
+**Chemistry puzzle:** `CHEM_INK` (§5b), after the QTE.
 
 **Exit:** `shelter_available = family_trust ≥ 1`; records += `bexar`.
 
@@ -205,6 +225,8 @@ The choice sets only what Jonah **agrees** to (`courier_plan`). His real fate is
 | Y | Offer to carry a message together | `courier_plan=leave_together`, courier_trust +1 |
 
 `leave_alone`: Jonah rides out with a dispatch **before** your escape. A short scene shows him leaving, so his fate doesn't depend on your QTE.
+
+**Chemistry puzzle:** `CHEM_WOUNDS` (§5b), during the siege, after the courier choice.
 
 **QTE `C3_ESCAPE`**: escape, 3-stage directional sequence. ✓ nothing · ✗ device_integrity −20, suspicion +10.
 
@@ -239,13 +261,15 @@ Then: records += `alamo`. If `courier_fate=lost`, add a memorial entry to the jo
 - **QTE `C4_WAGON`**: physical, alternating rhythm, 10 s. ✓ supplies +1, suspicion −5, family_trust +1 if `shelter_available` · ✗ supplies −1, device_integrity −10.
 - **QTE `C4_CROSSING`**: physical, alternating rhythm, 12 s. ✓ nothing · ✗ supplies −1, device_integrity −15.
 
+**Chemistry puzzle:** `CHEM_WATER` (§5b), after the crossing.
+
 **Exit:** records += `runaway_scrape`.
 
 ### S1 — Houston's Army (camp, mid-April 1836)
 
 **Entry:** `suspicion ≥ 70` → **interrogation variant** (Captain Reed questions you before anything else). If `device_exposed`, Reed has heard about the glowing watch (dialogue only).
 
-**Repair moment** (shown only if supplies ≥1 and device_integrity < 60): "Use supplies to fix the Chrono-Compass?" Yes → supplies −1, device_integrity +25.
+**Chemistry puzzle:** `CHEM_BATTERY` (§5b), building a battery to recharge the Chrono-Compass. It replaces the old supplies-only repair.
 
 **Choice `C5_CLAIM`** "You seem to know a lot about their movements." (timeout → B)
 
@@ -282,6 +306,35 @@ Difficulty = 2, +1 if `final_choice=help`, −1 if `leave`, −1 if `intel`, +1 
 If `return_window=false` → `extraction_result=fail`.
 
 ---
+
+## 5b. Science puzzles (chemistry first)
+
+**How a science puzzle works** (interaction kind `science_puzzle`, with a `discipline` of `chemistry`, `biology` or `physics`)
+- A short illustrated problem with three answers on A / B / X. **No timer.** It's a thinking puzzle, not a reflex test.
+- After answering, a **Science Notebook card** explains the real chemistry in 2–3 sentences written for middle schoolers. It's labeled **Known in 1836** or **Not discovered until [year]**.
+- A wrong answer is a fail edge (the story continues) and **still unlocks the note**, so the player always learns the science.
+- **🧪 Science cue:** whenever a science puzzle is available, a glowing icon appears at the edge of the screen: a **flask** for chemistry (U-09), a **leaf under a hand lens** for biology (U-10), a **lever** for physics (U-11). Pressing INTERACT (or tapping the icon) opens the puzzle. The girls never carry visible gear, so the icon is how players learn "science can help here."
+- Specialty bonuses are in §3.
+- **Safety rule:** the game explains concepts and safe practice. It never gives step-by-step recipes for anything dangerous (gunpowder is only discussed as "fuel + oxidizer + heat", never mixed or made). Wrong answers that would be unsafe get a clear "never do this" note.
+
+| ID | Where | Problem | Answers (✓ = correct) | ✓ effect | ✗ effect | Science note |
+|---|---|---|---|---|---|---|
+| `CHEM_INDICATOR` | Tutorial (present-day lab, taught by your two teammates) | Which jar holds the acid? | A: add red-cabbage juice and look for pink ✓ · B: taste it ✗ (never taste lab chemicals!) · X: smell it closely ✗ | Practice only | Practice only | `acids_bases`: plant dyes change color in acids and bases. *Known in 1836* (the pH scale came in 1909). |
+| `CHEM_POWDER` | C1 Gonzales | The settlers' gunpowder got soaked crossing the river and won't light. | A: spread it thin on a cloth to dry in the sun, far from any flame ✓ · B: warm it beside the campfire ✗ (dangerous!) · X: pour more powder on top ✗ | suspicion −5; if `gonzales_choice=cannon`, C1_CANNON's window +1 s | suspicion +5 | `fire_triangle`: burning needs fuel, oxygen (here from an oxidizer) and heat. Water blocks the reaction. *Known in 1836.* |
+| `CHEM_INK` | C2 Béxar | Get a secret warning to Josefa without the patrol reading it. | A: write with lemon juice; it turns brown when she warms the paper ✓ · B: write with plain water ✗ · X: write with ordinary ink ✗ | family_trust +1; **Ellis:** also suspicion −5 (she adds a decoy message) | suspicion +5 | `oxidation`: heat makes the dried juice oxidize and brown faster than the paper. *Known in 1836* (used for centuries). |
+| `CHEM_WOUNDS` | C3 Alamo siege | The surgeon has wounded defenders and only dirty cloths. | A: boil the cloths and water and add a little salt ✓ · B: explain germs and bacteria to the surgeon ✓ but timeline_risk +10 · X: pack the wound with gunpowder ✗ (an old folk remedy) | suspicion −5; **Morgan:** courier_trust +1 (Jonah sees you help) | suspicion +5 | `sterilization`: boiling kills microbes. *Boiling: known in 1836. Germ theory: not accepted until the 1860s.* |
+| `CHEM_WATER` | Montage, Runaway Scrape | Families are drinking muddy river water and children are getting sick. | A: let the mud settle, pour it through sand and charcoal, then boil it ✓ · B: just strain it through a cloth ✗ (removes mud, not germs) · X: add a pinch of gunpowder ✗ | suspicion −5; family_trust +1 if `shelter_available`; **Morgan:** supplies +1 (grateful families share food) | supplies −1 (someone gets sick and you use your kit) | `filtration`: sand traps particles, charcoal grabs dissolved chemicals, boiling kills microbes. *Known in 1836.* |
+| `CHEM_BATTERY` | S1 Houston's camp | The Chrono-Compass is dying. You need electricity in 1836. | A: stack copper coins and iron washers with salt-water-soaked cloth between them ✓ (a voltaic pile) · B: rub it with wool ✗ (static is too weak) · X: leave it in the sun ✗ | device_integrity +25; **Ellis:** +35 instead | If supplies ≥1, you may retry once (supplies −1); otherwise no change | `electrochemistry`: two different metals in salt water react and push electrons through a wire. *Known in 1836* (Volta, 1800). |
+
+**Biology and physics moments**
+
+| ID | Where | Problem | Answers (✓ = correct) | ✓ effect | ✗ effect | Science note |
+|---|---|---|---|---|---|---|
+| `PHYS_SOUND` | C3 Alamo, before the escape | When is it safe to slip out? Cannon flash, then boom… | A: count the seconds between flash and boom (sound travels about 1 km every 3 seconds), and go while the far guns are busy ✓ · B: go the moment you see a flash ✗ · X: wait for total silence ✗ (it never comes) | C3_ESCAPE has one fewer stage; **Ellis:** also suspicion −5 | none | `speed_of_sound`: light arrives almost instantly, sound much later, so the gap tells you how far away the gun is. *Known in 1836.* |
+| `PHYS_LEVER` | Montage, Runaway Scrape, if you chose **A** (free the wagon) | The wheel is too heavy to lift. | A: wedge a long pole under the axle over a rock and push down on the far end ✓ (lever and fulcrum) · B: push harder on the wheel itself ✗ · X: pull from the front with the oxen and everyone at once ✗ (sinks deeper) | C4_WAGON window +1 s; **Morgan:** +2 s instead | none | `simple_machines`: a long lever lets a small push lift a heavy load. *Known in 1836* (Archimedes!). |
+| `BIO_BIRDS` | S1 recon, before S_RECON | Where are the hidden sentries? | A: watch where the birds stop singing and fly away ✓ · B: listen for snoring ✗ · X: walk straight in to check ✗ | S_RECON window +2 s; **Rowan:** also intel=true even if the QTE fails | none | `animal_behavior`: birds go quiet and flee when people are near, which gives hidden people away. *Known in 1836.* |
+
+Ellis's recovery (§3) can be spent to retry any failed science puzzle once.
 
 ### Demo — bridge and snapshot
 
@@ -332,6 +385,7 @@ W = written, R = read (condition or callback), — = untouched
 | `return_window` | — | — | — | — | — | — | W R | R |
 | `extraction_result` | — | — | — | — | — | — | W | **R** |
 | `historical_records` | — | W | W | W | W | — | W | R |
+| `science_notes` | W (tutorial) | W | W | W | W | W | — | R |
 
 Delayed callbacks (spec: "every decision has a traceable consequence"):
 
@@ -358,6 +412,8 @@ Checked in this order (first match wins):
 
 Recap screen explains it in kid language, e.g. Paradox: "You told people about the future too many times. Time noticed."
 
+**Team reunion** (the two teammates you didn't pick): Observer and Protector end with the team back together in the lab. In Stranded, the teammates are still working on the window, a hopeful ending. In Paradox, they're there but something about them is subtly different.
+
 **Character epilogue** (one line or card per character × ending = 12):
 - Rowan: what she noticed (uses `goliad_testimony`, `courier_trust`)
 - Morgan: whom she protected (uses `companion`, `bexar_choice`, `montage_choice`)
@@ -372,13 +428,13 @@ Recap screen explains it in kid language, e.g. Paradox: "You told people about t
 | Device Power | 80 → 0 only if almost every QTE fails and you skip the repair | So Stranded-by-damage is rare; Stranded mostly comes from a failed extraction or Give Device |
 | Endings per character | All 4 reachable for all 3 | Must be confirmed by automated graph tests |
 
-Decisions per run: 7 main + repair + Rowan's Goliad prompt = 8–9 (spec target 8–12). QTEs per run: 6–8. Optional: add 1–2 small-talk choices per chapter that only change trust by ±1.
+Decisions per run: 7 main + Rowan's Goliad prompt = 8 (spec target 8–12), plus 5 chemistry puzzles (6 with the tutorial) and 2–3 biology/physics moments. QTEs per run: 6–8. Optional: add 1–2 small-talk choices per chapter that only change trust by ±1.
 
-**8–12 min demo path:** `run_mode=demo`. Skip the tutorial → P0 → C1 → C3 → *bridge cards* → S2. See the Demo snapshot below.
+**8–12 min demo path:** `run_mode=demo`. Skip the tutorial → P0 → C1 → C3 → *bridge cards* → `CHEM_BATTERY` → S2. The demo still shows 3 chemistry puzzles (powder, wounds, battery) and 1 physics moment (sound). See the Demo snapshot below.
 
 ## 9. What the player sees (HUD & journal)
 
-- **During play:** no meters on screen, only toasts after effects ("🌀 Time ripples", "Josefa will remember that.").
+- **During play:** no meters on screen. The 🧪 flask icon appears when chemistry can be used (§5b), and toasts show after effects ("🌀 Time ripples", "Josefa will remember that.").
 - **DEVICE button → Chrono-Compass screen:**
   - 👁 Eyes on You: Unnoticed (0–39) · Watched (40–69) · Suspected (70+)
   - 🌀 Time Ripples: Calm (0–39) · Rippling (40–69) · Breaking (70+)
@@ -417,6 +473,7 @@ export const initialRunState = (characterId: CharacterId, runMode: RunMode = 'fu
   extraction_result: 'unset',
   ending: 'unset',
   historical_records: [],
+  science_notes: [],
 });
 ```
 
@@ -432,3 +489,4 @@ Run on every build against the real content data. **Reachability is proved by pl
 6. Every QTE failure leads to a node that lets the story continue.
 7. The full path and the demo path both complete for every character, within the time budget.
 8. The story graph (`.dot` / `.svg`) is generated from the same data and attached to the build.
+9. Every full run hits at least 5 chemistry puzzles plus at least 1 biology and 1 physics moment (the demo: at least 3 chemistry and 1 physics), and every puzzle has a Science Notebook note with a "Known in 1836?" label.

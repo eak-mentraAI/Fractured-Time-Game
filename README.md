@@ -13,7 +13,7 @@ A hand-illustrated, choice-driven adventure through the Texas Revolution (1835�
 ├── README.md            ← you are here
 ├── TODO.md              ← build checklist and open decisions
 ├── ART_GUIDE.md         ← art style, characters, rules and fixes
-├── ART_PROMPTS.md       ← 81 ready-to-paste AI prompts (generated)
+├── ART_PROMPTS.md       ← 91 ready-to-paste AI prompts (generated)
 ├── tools/               ← build_art_prompts.py regenerates ART_PROMPTS.md
 ├── docs/
 │   ├── GAME_STATE.md    ← gameplay rules contract: variables, choices, QTEs, endings

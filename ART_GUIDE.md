@@ -29,7 +29,7 @@ This guide has everything you need to make the game's art with an AI image tool.
 5. 🏞️ Scene Builder
 6. 🖼️ Format Blocks
 7. 📜 History Cheat-Sheet
-8. ✅ Art Checklist (⭐ MVP 45 + optional 36)
+8. ✅ Art Checklist (⭐ MVP 53 + optional 38)
 9. 🛠️ Fixing Problems
 
 ---
@@ -86,7 +86,8 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 
 **Rules for all three girls**
 - About 12–15 years old. They look like **real kids**, not grown-ups.
-- They wear their **research-team travel clothes**: made to blend into the 1830s.
+- They're a **team of student scientists** (chemists!) from a summer research program. They wear **research-team travel clothes** made to blend into the 1830s.
+- 🧪 **Don't draw science gear on the girls.** Their outfits stay exactly like the locked references. The game shows science with separate **icons** that appear whenever science can be used (U-09 flask for chemistry, U-10 leaf for biology, U-11 lever for physics), and with the chemistry props (D-11 to D-17).
 - Each has an **animal symbol**: deer, horse or fox.
   - On the **character select screen**, the real animal is in the picture with her (see 2d).
   - **Everywhere else**, the animal only appears as her pendant or charm. Never animal ears, tails, costumes or magic powers.
@@ -115,6 +116,7 @@ If you colored each girl solid black, you should **still know who is who**. Each
 | Reference | `art/reference/ref_rowan.png` |
 | Age | 13 |
 | Personality | Gentle, watchful, empathetic, a little cautious |
+| Science specialty | 🧪 **Analytical chemist**: tests, indicators, identifying substances |
 | Hair | Long wavy chestnut-brown, **half-up/half-down**, thin braids |
 | Colors | Sage and olive green, cream, brown leather |
 | Must-have | Round brass **deer-antler pendant**; green hooded shawl with **leaf embroidery on the sleeve** |
@@ -131,6 +133,7 @@ ROWAN (match the reference image exactly): a 13-year-old girl with long wavy che
 | Reference | `art/reference/ref_morgan.png` |
 | Age | 14 |
 | Personality | Brave, loyal, determined, warm and approachable |
+| Science specialty | 🧪 **Medical chemist**: clean water, antiseptics, remedies |
 | Hair | Auburn-brown, **messy high bun** with loose strands |
 | Colors | Chestnut brown, cream, rust red |
 | Must-have | **Rust-red neckerchief**, layered leather vest and straps, small **horseshoe charm** |
@@ -147,6 +150,7 @@ MORGAN (match the reference image exactly): a 14-year-old girl with auburn-brown
 | Reference | `art/reference/ref_ellis.png` |
 | Age | 13 |
 | Personality | Clever, resourceful, adaptable, thinks ahead |
+| Science specialty | 🧪 **Reaction chemist / inventor**: reactions, electricity, building things |
 | Hair | **Very big, voluminous, long dark curly hair, always fully down**. Naturally dark, **no dyed or orange tips**. |
 | Colors | Charcoal gray, slate blue, dark brown |
 | Must-have | **Slate-blue neckerchief**, charcoal jacket, small silver **star pin** and a silver **fox-head pendant** |
@@ -174,7 +178,7 @@ These three pictures are the **heart of the select screen**. Copy the reference 
 
 **Rowan + the deer**
 ```
-COMPOSITION (match the reference image): Rowan, waist-up, in the left and center of the picture, three-quarter view, looking up and off to the side with quiet curiosity, one hand near her deer pendant. Behind her on the right, a white-tailed deer doe stands calmly at the edge of a sunlit oak woodland, looking toward the viewer. Leafy branches frame the top left; faint old stone mission ruins in the hazy distance. Soft golden afternoon light. Leave the top-right area as calm, plain sky or leaves for the name to be added later.
+COMPOSITION (match the reference image): Rowan, waist-up, in the left and center of the picture, three-quarter view, looking up and off to the side with quiet curiosity, one hand near her deer pendant. Behind her on the right, a white-tailed deer doe stands calmly at the edge of a sunlit oak woodland, looking toward the viewer. Leafy branches frame the top left; faint Spanish mission ruins of pale limestone in the hazy distance, no cypress trees. Soft golden afternoon light. Leave the top-right area as calm, plain sky or leaves for the name to be added later.
 ```
 
 **Morgan + the horse**
@@ -184,7 +188,7 @@ COMPOSITION (match the reference image): Morgan, waist-up, center-right, standin
 
 **Ellis + the fox**
 ```
-COMPOSITION (match the reference image): Ellis sitting on crumbling pale limestone ruins, center-left, forearm resting on her knee, glancing sideways with a thoughtful look, her huge curly hair filling the upper left. A gray fox sits beside her on the right, alert and looking the same direction. Ruined stone walls and a live oak behind them, cool silvery-blue light. Leave the top-right area as plain stone wall or sky for the name to be added later.
+COMPOSITION (match the reference image): Ellis sitting on crumbling pale limestone Spanish mission ruins (no cypress trees), center-left, forearm resting on her knee, glancing sideways with a thoughtful look, her huge curly hair filling the upper left. A gray fox sits beside her on the right, alert and looking the same direction. Ruined stone walls and a live oak behind them, cool silvery-blue light. Leave the top-right area as plain stone wall or sky for the name to be added later.
 ```
 
 ---
@@ -368,14 +372,14 @@ Add a **location block** after `SCENE:` to help the AI. Then check your picture 
 
 | Place & date | Location block (paste after SCENE) | ✅ Get it right | ❌ Watch out |
 |---|---|---|---|
-| 🌃 **Modern San Antonio** (Prologue) | `a quiet research site at night near old Spanish mission ruins, portable lights and equipment cases, the modern San Antonio skyline glowing far away` | Modern gear is OK only here | — |
+| 🌃 **Modern San Antonio** (Prologue) | `a quiet research site at night near old Spanish mission ruins, portable lights, equipment cases and a folding table of glass beakers, flasks and chemistry equipment, the modern San Antonio skyline glowing far away` | Modern gear is OK only here | — |
 | 🏘️ **Gonzales**, Oct 2 1835 | `the small frontier town of Gonzales on the Guadalupe River, log cabins and simple wooden houses, dirt roads, autumn grass` | The "Come and Take It" flag is **white with a black cannon and one black star** (we add the words in the game) | No stone buildings, no bluebonnets (wrong season) |
 | 🏛️ **Béxar** (San Antonio), Dec 1835 | `the streets of San Antonio de Béxar in December 1835, flat-roofed stone and adobe houses, a dusty plaza, the stone church of San Fernando with its dome` | Cold winter: bare trees, people in shawls | No flowers, no tall buildings |
 | 🏰 **The Alamo**, Feb–Mar 1836 | `the old Alamo mission in winter 1836, a roofless weathered stone church with a flat broken top edge, long adobe walls around a big dusty courtyard, wooden cannon platforms` | ⚠️ **The church's famous curved "hump" top was NOT there yet**; it was added in 1850. Make the top **flat and broken**. | No hump, no green lawns, no modern city |
 | 📜 **Washington-on-the-Brazos**, Mar 2 1836 | `an unfinished wooden building with cloth covering the window holes, cold and drafty, men in frock coats around rough wooden tables with papers and ink` | It was freezing that day | No fancy marble hall |
 | ⛪ **Goliad**, Mar 1836 | `the old stone fort Presidio La Bahía at Goliad with its small stone chapel and bell tower` | Quiet, sad, empty; smoke in the distance | No bodies, no violence shown |
 | 🌧️ **Runaway Scrape**, Mar–Apr 1836 | `muddy roads in heavy rain, families fleeing east on foot, in ox carts and covered wagons, swollen brown rivers` | Show many kinds of families: Anglo settlers, Tejano families and enslaved Black people who were also forced to flee | Not snow, but cold rain and mud |
-| 🌾 **San Jacinto**, Apr 21 1836 | `open prairie beside Buffalo Bayou with live oak trees and marshy grass, spring wildflowers, a Mexican army camp behind a low barricade of packs and saddles` | Afternoon battle, lots of smoke; bluebonnets are OK here (spring) | No mountains, no deserts with cactus |
+| 🌾 **San Jacinto**, Apr 21 1836 | `open prairie beside Buffalo Bayou with live oak trees and marshy grass, spring wildflowers, a Mexican army camp behind a low barricade of packs and saddles` | Afternoon battle, lots of smoke; bluebonnets are OK here (spring) | No mountains, no deserts with cactus. ⚠️ **No modern Texas flag**: it wasn't adopted until 1839. |
 
 ---
 
@@ -384,121 +388,131 @@ Add a **location block** after `SCENE:` to help the AI. Then check your picture 
 Tries go in `art/drafts/`. Finished pictures go into these folders: `art/characters/`, `art/props/`, `art/scenes/`, `art/foreground/`, `art/ui/`.
 File names are all lowercase with underscores, starting with the ID (for example `g01_gonzales_town.png`).
 
-### ⭐ Part A: MVP (45 pictures). Make these first.
+### ⭐ Part A: MVP (53 pictures). Make these first.
 
-With these 45, the whole game is playable from start to finish, with all 4 endings. Work **top to bottom**: characters first, so everything else can match them.
+With these 53, the whole game is playable from start to finish, with all 4 endings. Work **top to bottom**: characters first, so everything else can match them.
 
 #### A1. 👧 Main characters (9) → `art/characters/`
 | ✅ | ID | What | Format | File |
 |---|---|---|---|---|
-| ☐ | R-01 | Rowan + deer select panel (Part 2d) | F8 | `r01_rowan_select.png` |
-| ☐ | R-02 | Rowan full body, her own pose | F2 full body | `r02_rowan_body.png` |
-| ☐ | R-03 | Rowan expressions | F3 | `r03_rowan_expressions.png` |
-| ☐ | M-01 | Morgan + horse select panel (Part 2d) | F8 | `m01_morgan_select.png` |
-| ☐ | M-02 | Morgan full body, her own pose | F2 full body | `m02_morgan_body.png` |
-| ☐ | M-03 | Morgan expressions | F3 | `m03_morgan_expressions.png` |
-| ☐ | E-01 | Ellis + fox select panel (Part 2d) | F8 | `e01_ellis_select.png` |
-| ☐ | E-02 | Ellis full body, her own pose | F2 full body | `e02_ellis_body.png` |
-| ☐ | E-03 | Ellis expressions | F3 | `e03_ellis_expressions.png` |
+| ✅ | R-01 | Rowan + deer select panel (Part 2d) | F8 | `r01_rowan_select.png` |
+| ✅ | R-02 | Rowan full body, her own pose | F2 full body | `r02_rowan_body.png` |
+| ✅ | R-03 | Rowan expressions | F3 | `r03_rowan_expressions.png` |
+| ✅ | M-01 | Morgan + horse select panel (Part 2d) | F8 | `m01_morgan_select.png` |
+| ✅ | M-02 | Morgan full body, her own pose | F2 full body | `m02_morgan_body.png` |
+| ✅ | M-03 | Morgan expressions | F3 | `m03_morgan_expressions.png` |
+| ✅ | E-01 | Ellis + fox select panel (Part 2d) | F8 | `e01_ellis_select.png` |
+| ✅ | E-02 | Ellis full body, her own pose | F2 full body | `e02_ellis_body.png` |
+| ✅ | E-03 | Ellis expressions | F3 | `e03_ellis_expressions.png` |
 
 > 🔍 **Silhouette check** after R-02, M-02 and E-02: put them side by side, squint, and make sure you can tell who is who just from the shape (Part 2a).
 
 #### A2. 🧑‍🤝‍🧑 Supporting characters (7) → `art/characters/`
 | ✅ | ID | What | Format | File |
 |---|---|---|---|---|
-| ☐ | C-01 | Jonah full body | F2 full body | `c01_jonah_body.png` |
-| ☐ | C-02 | Jonah expressions: neutral, hopeful, scared, sad | F3 | `c02_jonah_expressions.png` |
-| ☐ | C-03 | Josefa full body | F2 full body | `c03_josefa_body.png` |
-| ☐ | C-05 | Tomás full body | F2 full body | `c05_tomas_body.png` |
-| ☐ | C-07 | Will full body | F2 full body | `c07_will_body.png` |
-| ☐ | C-09 | Captain Reed full body | F2 full body | `c09_reed_body.png` |
-| ☐ | C-11 | Teniente Ortiz full body | F2 full body | `c11_ortiz_body.png` |
+| ✅ | C-01 | Jonah full body | F2 full body | `c01_jonah_body.png` |
+| ✅ | C-02 | Jonah expressions: neutral, hopeful, scared, sad | F3 | `c02_jonah_expressions.png` |
+| ✅ | C-03 | Josefa full body | F2 full body | `c03_josefa_body.png` |
+| ✅ | C-05 | Tomás full body | F2 full body | `c05_tomas_body.png` |
+| ✅ | C-07 | Will full body | F2 full body | `c07_will_body.png` |
+| ✅ | C-09 | Captain Reed full body | F2 full body | `c09_reed_body.png` |
+| ✅ | C-11 | Teniente Ortiz full body | F2 full body | `c11_ortiz_body.png` |
 
-#### A3. 🧭 Props & icons (6) → `art/props/` and `art/ui/`
+#### A3. 🧭 Props, science & icons (14) → `art/props/` and `art/ui/`
 | ✅ | ID | What | Format | File |
 |---|---|---|---|---|
-| ☐ | D-02 | Chrono-Compass, cracked, glow flickering | F4 | `props/d02_compass_cracked.png` |
-| ☐ | D-03 | Chrono-Compass held in two hands, blazing blue (extraction) | F4 | `props/d03_compass_hands.png` |
-| ☐ | U-01 | Cream rag-paper texture | F7 | `ui/u01_paper.png` |
-| ☐ | U-06 | Small ink icon: deer head with antlers | F4 | `ui/u06_icon_deer.png` |
-| ☐ | U-07 | Small ink icon: horseshoe | F4 | `ui/u07_icon_horseshoe.png` |
-| ☐ | U-08 | Small ink icon: fox head | F4 | `ui/u08_icon_fox.png` |
+| ✅ | D-02 | Chrono-Compass, cracked, glow flickering | F4 | `props/d02_compass_cracked.png` |
+| ✅ | D-03 | Chrono-Compass held in two hands, blazing blue (extraction) | F4 | `props/d03_compass_hands.png` |
+| ✅ | D-11 | 🧪 Chemistry field kit: leather roll of vials, dropper, brass scale | F4 | `props/d11_chem_kit.png` |
+| ✅ | D-12 | 🧪 Voltaic pile battery wired to the Chrono-Compass (`CHEM_BATTERY`) | F4 | `props/d12_voltaic_pile.png` |
+| ✅ | D-13 | 🧪 Red-cabbage indicator jars, pink to green (`CHEM_INDICATOR`) | F4 | `props/d13_indicator_jars.png` |
+| ✅ | D-14 | 🧪 Sand-and-charcoal water filter dripping into a bucket (`CHEM_WATER`) | F4 | `props/d14_water_filter.png` |
+| ✅ | D-15 | 🧪 Invisible-ink letter browning over a candle (`CHEM_INK`) | F4 | `props/d15_invisible_ink.png` |
+| ✅ | U-01 | Cream rag-paper texture | F7 | `ui/u01_paper.png` |
+| ✅ | U-06 | Small ink icon: deer head with antlers | F4 | `ui/u06_icon_deer.png` |
+| ✅ | U-07 | Small ink icon: horseshoe | F4 | `ui/u07_icon_horseshoe.png` |
+| ✅ | U-08 | Small ink icon: fox head | F4 | `ui/u08_icon_fox.png` |
+| ✅ | U-09 | 🧪 Chemistry icon: a flask (appears when chemistry can be used) | F4 | `ui/u09_icon_flask.png` |
+| ✅ | U-10 | 🌿 Biology icon: a leaf under a hand lens | F4 | `ui/u10_icon_biology.png` |
+| ✅ | U-11 | ⚙️ Physics icon: a lever on a fulcrum | F4 | `ui/u11_icon_physics.png` |
 
 #### A4. 🏞️ Scenes (22) → `art/scenes/`
 | ✅ | ID | Chapter | What | Format | File |
 |---|---|---|---|---|---|
-| ☐ | S-01 | Title | Texas hills at sunset, old mission ruins far away, bluebonnets, open sky on the left for the logo | F1 | `s01_title.png` |
-| ☐ | P-01 | Prologue | Modern research site at night near mission ruins (also used for the tutorial) | F1 | `p01_research_site.png` |
-| ☐ | P-02 | Prologue | The time vortex: swirling blue-white light (also reused at San Jacinto) | F1 | `p02_vortex.png` |
-| ☐ | P-03 | Prologue | 1835 woods at dawn, riders approaching through the trees | F1 | `p03_woods_riders.png` |
-| ☐ | G-01 | Gonzales | Gonzales town by the river (example in Part 5) | F1 | `g01_gonzales_town.png` |
-| ☐ | G-02 | Gonzales | Close-up: small cannon on an ox cart, hands on the wheel | F1 | `g02_cannon_closeup.png` |
-| ☐ | B-01 | Béxar | Béxar street with soldiers and worried families | F1 | `b01_bexar_street.png` |
-| ☐ | B-03 | Béxar | Narrow alley at night, lantern light (stealth) | F1 | `b03_night_alley.png` |
-| ☐ | A-01 | Alamo | The Alamo from outside, winter 1836, **no hump** | F1 | `a01_alamo_outside.png` |
-| ☐ | A-02 | Alamo | Inside the Alamo courtyard, defenders preparing | F1 | `a02_alamo_courtyard.png` |
-| ☐ | A-03 | Alamo | Night escape: a gap in the wall, dark fields, distant cannon flashes | F1 | `a03_alamo_escape.png` |
-| ☐ | N-02 | Montage | Washington-on-the-Brazos: delegates in the cold, unfinished hall | F1 | `n02_declaration_hall.png` |
-| ☐ | N-04 | Montage | Goliad: the quiet stone chapel at dusk, smoke in the distance | F1 | `n04_goliad_chapel.png` |
-| ☐ | N-05 | Montage | Runaway Scrape: muddy road in the rain, wagons and families, one wagon stuck | F1 | `n05_runaway_road.png` |
-| ☐ | N-07 | Montage | Flooded brown river crossing, people wading with a rope | F1 | `n07_river_crossing.png` |
-| ☐ | J-01 | San Jacinto | Texian army camp under live oaks in the rain | F1 | `j01_army_camp.png` |
-| ☐ | J-02 | San Jacinto | Hidden view through tall grass toward the Mexican camp (recon) | F1 | `j02_recon_grass.png` |
-| ☐ | J-03 | San Jacinto | The battlefield from the treeline: smoke, distant charging lines | F1 | `j03_battlefield.png` |
-| ☐ | X-01 | Ending | **Observer:** a figure stepping into blue light, a city glowing beyond | F1 | `x01_end_observer.png` |
-| ☐ | X-02 | Ending | **Protector:** a peaceful prairie sunset, two places to sit on a fence | F1 | `x02_end_protector.png` |
-| ☐ | X-03 | Ending | **Stranded:** an 1836 homestead at sunset, a new life beginning | F1 | `x03_end_stranded.png` |
-| ☐ | X-04 | Ending | **Paradox:** modern San Antonio skyline that looks *slightly wrong* (strange towers, odd colors) | F1 | `x04_end_paradox.png` |
+| ✅ | S-01 | Title | Texas hills at sunset, Spanish mission ruins of pale limestone far away, bluebonnets, open sky on the left for the logo | F1 | `s01_title.png` |
+| ✅ | P-01 | Prologue | The team's modern field lab at night among mission ruins, with chemistry equipment (also used for the tutorial) | F1 | `p01_research_site.png` |
+| ✅ | P-02 | Prologue | The time vortex: swirling blue-white light (also reused at San Jacinto) | F1 | `p02_vortex.png` |
+| ✅ | P-03 | Prologue | 1835 woods at dawn, riders approaching through the trees | F1 | `p03_woods_riders.png` |
+| ✅ | G-01 | Gonzales | Gonzales town by the river (example in Part 5) | F1 | `g01_gonzales_town.png` |
+| ✅ | G-02 | Gonzales | Close-up: small cannon on an ox cart, hands on the wheel | F1 | `g02_cannon_closeup.png` |
+| ✅ | B-01 | Béxar | Béxar street with soldiers and worried families | F1 | `b01_bexar_street.png` |
+| ✅ | B-03 | Béxar | Narrow alley at night, lantern light (stealth) | F1 | `b03_night_alley.png` |
+| ✅ | A-01 | Alamo | The Alamo from outside, winter 1836, **no hump** | F1 | `a01_alamo_outside.png` |
+| ✅ | A-02 | Alamo | Inside the Alamo courtyard, defenders preparing | F1 | `a02_alamo_courtyard.png` |
+| ✅ | A-03 | Alamo | Night escape: a gap in the wall, dark fields, distant cannon flashes | F1 | `a03_alamo_escape.png` |
+| ✅ | N-02 | Montage | Washington-on-the-Brazos: delegates in the cold, unfinished hall | F1 | `n02_declaration_hall.png` |
+| ✅ | N-04 | Montage | Goliad: the quiet stone chapel at dusk, smoke in the distance | F1 | `n04_goliad_chapel.png` |
+| ✅ | N-05 | Montage | Runaway Scrape: muddy road in the rain, wagons and families, one wagon stuck | F1 | `n05_runaway_road.png` |
+| ✅ | N-07 | Montage | Flooded brown river crossing, people wading with a rope | F1 | `n07_river_crossing.png` |
+| ✅ | J-01 | San Jacinto | Texian army camp under live oaks in the rain | F1 | `j01_army_camp.png` |
+| ✅ | J-02 | San Jacinto | Hidden view through tall grass toward the Mexican camp (recon) | F1 | `j02_recon_grass.png` |
+| ✅ | J-03 | San Jacinto | The battlefield from the treeline: smoke, distant charging lines | F1 | `j03_battlefield.png` |
+| ✅ | X-01 | Ending | **Observer:** a figure stepping into blue light, a city glowing beyond | F1 | `x01_end_observer.png` |
+| ✅ | X-02 | Ending | **Protector:** a peaceful prairie sunset, two places to sit on a fence | F1 | `x02_end_protector.png` |
+| ✅ | X-03 | Ending | **Stranded:** an 1836 homestead at sunset, a new life beginning | F1 | `x03_end_stranded.png` |
+| ✅ | X-04 | Ending | **Paradox:** modern San Antonio skyline that looks *slightly wrong* (strange towers, odd colors) | F1 | `x04_end_paradox.png` |
 
 #### A5. 🌿 Foreground (1) → `art/foreground/`
 | ✅ | ID | What | Format | File |
 |---|---|---|---|---|
-| ☐ | F-01 | Tall prairie grass along the bottom (used for every sneaking scene) | F6 | `f01_grass.png` |
+| ✅ | F-01 | Tall prairie grass along the bottom (used for every sneaking scene) | F6 | `f01_grass.png` |
 
-> 🧩 **How 45 pictures cover the whole game:** chapter cards, ending cards and the recap are built **in the game** by putting scenes, characters and hand-lettered titles together. Sneaking challenges reuse a scene with the grass layer (F-01) in front. The return window at San Jacinto is the vortex (P-02) glowing over the battlefield (J-03). The wagon challenge zooms into the road scene (N-05).
+> 🧩 **How 53 pictures cover the whole game:** chapter cards, ending cards and the recap are built **in the game** by putting scenes, characters and hand-lettered titles together. Sneaking challenges reuse a scene with the grass layer (F-01) in front. The return window at San Jacinto is the vortex (P-02) glowing over the battlefield (J-03). The wagon challenge zooms into the road scene (N-05).
 
-### ➕ Part B: Optional (36 pictures). Only after the MVP is done.
+### ➕ Part B: Optional (38 pictures). Only after the MVP is done.
 
 Each of these makes the game richer, but nothing breaks without it. They're listed **most useful first**.
 
 | ✅ | ID | What | Format | File | Adds |
 |---|---|---|---|---|---|
-| ☐ | C-13 | Group: 3 Mexican army soldiers standing together | F2 | `characters/c13_mexican_soldiers.png` | Soldiers in the front of scenes |
-| ☐ | C-12 | Group: 3 Texian volunteers standing together | F2 | `characters/c12_texian_group.png` | Volunteers in the front of scenes |
-| ☐ | J-04 | Oak grove with the glowing Return Window | F1 | `scenes/j04_return_window.png` | A custom finale shot |
-| ☐ | R-04 | Rowan thoughtful at sunset (epilogue) | F5 | `characters/r04_rowan_epilogue.png` | Personal ending card |
-| ☐ | M-04 | Morgan thoughtful at sunset (epilogue) | F5 | `characters/m04_morgan_epilogue.png` | Personal ending card |
-| ☐ | E-04 | Ellis thoughtful at sunset (epilogue) | F5 | `characters/e04_ellis_epilogue.png` | Personal ending card |
-| ☐ | N-01 | Hand-drawn map of Texas in 1836: rivers, towns as dots, **no words** | F4 | `scenes/n01_texas_map.png` | Travel between chapters |
-| ☐ | C-04 | Josefa expressions: neutral, grateful, worried, stern | F3 | `characters/c04_josefa_expressions.png` | More emotional dialogue |
-| ☐ | C-10 | Reed expressions: stern, doubtful, suspicious, impressed | F3 | `characters/c10_reed_expressions.png` | Interrogation drama |
-| ☐ | C-06 | Tomás expressions: neutral, happy, scared, brave | F3 | `characters/c06_tomas_expressions.png` | Companion scenes |
-| ☐ | C-08 | Will expressions: neutral, nervous, relieved, brave | F3 | `characters/c08_will_expressions.png` | Companion scenes |
-| ☐ | A-04 | Dawn: smoke over the faraway Alamo, seen from a quiet hill | F1 | `scenes/a04_alamo_dawn.png` | Chapter ending moment |
-| ☐ | B-02 | Inside the Treviño home, candlelit | F1 | `scenes/b02_trevino_home.png` | Family scene |
-| ☐ | G-03 | Mexican soldiers across the river in morning fog | F1 | `scenes/g03_soldiers_river.png` | Gonzales tension |
-| ☐ | G-04 | Sneaking path behind cabins and a cornfield | F1 | `scenes/g04_sneak_path.png` | Custom sneak scene |
-| ☐ | P-04 | Thick brush, hiding view (escape challenge) | F1 | `scenes/p04_brush_hide.png` | Custom escape scene |
-| ☐ | N-06 | Close-up: wagon wheel stuck deep in mud | F1 | `scenes/n06_stuck_wagon.png` | Wagon challenge |
-| ☐ | N-03 | Close-up: the Declaration paper, quill, ink and candle | F4 | `scenes/n03_declaration_paper.png` | Flashback detail |
-| ☐ | S-02 | Character select background: soft landscape fading into paper | F1 | `scenes/s02_select_bg.png` | Fancier select screen |
-| ☐ | F-02 | Oak branches and leaves along the top and sides | F6 | `foreground/f02_oak_branches.png` | More depth |
-| ☐ | F-03 | Smoke wisps | F6 | `foreground/f03_smoke.png` | Battle atmosphere |
-| ☐ | F-04 | Brush and bushes along the bottom | F6 | `foreground/f04_brush.png` | More depth |
-| ☐ | F-05 | Broken adobe wall edge on the left side | F6 | `foreground/f05_wall_edge.png` | More depth |
-| ☐ | C-14 | Group: a fleeing family walking with bundles | F2 | `characters/c14_refugee_family.png` | Runaway Scrape crowd |
-| ☐ | D-07 | "Come and Take It" flag: white, black cannon, black star, **no words** | F4 | `props/d07_gonzales_flag.png` | Journal and archive |
-| ☐ | D-01 | Chrono-Compass, unbroken, glowing | F4 | `props/d01_compass_whole.png` | Prologue and title |
-| ☐ | D-04 | Rowan's brass deer-antler pendant | F4 | `props/d04_deer_pendant.png` | Journal detail |
-| ☐ | D-05 | Morgan's iron horseshoe charm | F4 | `props/d05_horseshoe.png` | Journal detail |
-| ☐ | D-06 | Ellis's silver fox-head pendant | F4 | `props/d06_fox_pendant.png` | Journal detail |
-| ☐ | D-08 | Field journal, open, blank pages | F4 | `props/d08_journal.png` | Journal screen |
-| ☐ | D-09 | Jonah's folded letter with a wax seal | F4 | `props/d09_letter.png` | Courier scene |
-| ☐ | D-10 | Leather supply satchel | F4 | `props/d10_satchel.png` | Supplies icon |
-| ☐ | U-02 | Watercolor wash stains | F7 | `ui/u02_wash_stains.png` | UI texture |
-| ☐ | U-03 | Torn paper edges | F7 | `ui/u03_torn_edges.png` | UI texture |
-| ☐ | U-04 | Black ink brush-stroke banner (behind titles) | F4 | `ui/u04_brush_banner.png` | Title style |
-| ☐ | U-05 | Ink stamp marks (circle, star, X), for the journal | F4 | `ui/u05_stamps.png` | Journal style |
+| ✅ | C-13 | Group: 3 Mexican army soldiers standing together | F2 | `characters/c13_mexican_soldiers.png` | Soldiers in the front of scenes |
+| ✅ | C-12 | Group: 3 Texian volunteers standing together | F2 | `characters/c12_texian_group.png` | Volunteers in the front of scenes |
+| ✅ | J-04 | Oak grove with the glowing Return Window | F1 | `scenes/j04_return_window.png` | A custom finale shot |
+| ✅ | R-04 | Rowan thoughtful at sunset (epilogue) | F5 | `characters/r04_rowan_epilogue.png` | Personal ending card |
+| ✅ | M-04 | Morgan thoughtful at sunset (epilogue) | F5 | `characters/m04_morgan_epilogue.png` | Personal ending card |
+| ✅ | E-04 | Ellis thoughtful at sunset (epilogue) | F5 | `characters/e04_ellis_epilogue.png` | Personal ending card |
+| ✅ | N-01 | Hand-drawn map of Texas in 1836: rivers, towns as dots, **no words** | F4 | `scenes/n01_texas_map.png` | Travel between chapters |
+| ✅ | C-04 | Josefa expressions: neutral, grateful, worried, stern | F3 | `characters/c04_josefa_expressions.png` | More emotional dialogue |
+| ✅ | C-10 | Reed expressions: stern, doubtful, suspicious, impressed | F3 | `characters/c10_reed_expressions.png` | Interrogation drama |
+| ✅ | C-06 | Tomás expressions: neutral, happy, scared, brave | F3 | `characters/c06_tomas_expressions.png` | Companion scenes |
+| ✅ | C-08 | Will expressions: neutral, nervous, relieved, brave | F3 | `characters/c08_will_expressions.png` | Companion scenes |
+| ✅ | A-04 | Dawn: smoke over the faraway Alamo, seen from a quiet hill | F1 | `scenes/a04_alamo_dawn.png` | Chapter ending moment |
+| ✅ | B-02 | Inside the Treviño home, candlelit | F1 | `scenes/b02_trevino_home.png` | Family scene |
+| ✅ | G-03 | Mexican soldiers across the river in morning fog | F1 | `scenes/g03_soldiers_river.png` | Gonzales tension |
+| ✅ | G-04 | Sneaking path behind cabins and a cornfield | F1 | `scenes/g04_sneak_path.png` | Custom sneak scene |
+| ✅ | P-04 | Thick brush, hiding view (escape challenge) | F1 | `scenes/p04_brush_hide.png` | Custom escape scene |
+| ✅ | N-06 | Close-up: wagon wheel stuck deep in mud | F1 | `scenes/n06_stuck_wagon.png` | Wagon challenge |
+| ✅ | N-03 | Close-up: the Declaration paper, quill, ink and candle | F4 | `scenes/n03_declaration_paper.png` | Flashback detail |
+| ✅ | S-02 | Character select background: soft landscape fading into paper | F1 | `scenes/s02_select_bg.png` | Fancier select screen |
+| ✅ | F-02 | Oak branches and leaves along the top and sides | F6 | `foreground/f02_oak_branches.png` | More depth |
+| ✅ | F-03 | Smoke wisps | F6 | `foreground/f03_smoke.png` | Battle atmosphere |
+| ✅ | F-04 | Brush and bushes along the bottom | F6 | `foreground/f04_brush.png` | More depth |
+| ✅ | F-05 | Broken adobe wall edge on the left side | F6 | `foreground/f05_wall_edge.png` | More depth |
+| ✅ | C-14 | Group: a fleeing family walking with bundles | F2 | `characters/c14_refugee_family.png` | Runaway Scrape crowd |
+| ✅ | D-16 | 🧪 Pot of cloths boiling over a campfire (`CHEM_WOUNDS`) | F4 | `props/d16_boiling_cloths.png` | Wounds puzzle art |
+| ✅ | D-17 | 🧪 Damp gunpowder spread thin on a cloth, drying in the sun (`CHEM_POWDER`) | F4 | `props/d17_drying_powder.png` | Powder puzzle art |
+| ✅ | D-07 | "Come and Take It" flag: white, black cannon, black star, **no words** | F4 | `props/d07_gonzales_flag.png` | Journal and archive |
+| ✅ | D-01 | Chrono-Compass, unbroken, glowing | F4 | `props/d01_compass_whole.png` | Prologue and title |
+| ✅ | D-04 | Rowan's brass deer-antler pendant | F4 | `props/d04_deer_pendant.png` | Journal detail |
+| ✅ | D-05 | Morgan's iron horseshoe charm | F4 | `props/d05_horseshoe.png` | Journal detail |
+| ✅ | D-06 | Ellis's silver fox-head pendant | F4 | `props/d06_fox_pendant.png` | Journal detail |
+| ✅ | D-08 | Field journal, open, blank pages | F4 | `props/d08_journal.png` | Journal screen |
+| ✅ | D-09 | Jonah's folded letter with a wax seal | F4 | `props/d09_letter.png` | Courier scene |
+| ✅ | D-10 | Leather supply satchel | F4 | `props/d10_satchel.png` | Supplies icon |
+| ✅ | U-02 | Watercolor wash stains | F7 | `ui/u02_wash_stains.png` | UI texture |
+| ✅ | U-03 | Torn paper edges | F7 | `ui/u03_torn_edges.png` | UI texture |
+| ✅ | U-04 | Black ink brush-stroke banner (behind titles) | F4 | `ui/u04_brush_banner.png` | Title style |
+| ✅ | U-05 | Ink stamp marks (circle, star, X), for the journal | F4 | `ui/u05_stamps.png` | Journal style |
 
 ---
 
@@ -517,6 +531,8 @@ Each of these makes the game richer, but nothing breaks without it. They're list
 | Animals show up in story scenes | Add `no deer, no fox` to the Avoid list. Horses are fine in history scenes. |
 | It looks like a photo or 3D game | Move the Style Spine to the very start and add: `traditional ink and watercolor on paper, visible brush strokes.` |
 | There are random words or letters | Add `no text, no letters` near the start as well as in the Avoid list. |
+| Ruins look European (castle towers, tall thin cypress trees) | Add: `Spanish mission ruins of pale limestone, no cypress trees.` |
+| The modern Texas flag shows up in 1835–36 | Add: `no modern Texas flag (it did not exist until 1839), only small plain homemade banners.` |
 | The Alamo has a curved hump | Add: `the top of the church front is flat and broken, no curved parapet.` |
 | Hands look weird | Hide them (in pockets, behind things) or make a separate close-up. |
 | Too scary or too violent | Move the camera farther away and use smoke and silhouettes. Show feelings on faces, not injuries. |
