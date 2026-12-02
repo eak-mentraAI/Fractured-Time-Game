@@ -11,7 +11,7 @@ This guide has everything you need to make the game's art with an AI image tool.
 1. **Pick a picture** from the **Art Checklist** (Part 8). Start with the ⭐ **MVP** list.
 2. **Upload the reference picture(s)** if your AI tool allows it (Part 0). For people, this matters more than anything you type.
 3. **Build your prompt** by copying these blocks, in this order:
-   1. 🎬 **Style Spine** (Part 1). Always first.
+   1. 🎬 **Style Spine** (Part 1). Always first. (The ready-made prompts in ART_PROMPTS.md put a short note about the reference picture before it; that's fine.)
    2. 👧 **Character block(s)** (Parts 2–3), if people are in the picture.
    3. 🏞️ **Scene Builder** (Part 5), with the blanks filled in.
    4. 🖼️ **Format block** (Part 6).
@@ -64,7 +64,7 @@ Cinematic storybook illustration for a historical adventure game set in 1830s Te
 
 ### 🚫 Avoid list: paste at the end (or into the "negative prompt" box)
 ```
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 > 💡 **Why no words in pictures?** AI tools spell badly. We add all titles, names and labels in the game itself.
@@ -329,7 +329,7 @@ FORMAT: [full body, standing / waist-up portrait] of ONE character in her own ty
 ```
 FORMAT: a 2-by-2 grid of the SAME character's head and shoulders, same outfit and same angle in every square, showing four expressions: top-left [neutral], top-right [happy], bottom-left [worried], bottom-right [determined]. Plain cream background.
 ```
-> ✂️ After you make it, crop it into 4 separate squares and add `_neutral`, `_happy`, `_worried`, `_determined` to the end of the file names. Use the expression table in Part 2c to fill in each girl's version.
+> ✂️ After you make it, crop it into 4 separate squares and name them exactly as the ✂️ line under that picture in ART_PROMPTS.md says (each character has its own four feelings).
 
 **F4: Object / prop / icon**
 ```
@@ -341,7 +341,7 @@ FORMAT: one single object, centered, drawn like a page in an explorer's sketchbo
 FORMAT: a complete illustrated moment with the characters in the scene, like one frame of a hand-painted animated film. Wide landscape composition.
 ```
 
-**F6: Foreground layer**
+**F6: Foreground layer** (the ready prompts ask for a transparent background; if your tool can't do that, white is fine)
 ```
 FORMAT: only [tall grass / oak branches and leaves / smoke wisps / brush and bushes / a broken wall edge] along the [bottom / left and right edges / top] of the picture, on a plain flat white background with nothing else, so it can be cut out and placed in front of other scenes.
 ```
@@ -385,7 +385,7 @@ Add a **location block** after `SCENE:` to help the AI. Then check your picture 
 
 ## 8. ✅ Art Checklist
 
-Tries go in `art/drafts/`. Finished pictures go into these folders: `art/characters/`, `art/props/`, `art/scenes/`, `art/foreground/`, `art/ui/`.
+Tries go in `art/drafts/`, named `<file name>__anything.png`. ✅ ticks are checked by `python3 tools/build_art_prompts.py --check`. Finished pictures go into these folders: `art/characters/`, `art/props/`, `art/scenes/`, `art/foreground/`, `art/ui/`.
 File names are all lowercase with underscores, starting with the ID (for example `g01_gonzales_town.png`).
 
 ### ⭐ Part A: MVP (56 pictures). Make these first.

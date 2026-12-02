@@ -5,10 +5,15 @@ The reusable blocks (style spine, avoid list, character blocks, select-panel
 compositions, format blocks) are read from ART_GUIDE.md, so editing a block
 there and re-running this script updates every prompt:
 
-    python3 tools/build_art_prompts.py
+    python3 tools/build_art_prompts.py           # rebuild ART_PROMPTS.md
+    python3 tools/build_art_prompts.py --check   # offline consistency check (writes nothing)
+
+Needs Python 3.8+ (standard library only).
 """
 
+import argparse
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,33 +24,43 @@ OUT = ROOT / "ART_PROMPTS.md"
 # 1. Pull the reusable blocks out of ART_GUIDE.md
 # ---------------------------------------------------------------------------
 
+BLOCK_STARTS = {
+    "spine": "Cinematic storybook illustration",
+    "avoid": "Do not include:",
+    "rowan": "ROWAN (", "morgan": "MORGAN (", "ellis": "ELLIS (",
+    "jonah": "JONAH:", "josefa": "JOSEFA:", "tomas": "TOMÁS:",
+    "will": "WILL:", "reed": "CAPTAIN REED:", "ortiz": "TENIENTE ORTIZ:",
+    "compass": "THE CHRONO-COMPASS:", "window": "THE RETURN WINDOW:",
+}
+# A fenced block: opening ``` (any info string) on its own line, closed by the same fence.
+FENCE = re.compile(r"^(`{3,})[^\n]*\n(.*?)^\1[ \t]*$", re.S | re.M)
+
+
 def load_blocks():
+    """Read the reusable prompt blocks out of ART_GUIDE.md. Fails loudly on missing or duplicate blocks."""
     text = GUIDE.read_text(encoding="utf-8")
     blocks, formats = {}, {}
-    last_label = None
-    for m in re.finditer(r"(\*\*(F\d):[^\n]*\*\*\n)?```[a-z]*\n(.*?)\n```", text, re.S):
-        fmt, body = m.group(2), m.group(3).strip()
-        if fmt:
-            formats[fmt] = body
+
+    def put(store, key, body, label):
+        if key in store:
+            raise SystemExit(f"ART_GUIDE.md has two {label} blocks; keep only one.")
+        store[key] = body
+
+    for m in FENCE.finditer(text):
+        body = m.group(2).strip()
+        before = text[:m.start()].rstrip().rsplit("\n", 1)[-1]   # nearest non-blank line above the fence
+        fm = re.match(r"\*\*(F\d):", before)
+        if fm:
+            put(formats, fm.group(1), body, fm.group(1))
             continue
-        starts = {
-            "spine": "Cinematic storybook illustration",
-            "avoid": "Do not include:",
-            "rowan": "ROWAN (", "morgan": "MORGAN (", "ellis": "ELLIS (",
-            "jonah": "JONAH:", "josefa": "JOSEFA:", "tomas": "TOMÁS:",
-            "will": "WILL:", "reed": "CAPTAIN REED:", "ortiz": "TENIENTE ORTIZ:",
-            "compass": "THE CHRONO-COMPASS:", "window": "THE RETURN WINDOW:",
-        }
-        for key, prefix in starts.items():
+        for key, prefix in BLOCK_STARTS.items():
             if body.startswith(prefix):
-                blocks[key] = body
+                put(blocks, key, body, f"'{prefix}'")
         if body.startswith("COMPOSITION"):
             for who in ("Rowan", "Morgan", "Ellis"):
                 if f"): {who}," in body or f"): {who} " in body:
-                    blocks[f"comp_{who.lower()}"] = body
-    needed = ["spine", "avoid", "rowan", "morgan", "ellis", "jonah", "josefa", "tomas",
-              "will", "reed", "ortiz", "compass", "window",
-              "comp_rowan", "comp_morgan", "comp_ellis"]
+                    put(blocks, f"comp_{who.lower()}", body, f"{who} COMPOSITION")
+    needed = list(BLOCK_STARTS) + ["comp_rowan", "comp_morgan", "comp_ellis"]
     missing = [k for k in needed if k not in blocks] + [f"F{i}" for i in range(1, 9) if f"F{i}" not in formats]
     if missing:
         raise SystemExit(f"Could not find these blocks in ART_GUIDE.md: {missing}")
@@ -57,9 +72,33 @@ def fill(block, *values):
     blanks = re.findall(r"\[[^\]]*\]", block)
     if len(blanks) != len(values):
         raise ValueError(f"Block has {len(blanks)} blanks, got {len(values)} values:\n{block}")
-    for blank, value in zip(blanks, values):
-        block = block.replace(blank, value, 1)
-    return block
+    it = iter(values)
+    return re.sub(r"\[[^\]]*\]", lambda m: next(it), block)   # single pass: values can't be re-filled
+
+
+def must_replace(text, old, new, pid):
+    """str.replace that fails loudly when the expected wording isn't there (e.g. ART_GUIDE.md was reworded)."""
+    if old not in text:
+        raise ValueError(f"{pid}: expected to find {old!r} in the prompt. Did the wording in ART_GUIDE.md change?")
+    return text.replace(old, new)
+
+
+# Transparent pictures: one switch drives both the prompt wording and the API request.
+TRANSPARENT_BG = ("on a fully transparent background with no backdrop and no paper "
+                  "(if your tool can't make transparent pictures, use plain flat white)")
+BG_PHRASE = re.compile(r"on a plain (?:flat )?(?:cream|white)(?: paper)? background")
+STYLE_FORMATS = ("F1", "F5", "F6")                      # scenes: default style reference is the storyboard
+PLAIN_BG_FORMATS = ("F2", "F3", "F4", "F6", "F7", "F8")  # pictures that need a plain background
+
+
+def is_transparent(p):
+    return p["fmt"] == "F6" or bool(p.get("transparent"))
+
+
+def split_ref(ref):
+    """'path (style only)' -> ('path', 'style only'); 'path (motif)' -> ('path', 'motif'); 'path' -> ('path', '')."""
+    m = re.match(r"^(.*?)(?: \((style only|motif)\))?$", ref)
+    return m.group(1), m.group(2) or ""
 
 
 # ---------------------------------------------------------------------------
@@ -116,10 +155,18 @@ GONZALES_RULE = "Gonzales in 1835 has only log cabins and simple wooden building
 SAN_JACINTO_RULE = "Flat coastal prairie and marsh: no mountains, no hills, no desert, no cactus. NO modern Texas flag (the red-white-and-blue lone-star flag did not exist until 1839); the Texian volunteers carry only a few small, plain homemade banners."
 MISSION_RUINS = "The ruins are Spanish mission ruins of pale limestone, like the old missions of San Antonio, with no cypress trees and no European castle towers."
 
-# Each picture:
-#   id, title, mvp, file, fmt, fmt_fill (values for the format's blanks) or fmt_text (custom),
-#   chars: [(key, action)], refs: [paths], scene: dict or subject: str, extra: str,
-#   modern: allow modern objects, note: shown under the prompt
+# Each picture (keyword arguments to pic()):
+#   id, title, mvp, file, fmt               required
+#   fmt_fill: values for the format's [blanks]   or  fmt_text: a custom format line
+#   chars: [(block key, action)]            character blocks with "In this picture: ..." added
+#   refs: ["path", "path (style only)", "path (motif)"]
+#         (no tag) = approved design, match exactly · (style only) = copy the art style only
+#         (motif) = copy only the object/emblem named in the prompt, not its people or layout
+#         A picture with no refs gets a style-only concept board automatically.
+#   scene: dict from scene()  or  subject: str
+#   extra, animals: extra sentences · compass: "cracked"/"unbroken" · window: add the Return Window block
+#   comp: select-panel composition block key · expr: expression sheet (cropped by promote)
+#   pronoun: "his" for male characters · modern: allow modern objects · transparent: transparent background
 P = []
 
 def pic(**kw):
@@ -127,7 +174,7 @@ def pic(**kw):
     if not kw.get("refs"):
         # No design to match: attach a concept board as a style-only reference so every picture
         # shares the same look (storyboard for scenes, character board for props and textures).
-        board = REF["story"] if kw["fmt"] in ("F1", "F5", "F6") else REF["board"]
+        board = REF["story"] if kw["fmt"] in STYLE_FORMATS else REF["board"]
         kw["refs"] = [board + " (style only)"]
     kw.setdefault("fmt_fill", ())
     P.append(kw)
@@ -183,7 +230,7 @@ pic(id="C-01", title="Jonah full body", mvp=True, file="art/characters/c01_jonah
 pic(id="C-02", title="Jonah expressions", mvp=True, file="art/characters/c02_jonah_expressions.png",
     fmt="F3", fmt_fill=tuple(EXPRESSIONS["jonah"]),
     chars=[("jonah", "shown head and shoulders in four different expressions")],
-    refs=["art/characters/c01_jonah_body.png"], expr=True)
+    refs=[REF["story"] + " (style only)"], expr=True)
 pic(id="C-03", title="Josefa full body", mvp=True, file="art/characters/c03_josefa_body.png",
     fmt="F2", fmt_fill=("full body, standing", "right"),
     chars=[("josefa", "standing protectively with one arm held out to the side as if keeping a child behind her, looking toward danger with calm determination")],
@@ -205,7 +252,7 @@ pic(id="C-11", title="Teniente Ortiz full body", mvp=True, file="art/characters/
     chars=[("ortiz", "standing straight and formal, one gloved hand resting on his sword hilt, with a serious but polite expression")],
     refs=[REF["story"] + " (style only)"])
 
-# --- A3 Props & icons (MVP) ------------------------------------------------
+# --- A2 (cont.) and A3 Props & icons (MVP) — the section comes from the ID letter, not file order
 pic(id="C-15", title="Lucy and Isaac", mvp=True, file="art/characters/c15_lucy_isaac.png",
     fmt="F2", refs=[REF["story"] + " (style only)"], transparent=True,
     fmt_text="FORMAT: a full-body pair of figures walking together, on a plain flat cream background with nothing else, so it can be cut out easily.",
@@ -235,16 +282,16 @@ pic(id="U-01", title="Paper texture", mvp=True, file="art/ui/u01_paper.png",
     fmt="F7", fmt_fill=("warm cream rag paper",),
     subject="Just the paper surface: soft fibers, gentle grain and faint uneven tone. No people, no drawings.")
 pic(id="U-06", title="Deer icon", mvp=True, file="art/ui/u06_icon_deer.png",
-    fmt="F4", refs=[REF["board"]],
+    fmt="F4", refs=[REF["board"] + " (motif)"],
     subject="A small, simple ink-and-wash emblem of a deer's head with antlers, facing forward, like the little emblem next to Rowan's name on the reference board. Bold, clear shape that reads well when tiny. No people.")
 pic(id="U-07", title="Horseshoe icon", mvp=True, file="art/ui/u07_icon_horseshoe.png",
-    fmt="F4", refs=[REF["board"]],
+    fmt="F4", refs=[REF["board"] + " (motif)"],
     subject="A small, simple ink-and-wash emblem of a horseshoe, open end up, like the little emblem next to Morgan's name on the reference board. Bold, clear shape that reads well when tiny. No people.")
 pic(id="U-08", title="Fox icon", mvp=True, file="art/ui/u08_icon_fox.png",
-    fmt="F4", refs=[REF["board"]],
+    fmt="F4", refs=[REF["board"] + " (motif)"],
     subject="A small, simple ink-and-wash emblem of a gray fox's head, facing forward, like the little emblem next to Ellis's name on the reference board. Bold, clear shape that reads well when tiny. No people.")
 
-# --- A4 Scenes (MVP) -------------------------------------------------------
+# --- A3 icons (cont.) and A4 Scenes (MVP) -----------------------------------
 pic(id="U-09", title="Chemistry flask icon", mvp=True, file="art/ui/u09_icon_flask.png",
     fmt="F4", refs=[REF["board"] + " (style only)"],
     subject="A small, simple ink-and-wash emblem of a round-bottomed glass chemistry flask with a cork, half full of glowing blue-green liquid with a few tiny bubbles rising. It's the game's \"science can be used here\" icon, so make it bold, clear and readable when tiny, in the same emblem style as the deer, horseshoe and fox emblems on the reference board. No people.")
@@ -256,11 +303,11 @@ pic(id="U-11", title="Physics icon", mvp=True, file="art/ui/u11_icon_physics.png
     subject="A small, simple ink-and-wash emblem of a wooden lever balanced on a triangular stone fulcrum, lifting a small round weight, with a curved motion line. It's the game's \"physics can be used here\" icon, so make it bold, clear and readable when tiny, in the same emblem style as the deer, horseshoe and fox emblems on the reference board. No people.")
 pic(id="U-12", title="Compass HUD, strong power", mvp=True, file="art/ui/u12_hud_compass_strong.png",
     fmt="F4", compass="unbroken", transparent=True, refs=[REF["board"] + " (style only)"],
-    subject="A small, simple ink-and-wash emblem of the Chrono-Compass seen from directly above, round and clear, glowing with a strong, steady blue light around its rim. It's the always-on Device Power indicator in the corner of the game screen, so make it bold and readable when tiny. Transparent background, nothing else. No people.")
+    subject="A small, simple ink-and-wash emblem of the Chrono-Compass seen from directly above, round and clear, glowing with a strong, steady blue light around its rim. It's the always-on Device Power indicator in the corner of the game screen, so make it bold and readable when tiny. No people.")
 pic(id="U-13", title="Compass HUD, low power", mvp=True, file="art/ui/u13_hud_compass_low.png",
     fmt="F4", compass="cracked", transparent=True, refs=[REF["board"] + " (style only)"],
-    subject="The same small ink-and-wash emblem of the Chrono-Compass seen from directly above, but its glass is cracked and its blue glow is weak and flickering, almost out. It's the low Device Power indicator in the corner of the game screen, so make it bold and readable when tiny. Transparent background, nothing else. No people.")
-pic(id="S-01", title="Title screen", mvp=True, file="art/scenes/s01_title.png", fmt="F1", refs=[REF["board"]],
+    subject="The same small ink-and-wash emblem of the Chrono-Compass seen from directly above, but its glass is cracked and its blue glow is weak and flickering, almost out. It's the low Device Power indicator in the corner of the game screen, so make it bold and readable when tiny. No people.")
+pic(id="S-01", title="Title screen", mvp=True, file="art/scenes/s01_title.png", fmt="F1", refs=[REF["board"] + " (style only)"],
     extra=MISSION_RUINS,
     fmt_text="FORMAT: a wide title-screen background with no characters, keeping the left third as calm, open sky where the game's logo will go. Wide landscape composition.",
     scene=scene("the Texas Hill Country in spring, late golden sunset",
@@ -593,7 +640,7 @@ pic(id="N-06", title="Stuck wagon wheel", mvp=False, file="art/scenes/n06_stuck_
 pic(id="N-03", title="The Declaration on the table", mvp=False, file="art/scenes/n03_declaration_paper.png", fmt="F4",
     subject="A handwritten document on a rough wooden table beside a quill, an ink pot and a burning candle, March 1836. The handwriting is only blurry, unreadable ink squiggles, with no real letters or words. No people.")
 pic(id="S-02", title="Character select background", mvp=False, file="art/scenes/s02_select_bg.png", fmt="F1",
-    refs=[REF["board"]],
+    refs=[REF["board"] + " (style only)"],
     fmt_text="FORMAT: a wide, soft background with no characters that fades into plain cream paper toward the edges, quiet and simple so three character panels can sit on top. Wide landscape composition.",
     scene=scene("the Texas Hill Country in spring, golden afternoon",
                 "no people",
@@ -633,13 +680,13 @@ pic(id="D-01", title="Chrono-Compass, unbroken", mvp=False, file="art/props/d01_
     fmt="F4", compass="unbroken",
     subject="The Chrono-Compass, shiny and new, lid open, glowing a steady calm blue. No people.")
 pic(id="D-04", title="Rowan's deer pendant", mvp=False, file="art/props/d04_deer_pendant.png",
-    fmt="F4", refs=[REF["rowan"]],
+    fmt="F4", refs=[REF["rowan"] + " (motif)"],
     subject="Rowan's round brass pendant engraved with deer antlers, on a thin leather cord, slightly worn. No people.")
 pic(id="D-05", title="Morgan's horseshoe charm", mvp=False, file="art/props/d05_horseshoe.png",
-    fmt="F4", refs=[REF["morgan"]],
+    fmt="F4", refs=[REF["morgan"] + " (motif)"],
     subject="Morgan's small iron horseshoe charm on a braided leather bracelet. No people.")
 pic(id="D-06", title="Ellis's fox pendant", mvp=False, file="art/props/d06_fox_pendant.png",
-    fmt="F4", refs=[REF["ellis"]],
+    fmt="F4", refs=[REF["ellis"] + " (motif)"],
     subject="Ellis's small silver fox-head pendant on a thin dark chain. No people.")
 pic(id="D-08", title="Field journal", mvp=False, file="art/props/d08_journal.png",
     fmt="F4",
@@ -657,7 +704,7 @@ pic(id="U-03", title="Torn paper edges", mvp=False, file="art/ui/u03_torn_edges.
     fmt="F7", fmt_fill=("torn paper edges",),
     subject="Rough torn edges of cream paper with soft fibers along the tear. No people.")
 pic(id="U-04", title="Ink brush banner", mvp=False, file="art/ui/u04_brush_banner.png",
-    fmt="F4", refs=[REF["board"]],
+    fmt="F4", refs=[REF["board"] + " (motif)"],
     subject="One wide, rough, horizontal black ink brush stroke with dry-brush edges, like the black banner behind the game title on the reference board. No people.")
 pic(id="U-05", title="Ink stamp marks", mvp=False, file="art/ui/u05_stamps.png",
     fmt="F4",
@@ -668,15 +715,21 @@ pic(id="U-05", title="Ink stamp marks", mvp=False, file="art/ui/u05_stamps.png",
 # 3. Assemble
 # ---------------------------------------------------------------------------
 
+REF_NOTES = {
+    "style only": "copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout",
+    "motif": "copy only the object or emblem named in this prompt, in the same art style; do NOT draw its people, faces, words, panel borders or layout",
+    "": "this is the approved design: match the same face, hair, clothing, colors, accessories and art style exactly",
+}
+
+
 def reference_note(refs):
     """Tell the image model how to use each uploaded reference."""
     if not refs:
         return None
-    if all("style only" in r for r in refs):
-        return ("REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting "
-                "and lighting style, but NOT its people, faces, words, panel borders or layout.")
-    return ("REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same "
-            "face, hair, clothing, colors, accessories and art style.")
+    if len(refs) == 1:
+        return f"REFERENCE IMAGE: the attached picture: {REF_NOTES[split_ref(refs[0])[1]]}."
+    return "REFERENCE IMAGES:\n" + "\n".join(
+        f"{i}. {Path(split_ref(r)[0]).name}: {REF_NOTES[split_ref(r)[1]]}." for i, r in enumerate(refs, 1))
 
 
 def assemble(p, B, F):
@@ -714,19 +767,23 @@ def assemble(p, B, F):
                      "with no scenery, no buildings and no other people.")
     fmt = p.get("fmt_text") or fill(F[p["fmt"]], *p["fmt_fill"])
     if p.get("pronoun"):
-        fmt = fmt.replace("her own", f"{p['pronoun']} own")
+        fmt = must_replace(fmt, "her own", f"{p['pronoun']} own", p["id"])
+    if is_transparent(p):
+        fmt, n = BG_PHRASE.subn(TRANSPARENT_BG, fmt)
+        if n != 1:
+            raise ValueError(f"{p['id']}: transparent picture but its format line has no plain-background phrase to replace")
     parts.append(fmt + "\n" + SHAPE_TEXT[SHAPES[p["fmt"]]])
     avoid = B["avoid"]
     if p.get("modern"):
-        avoid = avoid.replace("modern objects, ", "")
-    if p["fmt"] in ("F2", "F3", "F4", "F6", "F7", "F8"):
+        avoid = must_replace(avoid, "modern objects, ", "", p["id"])
+    if p["fmt"] in PLAIN_BG_FORMATS:
         # These pictures need a plain background, so don't forbid one.
-        avoid = avoid.replace("empty generic backgrounds, ", "")
+        avoid = must_replace(avoid, "empty generic backgrounds, ", "", p["id"])
     parts.append(avoid)
     prompt = "\n\n".join(parts)
     leftover = re.findall(r"\[[^\]]*\]", prompt)
     if leftover:
-        raise ValueError(f"{p['id']} still has blanks: {leftover}")
+        raise ValueError(f"{p['id']} still has unfilled [blanks] (check its text for square brackets): {leftover}")
     return prompt
 
 
@@ -752,46 +809,216 @@ Every picture we need, with its prompt **already put together**. No assembling n
    - 📎 **Upload**: attach the reference picture(s) listed, if your tool allows it.
    - 📐 **Shape**: the prompt already asks for this shape. If your tool also has a shape or aspect-ratio setting, pick it there too, just to be safe.
 3. **Copy the whole grey box** (there's a copy button in its top-right corner on GitHub) and paste it into the AI tool.
-4. **Make 3–4 versions.** Put them all in `art/drafts/`.
-5. **Pick the best**, check it against the list at the end of ART_GUIDE.md, and save it exactly where **💾 Save as** says.
-6. **Tick the box** ☐ → ✅ in this file and in ART_GUIDE.md §8.
+4. **Make 3–4 versions.** Put them all in `art/drafts/`, named `<file name>__anything.png` (for example `g01_gonzales_town__try2.png`), so the tools can see them.
+5. **Pick the best**, check it against the list at the end of ART_GUIDE.md, and save it exactly where **💾 Save as** says (or ask a grown-up to run `promote`).
+6. **Ticks ✅ update automatically** when the picture is in its folder. Don't tick by hand.
 
-> 💡 If a picture comes out wrong, look at **Part 9: Fixing Problems** in ART_GUIDE.md and add the fix sentence to the end of the prompt.
+> 💡 Each ready prompt starts with a short note about the reference picture, then the Style Spine. If a picture comes out wrong, look at **Part 9: Fixing Problems** in ART_GUIDE.md and add the fix sentence to the end of the prompt.
+
+> 🔁 **Redo a picture:** write down its ID and what's wrong (for example "G-01: the flag has words on it"). A grown-up runs `python3 tools/generate_art.py gen G-01 --add "The flag has no words."` and you review the new drafts.
 
 """
 
 
-def main():
-    B, F = load_blocks()
+def section_of(p):
+    hits = [title for title, pred in SECTIONS if pred(p)]
+    if len(hits) != 1:
+        raise ValueError(f"{p['id']} matches {len(hits)} sections {hits}; every picture must land in exactly one")
+    return hits[0]
+
+
+def ref_label(r):
+    path, tag = split_ref(r)
+    return f"`{path}`" + (f" ({tag})" if tag else "")
+
+
+def render(B=None, F=None):
+    if B is None:
+        B, F = load_blocks()
     ids = [p["id"] for p in P]
-    assert len(ids) == len(set(ids)), "duplicate IDs"
+    if len(ids) != len(set(ids)):
+        raise ValueError("duplicate picture IDs")
+    by_section = {title: [] for title, _ in SECTIONS}
+    for p in P:
+        by_section[section_of(p)].append(p)
     mvp = sum(p["mvp"] for p in P)
     done = sum((ROOT / p["file"]).exists() for p in P)
     out = [HEADER, f"**{len(P)} pictures: ⭐ {mvp} MVP + ➕ {len(P) - mvp} optional. ✅ {done} finished so far** "
                    "(ticks update automatically when the file is in its folder).\n\n## Contents\n"]
-    for title, pred in SECTIONS:
-        items = [p for p in P if pred(p)]
+    for title, items in by_section.items():
         out.append(f"- **{title}** ({len(items)}): " + ", ".join(p["id"] for p in items))
     out.append("")
-    for title, pred in SECTIONS:
-        items = [p for p in P if pred(p)]
+    for title, items in by_section.items():
         out.append(f"\n---\n\n## {title} ({len(items)})\n")
         for p in items:
-            refs = "<br>".join(f"`{r.split(' (')[0]}`" + (" (style only)" if "style only" in r else "") for r in p["refs"]) or "nothing"
+            refs = "<br>".join(ref_label(r) for r in p["refs"]) or "nothing"
             box = "✅" if (ROOT / p["file"]).exists() else "☐"
             out.append(f"### {box} {p['id']} · {p['title']}\n")
             out.append("| 📎 Upload | 📐 Shape | 💾 Save as |\n|---|---|---|")
             out.append(f"| {refs} | {SHAPES[p['fmt']]} | `{p['file']}` |\n")
+            if is_transparent(p):
+                out.append("> 🪟 **Transparent background.** If your tool can't do transparency, use plain white and a grown-up will cut it out.\n")
             if any(r.startswith("art/characters/") for r in p["refs"]):
                 out.append("> ⚠️ Make the picture in the 📎 Upload column **first**, so you can use it as the reference here.\n")
             out.append("```text\n" + assemble(p, B, F) + "\n```\n")
             if p.get("expr"):
-                stem = p["file"].rsplit("/", 1)[1].rsplit(".", 1)[0]
+                stem = Path(p["file"]).stem
                 names = [v.split(" (")[0] for v in p["fmt_fill"]]
                 out.append(f"> ✂️ Then crop it into 4 squares (top-left, top-right, bottom-left, bottom-right) and save them next to it as "
                            + ", ".join(f"`{stem}_{n}.png`" for n in names) + ".\n")
-    OUT.write_text("\n".join(out), encoding="utf-8")
+    return "\n".join(out)
+
+
+def write():
+    text = render()
+    OUT.write_text(text, encoding="utf-8")
+    mvp = sum(p["mvp"] for p in P)
     print(f"Wrote {OUT.relative_to(ROOT)}: {len(P)} prompts ({mvp} MVP)")
+
+
+ART_DIRS = ("characters", "props", "scenes", "foreground", "ui")
+
+
+def check():
+    """Offline consistency check. Returns (errors, warnings); writes nothing."""
+    errors, warns = [], []
+    try:
+        B, F = load_blocks()
+    except SystemExit as e:
+        return [str(e)], warns
+    by_id = {p["id"]: p for p in P}
+    if len(by_id) != len(P):
+        errors.append("duplicate picture IDs")
+    files = [p["file"] for p in P]
+    if len(set(files)) != len(files):
+        errors.append("two pictures share a file name")
+    file_owner = {p["file"]: p["id"] for p in P}
+
+    # 1-6. every picture lands in one section and assembles cleanly with the right wording
+    prompts = {}
+    for p in P:
+        try:
+            section_of(p)
+            prompts[p["id"]] = prompt = assemble(p, B, F)
+        except (ValueError, KeyError) as e:
+            errors.append(f"{p['id']}: {e}")
+            continue
+        if is_transparent(p):
+            if TRANSPARENT_BG not in prompt or BG_PHRASE.search(prompt):
+                errors.append(f"{p['id']}: transparent picture still asks for a plain background")
+        elif "transparent background" in prompt:
+            errors.append(f"{p['id']}: asks for a transparent background but isn't marked transparent")
+        if p.get("pronoun") and "her own" in prompt:
+            errors.append(f"{p['id']}: still says 'her own'")
+        if p.get("modern") and "modern objects" in prompt:
+            errors.append(f"{p['id']}: modern picture still forbids modern objects")
+        if p["fmt"] in PLAIN_BG_FORMATS and "empty generic backgrounds" in prompt:
+            errors.append(f"{p['id']}: plain-background picture forbids empty backgrounds")
+        for r in p["refs"]:
+            path, tag = split_ref(r)
+            if tag not in REF_NOTES:
+                errors.append(f"{p['id']}: unknown ref tag in {r!r}")
+            if not (path.startswith("art/reference/") and (ROOT / path).exists()) and path not in file_owner:
+                errors.append(f"{p['id']}: ref {path} is neither a reference file nor another picture's file")
+            if path.startswith("art/reference/ref_") and Path(path).stem in ("ref_rowan", "ref_morgan", "ref_ellis",
+                    "ref_character_select_board") and tag == "" and not (p["chars"] or p.get("expr")):
+                errors.append(f"{p['id']}: uses {Path(path).name} as an approved design but draws no character; tag it (motif) or (style only)")
+
+    # 7. reference graph has no cycles
+    graph = {p["id"]: [file_owner[split_ref(r)[0]] for r in p["refs"] if split_ref(r)[0] in file_owner] for p in P}
+    def visit(node, path):
+        if node in path:
+            errors.append("reference loop: " + " → ".join(path[path.index(node):] + [node]))
+            return
+        for nxt in graph.get(node, []):
+            visit(nxt, path + [node])
+    for pid in graph:
+        visit(pid, [])
+    errors[:] = list(dict.fromkeys(errors))
+
+    # 8. fill() behaves
+    try:
+        fill("[a] [b]", "x")
+        errors.append("fill() accepted the wrong number of values")
+    except ValueError:
+        pass
+    if fill("[a] [b]", "[b]", "x") != "[b] x":
+        errors.append("fill() is not single-pass")
+
+    # 9. ART_PROMPTS.md is up to date
+    if not OUT.exists() or OUT.read_text(encoding="utf-8") != render(B, F):
+        errors.append("ART_PROMPTS.md is out of date: run python3 tools/build_art_prompts.py")
+
+    # 10. ART_GUIDE §8 checklist matches the picture list
+    guide = GUIDE.read_text(encoding="utf-8")
+    part_b = guide.find("### ➕ Part B")
+    rows = {}
+    for m in re.finditer(r"^\| (✅|☐) \| ([A-Z]-\d+) \|(.*)$", guide, re.M):
+        cells = [c.strip() for c in m.group(3).split("|")]
+        fmt = next((re.match(r"(F\d)", c).group(1) for c in cells if re.match(r"F\d", c)), None)
+        fname = next((re.search(r"`([^`]+\.png)`", c).group(1) for c in cells if re.search(r"`[^`]+\.png`", c)), None)
+        rows[m.group(2)] = (m.group(1), fmt, fname, m.start() > part_b)
+    if set(rows) != set(by_id):
+        errors.append(f"ART_GUIDE §8 IDs differ from the script: only in guide {sorted(set(rows) - set(by_id))}, "
+                      f"only in script {sorted(set(by_id) - set(rows))}")
+    for pid, (tick, fmt, fname, optional) in rows.items():
+        p = by_id.get(pid)
+        if not p:
+            continue
+        if fname is None or Path(fname).name != Path(p["file"]).name:
+            errors.append(f"ART_GUIDE §8 {pid}: file {fname} ≠ {Path(p['file']).name}")
+        if fmt != p["fmt"]:
+            errors.append(f"ART_GUIDE §8 {pid}: format {fmt} ≠ {p['fmt']}")
+        if optional == p["mvp"]:
+            errors.append(f"ART_GUIDE §8 {pid}: listed as {'optional' if optional else 'MVP'} but the script says the opposite")
+        if (tick == "✅") != (ROOT / p["file"]).exists():
+            warns.append(f"ART_GUIDE §8 {pid}: tick {tick} doesn't match whether the file exists")
+    mvp = sum(p["mvp"] for p in P)
+    for pattern, want in ((r"Part A: MVP \((\d+)", mvp), (r"Part B: Optional \((\d+)", len(P) - mvp)):
+        m = re.search(pattern, guide)
+        if not m or int(m.group(1)) != want:
+            errors.append(f"ART_GUIDE §8 heading count for {pattern!r} should be {want}")
+
+    # 11-14. warnings about files and counts
+    for p in P:
+        if p.get("expr") and (ROOT / p["file"]).exists():
+            stem = Path(p["file"]).stem
+            names = {f"{stem}_{v.split(' (')[0]}.png" for v in p["fmt_fill"]}
+            have = {f.name for f in (ROOT / p["file"]).parent.glob(f"{stem}_*.png")}
+            for miss in sorted(names - have):
+                warns.append(f"{p['id']}: missing crop {miss} (run promote)")
+            for orphan in sorted(have - names):
+                warns.append(f"{p['id']}: old crop {orphan} isn't used any more")
+    known = {Path(f).name for f in files}
+    for d in ART_DIRS:
+        for f in (ROOT / "art" / d).glob("*.png"):
+            if f.name not in known and not any(f.name.startswith(Path(k).stem + "_") for k in known):
+                warns.append(f"art/{d}/{f.name} belongs to no picture")
+    for doc in ("README.md", "TODO.md", "ART_GUIDE.md"):
+        text = (ROOT / doc).read_text(encoding="utf-8")
+        for n in re.findall(r"(\d+) MVP", text):
+            if int(n) != mvp:
+                warns.append(f"{doc} says '{n} MVP' (script has {mvp})")
+        for n in re.findall(r"(\d+) optional", text):
+            if int(n) != len(P) - mvp:
+                warns.append(f"{doc} says '{n} optional' (script has {len(P) - mvp})")
+    return errors, warns
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--check", action="store_true", help="check prompts, references and ART_GUIDE §8 without writing anything")
+    args = ap.parse_args()
+    if not args.check:
+        write()
+        return
+    errors, warns = check()
+    for w in warns:
+        print(f"WARN  {w}")
+    for e in errors:
+        print(f"ERROR {e}")
+    print("OK" if not errors else f"{len(errors)} error(s)")
+    sys.exit(1 if errors else 0)
 
 
 if __name__ == "__main__":

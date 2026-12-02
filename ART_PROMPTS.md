@@ -11,11 +11,13 @@ Every picture we need, with its prompt **already put together**. No assembling n
    - 📎 **Upload**: attach the reference picture(s) listed, if your tool allows it.
    - 📐 **Shape**: the prompt already asks for this shape. If your tool also has a shape or aspect-ratio setting, pick it there too, just to be safe.
 3. **Copy the whole grey box** (there's a copy button in its top-right corner on GitHub) and paste it into the AI tool.
-4. **Make 3–4 versions.** Put them all in `art/drafts/`.
-5. **Pick the best**, check it against the list at the end of ART_GUIDE.md, and save it exactly where **💾 Save as** says.
-6. **Tick the box** ☐ → ✅ in this file and in ART_GUIDE.md §8.
+4. **Make 3–4 versions.** Put them all in `art/drafts/`, named `<file name>__anything.png` (for example `g01_gonzales_town__try2.png`), so the tools can see them.
+5. **Pick the best**, check it against the list at the end of ART_GUIDE.md, and save it exactly where **💾 Save as** says (or ask a grown-up to run `promote`).
+6. **Ticks ✅ update automatically** when the picture is in its folder. Don't tick by hand.
 
-> 💡 If a picture comes out wrong, look at **Part 9: Fixing Problems** in ART_GUIDE.md and add the fix sentence to the end of the prompt.
+> 💡 Each ready prompt starts with a short note about the reference picture, then the Style Spine. If a picture comes out wrong, look at **Part 9: Fixing Problems** in ART_GUIDE.md and add the fix sentence to the end of the prompt.
+
+> 🔁 **Redo a picture:** write down its ID and what's wrong (for example "G-01: the flag has words on it"). A grown-up runs `python3 tools/generate_art.py gen G-01 --add "The flag has no words."` and you review the new drafts.
 
 
 **94 pictures: ⭐ 56 MVP + ➕ 38 optional. ✅ 94 finished so far** (ticks update automatically when the file is in its folder).
@@ -41,7 +43,7 @@ Every picture we need, with its prompt **already put together**. No assembling n
 | `art/reference/ref_rowan.png` | Portrait 2:3 | `art/characters/r01_rowan_select.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: this is the approved design: match the same face, hair, clothing, colors, accessories and art style exactly.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -54,7 +56,7 @@ A white-tailed deer doe is clearly visible beside her. The ruins are Spanish mis
 FORMAT: a tall storybook panel showing ONE girl with her animal, painted with soft, ragged watercolor edges that fade into cream paper, like the reference image. No name, no words.
 IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ R-02 · Rowan full body
@@ -64,7 +66,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_rowan.png` | Portrait 2:3 | `art/characters/r02_rowan_body.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: this is the approved design: match the same face, hair, clothing, colors, accessories and art style exactly.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -73,7 +75,7 @@ ROWAN (match the reference image exactly): a 13-year-old girl with long wavy che
 FORMAT: full body, standing of ONE character in her own typical pose and body language, facing slightly to the left, on a plain flat cream background with nothing else, so it can be cut out easily.
 IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ R-03 · Rowan expressions
@@ -83,7 +85,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_rowan.png` | Square 1:1 | `art/characters/r03_rowan_expressions.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: this is the approved design: match the same face, hair, clothing, colors, accessories and art style exactly.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -94,7 +96,7 @@ IMPORTANT: this is a character expression sheet, NOT a scene. Show exactly four 
 FORMAT: a 2-by-2 grid of the SAME character's head and shoulders, same outfit and same angle in every square, showing four expressions: top-left neutral (soft, listening), top-right happy (shy, gentle smile), bottom-left worried (eyes wide, hand at her pendant), bottom-right determined (quiet, firm gaze). Plain cream background.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 > ✂️ Then crop it into 4 squares (top-left, top-right, bottom-left, bottom-right) and save them next to it as `r03_rowan_expressions_neutral.png`, `r03_rowan_expressions_happy.png`, `r03_rowan_expressions_worried.png`, `r03_rowan_expressions_determined.png`.
@@ -106,7 +108,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_morgan.png` | Portrait 2:3 | `art/characters/m01_morgan_select.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: this is the approved design: match the same face, hair, clothing, colors, accessories and art style exactly.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -119,7 +121,7 @@ A chestnut horse with a white blaze is clearly visible beside her.
 FORMAT: a tall storybook panel showing ONE girl with her animal, painted with soft, ragged watercolor edges that fade into cream paper, like the reference image. No name, no words.
 IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ M-02 · Morgan full body
@@ -129,7 +131,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_morgan.png` | Portrait 2:3 | `art/characters/m02_morgan_body.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: this is the approved design: match the same face, hair, clothing, colors, accessories and art style exactly.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -138,7 +140,7 @@ MORGAN (match the reference image exactly): a 14-year-old girl with auburn-brown
 FORMAT: full body, standing of ONE character in her own typical pose and body language, facing slightly to the right, on a plain flat cream background with nothing else, so it can be cut out easily.
 IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ M-03 · Morgan expressions
@@ -148,7 +150,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_morgan.png` | Square 1:1 | `art/characters/m03_morgan_expressions.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: this is the approved design: match the same face, hair, clothing, colors, accessories and art style exactly.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -159,7 +161,7 @@ IMPORTANT: this is a character expression sheet, NOT a scene. Show exactly four 
 FORMAT: a 2-by-2 grid of the SAME character's head and shoulders, same outfit and same angle in every square, showing four expressions: top-left neutral (calm, steady), top-right happy (big open grin), bottom-left worried (jaw tight, brows down), bottom-right determined (fierce, chin up). Plain cream background.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 > ✂️ Then crop it into 4 squares (top-left, top-right, bottom-left, bottom-right) and save them next to it as `m03_morgan_expressions_neutral.png`, `m03_morgan_expressions_happy.png`, `m03_morgan_expressions_worried.png`, `m03_morgan_expressions_determined.png`.
@@ -171,7 +173,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_ellis.png` | Portrait 2:3 | `art/characters/e01_ellis_select.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: this is the approved design: match the same face, hair, clothing, colors, accessories and art style exactly.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -184,7 +186,7 @@ A gray fox is clearly visible beside her. The ruins are Spanish mission ruins of
 FORMAT: a tall storybook panel showing ONE girl with her animal, painted with soft, ragged watercolor edges that fade into cream paper, like the reference image. No name, no words.
 IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ E-02 · Ellis full body
@@ -194,7 +196,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_ellis.png` | Portrait 2:3 | `art/characters/e02_ellis_body.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: this is the approved design: match the same face, hair, clothing, colors, accessories and art style exactly.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -203,7 +205,7 @@ ELLIS (match the reference image exactly): a 13-year-old girl with very big, vol
 FORMAT: full body, crouching low on one knee of ONE character in her own typical pose and body language, facing slightly to the left, on a plain flat cream background with nothing else, so it can be cut out easily.
 IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ E-03 · Ellis expressions
@@ -213,7 +215,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_ellis.png` | Square 1:1 | `art/characters/e03_ellis_expressions.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: this is the approved design: match the same face, hair, clothing, colors, accessories and art style exactly.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -224,7 +226,7 @@ IMPORTANT: this is a character expression sheet, NOT a scene. Show exactly four 
 FORMAT: a 2-by-2 grid of the SAME character's head and shoulders, same outfit and same angle in every square, showing four expressions: top-left neutral (thinking, one eyebrow slightly up), top-right happy (sly half-smile), bottom-left worried (biting her lip, glancing away), bottom-right determined (narrowed eyes, small smirk). Plain cream background.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 > ✂️ Then crop it into 4 squares (top-left, top-right, bottom-left, bottom-right) and save them next to it as `e03_ellis_expressions_neutral.png`, `e03_ellis_expressions_happy.png`, `e03_ellis_expressions_worried.png`, `e03_ellis_expressions_determined.png`.
@@ -243,7 +245,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 > ⚠️ Make the picture in the 📎 Upload column **first**, so you can use it as the reference here.
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: this is the approved design: match the same face, hair, clothing, colors, accessories and art style exactly.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -252,19 +254,17 @@ JONAH: a 16-year-old boy messenger with shaggy light-brown hair, sunburned cheek
 FORMAT: full body, standing of ONE character in his own typical pose and body language, facing slightly to the left, on a plain flat cream background with nothing else, so it can be cut out easily.
 IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ C-02 · Jonah expressions
 
 | 📎 Upload | 📐 Shape | 💾 Save as |
 |---|---|---|
-| `art/characters/c01_jonah_body.png` | Square 1:1 | `art/characters/c02_jonah_expressions.png` |
-
-> ⚠️ Make the picture in the 📎 Upload column **first**, so you can use it as the reference here.
+| `art/reference/ref_style_storyboard.png` (style only) | Square 1:1 | `art/characters/c02_jonah_expressions.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -275,7 +275,7 @@ IMPORTANT: this is a character expression sheet, NOT a scene. Show exactly four 
 FORMAT: a 2-by-2 grid of the SAME character's head and shoulders, same outfit and same angle in every square, showing four expressions: top-left neutral, top-right hopeful, bottom-left scared, bottom-right sad. Plain cream background.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 > ✂️ Then crop it into 4 squares (top-left, top-right, bottom-left, bottom-right) and save them next to it as `c02_jonah_expressions_neutral.png`, `c02_jonah_expressions_hopeful.png`, `c02_jonah_expressions_scared.png`, `c02_jonah_expressions_sad.png`.
@@ -287,7 +287,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Portrait 2:3 | `art/characters/c03_josefa_body.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -296,7 +296,7 @@ JOSEFA: a Tejana woman in her mid-thirties with dark hair in a low braid under a
 FORMAT: full body, standing of ONE character in her own typical pose and body language, facing slightly to the right, on a plain flat cream background with nothing else, so it can be cut out easily.
 IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ C-05 · Tomás full body
@@ -306,7 +306,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Portrait 2:3 | `art/characters/c05_tomas_body.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -315,7 +315,7 @@ TOMÁS: an 11-year-old Tejano boy with short black hair and curious eyes, wearin
 FORMAT: full body, standing of ONE character in his own typical pose and body language, facing slightly to the left, on a plain flat cream background with nothing else, so it can be cut out easily.
 IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ C-07 · Will full body
@@ -325,7 +325,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Portrait 2:3 | `art/characters/c07_will_body.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -334,7 +334,7 @@ WILL: a skinny 17-year-old Texian volunteer with messy blond hair, a too-big gra
 FORMAT: full body, standing of ONE character in his own typical pose and body language, facing slightly to the right, on a plain flat cream background with nothing else, so it can be cut out easily.
 IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ C-09 · Captain Reed full body
@@ -344,7 +344,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Portrait 2:3 | `art/characters/c09_reed_body.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -353,7 +353,7 @@ CAPTAIN REED: a weathered Texian officer in his forties with a short gray-streak
 FORMAT: full body, standing of ONE character in his own typical pose and body language, facing slightly to the left, on a plain flat cream background with nothing else, so it can be cut out easily.
 IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ C-11 · Teniente Ortiz full body
@@ -363,7 +363,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Portrait 2:3 | `art/characters/c11_ortiz_body.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -372,7 +372,7 @@ TENIENTE ORTIZ: a Mexican army lieutenant in his thirties with a neat mustache, 
 FORMAT: full body, standing of ONE character in his own typical pose and body language, facing slightly to the right, on a plain flat cream background with nothing else, so it can be cut out easily.
 IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ C-15 · Lucy and Isaac
@@ -381,17 +381,19 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 |---|---|---|
 | `art/reference/ref_style_storyboard.png` (style only) | Portrait 2:3 | `art/characters/c15_lucy_isaac.png` |
 
+> 🪟 **Transparent background.** If your tool can't do transparency, use plain white and a grown-up will cut it out.
+
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
 SUBJECT: LUCY AND ISAAC: a Black woman in her late twenties and her 8-year-old son, walking together on a muddy road in 1836 Texas. They are escaping slavery and heading west toward the Mexican army lines, which promised freedom. Lucy wears a plain homespun dress, a faded blue head wrap and a shawl, and carries a small cloth bundle on her shoulder; her free hand holds Isaac's hand. Isaac wears a simple linen shirt and trousers and carries a water gourd. Both look forward with calm, quiet determination and hope: strong, dignified, purposeful people with their own plan, not victims and not afraid. Muddy boots and hems. Respectful, historically grounded portrayal.
 
-FORMAT: a full-body pair of figures walking together, on a plain flat cream background with nothing else, so it can be cut out easily.
+FORMAT: a full-body pair of figures walking together, on a fully transparent background with no backdrop and no paper (if your tool can't make transparent pictures, use plain flat white) with nothing else, so it can be cut out easily.
 IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 
@@ -406,7 +408,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/props/d02_compass_cracked.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -417,7 +419,7 @@ SUBJECT: The Chrono-Compass lying open on its side, a crack running across the g
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ D-03 · Chrono-Compass in two hands
@@ -427,7 +429,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/props/d03_compass_hands.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -438,7 +440,7 @@ SUBJECT: Close-up of two young hands in worn sleeves holding the Chrono-Compass,
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ D-11 · Chemistry field kit
@@ -448,7 +450,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/props/d11_chem_kit.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -457,7 +459,7 @@ SUBJECT: A scientist's chemistry field kit that could pass in 1836: an open leat
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ D-12 · Voltaic pile battery
@@ -467,7 +469,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/props/d12_voltaic_pile.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -478,7 +480,7 @@ SUBJECT: A homemade voltaic pile battery standing in a shallow clay dish: a shor
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ D-13 · Indicator jars
@@ -488,7 +490,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/props/d13_indicator_jars.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -497,7 +499,7 @@ SUBJECT: A row of five small glass jars on a wooden lab table, each holding red-
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ D-14 · Water filter
@@ -507,7 +509,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/props/d14_water_filter.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -516,7 +518,7 @@ SUBJECT: A handmade water filter from 1836: a cloth funnel hanging from a wooden
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ D-15 · Invisible ink letter
@@ -526,7 +528,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/props/d15_invisible_ink.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -535,7 +537,7 @@ SUBJECT: A sheet of old paper held just above a candle flame by a hand at the ed
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ U-01 · Paper texture
@@ -545,7 +547,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/ui/u01_paper.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -554,17 +556,17 @@ SUBJECT: Just the paper surface: soft fibers, gentle grain and faint uneven tone
 FORMAT: a flat, evenly lit, seamless texture of warm cream rag paper, with no objects or drawings, filling the whole picture.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ U-06 · Deer icon
 
 | 📎 Upload | 📐 Shape | 💾 Save as |
 |---|---|---|
-| `art/reference/ref_character_select_board.png` | Square 1:1 | `art/ui/u06_icon_deer.png` |
+| `art/reference/ref_character_select_board.png` (motif) | Square 1:1 | `art/ui/u06_icon_deer.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: copy only the object or emblem named in this prompt, in the same art style; do NOT draw its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -573,17 +575,17 @@ SUBJECT: A small, simple ink-and-wash emblem of a deer's head with antlers, faci
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ U-07 · Horseshoe icon
 
 | 📎 Upload | 📐 Shape | 💾 Save as |
 |---|---|---|
-| `art/reference/ref_character_select_board.png` | Square 1:1 | `art/ui/u07_icon_horseshoe.png` |
+| `art/reference/ref_character_select_board.png` (motif) | Square 1:1 | `art/ui/u07_icon_horseshoe.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: copy only the object or emblem named in this prompt, in the same art style; do NOT draw its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -592,17 +594,17 @@ SUBJECT: A small, simple ink-and-wash emblem of a horseshoe, open end up, like t
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ U-08 · Fox icon
 
 | 📎 Upload | 📐 Shape | 💾 Save as |
 |---|---|---|
-| `art/reference/ref_character_select_board.png` | Square 1:1 | `art/ui/u08_icon_fox.png` |
+| `art/reference/ref_character_select_board.png` (motif) | Square 1:1 | `art/ui/u08_icon_fox.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: copy only the object or emblem named in this prompt, in the same art style; do NOT draw its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -611,7 +613,7 @@ SUBJECT: A small, simple ink-and-wash emblem of a gray fox's head, facing forwar
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ U-09 · Chemistry flask icon
@@ -621,7 +623,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/ui/u09_icon_flask.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -630,7 +632,7 @@ SUBJECT: A small, simple ink-and-wash emblem of a round-bottomed glass chemistry
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ U-10 · Biology icon
@@ -640,7 +642,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/ui/u10_icon_biology.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -649,7 +651,7 @@ SUBJECT: A small, simple ink-and-wash emblem of a single green oak leaf seen thr
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ U-11 · Physics icon
@@ -659,7 +661,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/ui/u11_icon_physics.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -668,7 +670,7 @@ SUBJECT: A small, simple ink-and-wash emblem of a wooden lever balanced on a tri
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ U-12 · Compass HUD, strong power
@@ -677,19 +679,21 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 |---|---|---|
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/ui/u12_hud_compass_strong.png` |
 
+> 🪟 **Transparent background.** If your tool can't do transparency, use plain white and a grown-up will cut it out.
+
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
 THE CHRONO-COMPASS: a palm-sized brass instrument that looks like an antique pocket compass, with a unbroken glass face, tiny visible gears and a soft blue glow shining from inside.
 
-SUBJECT: A small, simple ink-and-wash emblem of the Chrono-Compass seen from directly above, round and clear, glowing with a strong, steady blue light around its rim. It's the always-on Device Power indicator in the corner of the game screen, so make it bold and readable when tiny. Transparent background, nothing else. No people.
+SUBJECT: A small, simple ink-and-wash emblem of the Chrono-Compass seen from directly above, round and clear, glowing with a strong, steady blue light around its rim. It's the always-on Device Power indicator in the corner of the game screen, so make it bold and readable when tiny. No people.
 
-FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a fully transparent background with no backdrop and no paper (if your tool can't make transparent pictures, use plain flat white) with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ U-13 · Compass HUD, low power
@@ -698,19 +702,21 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 |---|---|---|
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/ui/u13_hud_compass_low.png` |
 
+> 🪟 **Transparent background.** If your tool can't do transparency, use plain white and a grown-up will cut it out.
+
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
 THE CHRONO-COMPASS: a palm-sized brass instrument that looks like an antique pocket compass, with a cracked glass face, tiny visible gears and a soft blue glow shining from inside.
 
-SUBJECT: The same small ink-and-wash emblem of the Chrono-Compass seen from directly above, but its glass is cracked and its blue glow is weak and flickering, almost out. It's the low Device Power indicator in the corner of the game screen, so make it bold and readable when tiny. Transparent background, nothing else. No people.
+SUBJECT: The same small ink-and-wash emblem of the Chrono-Compass seen from directly above, but its glass is cracked and its blue glow is weak and flickering, almost out. It's the low Device Power indicator in the corner of the game screen, so make it bold and readable when tiny. No people.
 
-FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
+FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a fully transparent background with no backdrop and no paper (if your tool can't make transparent pictures, use plain flat white) with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 
@@ -722,10 +728,10 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 
 | 📎 Upload | 📐 Shape | 💾 Save as |
 |---|---|---|
-| `art/reference/ref_character_select_board.png` | Landscape 3:2 | `art/scenes/s01_title.png` |
+| `art/reference/ref_character_select_board.png` (style only) | Landscape 3:2 | `art/scenes/s01_title.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -741,7 +747,7 @@ The ruins are Spanish mission ruins of pale limestone, like the old missions of 
 FORMAT: a wide title-screen background with no characters, keeping the left third as calm, open sky where the game's logo will go. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ P-01 · Modern research site
@@ -751,7 +757,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/p01_research_site.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -767,7 +773,7 @@ The ruins are Spanish mission ruins of pale limestone, like the old missions of 
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ P-02 · The time vortex
@@ -777,7 +783,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/p02_vortex.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -791,7 +797,7 @@ MOOD & LIGHT: blazing blue-white light against deep indigo darkness, awe and dan
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ P-03 · 1835 woods, riders approaching
@@ -801,7 +807,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/p03_woods_riders.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -815,7 +821,7 @@ MOOD & LIGHT: cold blue dawn fog with warm shafts of sunlight, tense.
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ G-01 · Gonzales town by the river
@@ -825,7 +831,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/g01_gonzales_town.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -841,7 +847,7 @@ Gonzales in 1835 has only log cabins and simple wooden buildings: no stone churc
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ G-02 · Cannon close-up
@@ -851,7 +857,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/g02_cannon_closeup.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -867,7 +873,7 @@ Gonzales in 1835 has only log cabins and simple wooden buildings: no stone churc
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ B-01 · Béxar street
@@ -877,7 +883,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/b01_bexar_street.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -891,7 +897,7 @@ MOOD & LIGHT: gray winter light, worried and hurried.
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ B-03 · Night alley in Béxar
@@ -901,7 +907,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/b03_night_alley.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -915,7 +921,7 @@ MOOD & LIGHT: tense night, deep indigo shadows and warm lantern light.
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ A-01 · The Alamo from outside
@@ -925,7 +931,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/a01_alamo_outside.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -941,7 +947,7 @@ The top of the church front is flat and broken, no curved parapet.
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ A-02 · Inside the Alamo courtyard
@@ -951,7 +957,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/a02_alamo_courtyard.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -967,7 +973,7 @@ The top of the church front is flat and broken, no curved parapet.
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ A-03 · Night escape from the Alamo
@@ -977,7 +983,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/a03_alamo_escape.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -993,7 +999,7 @@ The top of the church front is flat and broken, no curved parapet.
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ N-02 · Washington-on-the-Brazos
@@ -1003,7 +1009,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/n02_declaration_hall.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1017,7 +1023,7 @@ MOOD & LIGHT: cold gray daylight and warm candlelight, serious and historic.
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ N-04 · Goliad chapel at dusk
@@ -1027,7 +1033,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/n04_goliad_chapel.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1041,7 +1047,7 @@ MOOD & LIGHT: quiet, sad, still evening, thin smoke far away; no bodies, no viol
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ N-05 · Runaway Scrape road
@@ -1051,7 +1057,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/n05_runaway_road.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1065,7 +1071,7 @@ MOOD & LIGHT: gray rainy afternoon, desperate but determined.
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ N-07 · River crossing
@@ -1075,7 +1081,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/n07_river_crossing.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1089,7 +1095,7 @@ MOOD & LIGHT: gray rainy afternoon, dangerous and urgent.
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ J-01 · Texian army camp
@@ -1099,7 +1105,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/j01_army_camp.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1113,7 +1119,7 @@ MOOD & LIGHT: gray rainy afternoon, weary but tense.
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ J-02 · Recon through tall grass
@@ -1123,7 +1129,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/j02_recon_grass.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1139,7 +1145,7 @@ Flat coastal prairie and marsh: no mountains, no hills, no desert, no cactus. NO
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ J-03 · San Jacinto battlefield
@@ -1149,7 +1155,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/j03_battlefield.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1165,7 +1171,7 @@ Flat coastal prairie and marsh: no mountains, no hills, no desert, no cactus. NO
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ X-01 · Ending: Observer
@@ -1175,7 +1181,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/x01_end_observer.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1189,7 +1195,7 @@ MOOD & LIGHT: deep indigo twilight with blazing blue-white light, peaceful and b
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ X-02 · Ending: Protector
@@ -1199,7 +1205,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/x02_end_protector.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1213,7 +1219,7 @@ MOOD & LIGHT: warm golden sunset, peaceful and hopeful.
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ X-03 · Ending: Stranded
@@ -1223,7 +1229,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/x03_end_stranded.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1237,7 +1243,7 @@ MOOD & LIGHT: warm golden sunset, bittersweet but hopeful.
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ X-04 · Ending: Paradox
@@ -1247,7 +1253,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/x04_end_paradox.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1261,7 +1267,7 @@ MOOD & LIGHT: eerie dusk with slightly wrong colors, mysterious and uneasy.
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 
@@ -1275,17 +1281,19 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 |---|---|---|
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/foreground/f01_grass.png` |
 
+> 🪟 **Transparent background.** If your tool can't do transparency, use plain white and a grown-up will cut it out.
+
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
 SUBJECT: Tall, golden-green Texas prairie grass with a few seed heads, drawn with loose ink and watercolor. No people.
 
-FORMAT: only tall prairie grass along the bottom of the picture, on a plain flat white background with nothing else, so it can be cut out and placed in front of other scenes.
+FORMAT: only tall prairie grass along the bottom of the picture, on a fully transparent background with no backdrop and no paper (if your tool can't make transparent pictures, use plain flat white) with nothing else, so it can be cut out and placed in front of other scenes.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 
@@ -1299,17 +1307,19 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 |---|---|---|
 | `art/reference/ref_style_storyboard.png` (style only) | Portrait 2:3 | `art/characters/c13_mexican_soldiers.png` |
 
+> 🪟 **Transparent background.** If your tool can't do transparency, use plain white and a grown-up will cut it out.
+
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
 SUBJECT: Three Mexican army soldiers of 1836 standing together: dark blue coats with red collars and cuffs, white crossbelts, light trousers, tall black shako hats, muskets with bayonets. One young and nervous, one older and tired, one looking off to the side. Ordinary people, not villains.
 
-FORMAT: a full-body group of three figures standing together, on a plain flat cream background with nothing else, so it can be cut out easily.
+FORMAT: a full-body group of three figures standing together, on a fully transparent background with no backdrop and no paper (if your tool can't make transparent pictures, use plain flat white) with nothing else, so it can be cut out easily.
 IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ C-12 · Texian volunteers (group)
@@ -1318,17 +1328,19 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 |---|---|---|
 | `art/reference/ref_style_storyboard.png` (style only) | Portrait 2:3 | `art/characters/c12_texian_group.png` |
 
+> 🪟 **Transparent background.** If your tool can't do transparency, use plain white and a grown-up will cut it out.
+
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
 SUBJECT: Three Texian volunteers of 1836 standing together in everyday frontier clothes: homespun shirts, a frock coat, slouch hats, long rifles, no uniforms. One young, one bearded and older, one Tejano volunteer in a wide-brimmed hat and serape.
 
-FORMAT: a full-body group of three figures standing together, on a plain flat cream background with nothing else, so it can be cut out easily.
+FORMAT: a full-body group of three figures standing together, on a fully transparent background with no backdrop and no paper (if your tool can't make transparent pictures, use plain flat white) with nothing else, so it can be cut out easily.
 IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ J-04 · Return Window in the oak grove
@@ -1338,7 +1350,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/j04_return_window.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1356,7 +1368,7 @@ Flat coastal prairie and marsh: no mountains, no hills, no desert, no cactus. NO
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ R-04 · Rowan epilogue
@@ -1366,7 +1378,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_rowan.png` | Landscape 3:2 | `art/characters/r04_rowan_epilogue.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: this is the approved design: match the same face, hair, clothing, colors, accessories and art style exactly.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1382,7 +1394,7 @@ MOOD & LIGHT: warm golden sunset, quiet and reflective.
 FORMAT: a complete illustrated moment with the characters in the scene, like one frame of a hand-painted animated film. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ M-04 · Morgan epilogue
@@ -1392,7 +1404,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_morgan.png` | Landscape 3:2 | `art/characters/m04_morgan_epilogue.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: this is the approved design: match the same face, hair, clothing, colors, accessories and art style exactly.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1408,7 +1420,7 @@ MOOD & LIGHT: warm golden sunset, proud and reflective.
 FORMAT: a complete illustrated moment with the characters in the scene, like one frame of a hand-painted animated film. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ E-04 · Ellis epilogue
@@ -1418,7 +1430,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_ellis.png` | Landscape 3:2 | `art/characters/e04_ellis_epilogue.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: this is the approved design: match the same face, hair, clothing, colors, accessories and art style exactly.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1438,7 +1450,7 @@ No fox and no other animals in this picture.
 FORMAT: a complete illustrated moment with the characters in the scene, like one frame of a hand-painted animated film. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ N-01 · Map of Texas, 1836
@@ -1448,7 +1460,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/scenes/n01_texas_map.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1457,7 +1469,7 @@ SUBJECT: A hand-drawn explorer's map of the Texas region in 1836 on old, slightl
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ C-04 · Josefa expressions
@@ -1469,7 +1481,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 > ⚠️ Make the picture in the 📎 Upload column **first**, so you can use it as the reference here.
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: this is the approved design: match the same face, hair, clothing, colors, accessories and art style exactly.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1480,7 +1492,7 @@ IMPORTANT: this is a character expression sheet, NOT a scene. Show exactly four 
 FORMAT: a 2-by-2 grid of the SAME character's head and shoulders, same outfit and same angle in every square, showing four expressions: top-left neutral, top-right grateful, bottom-left worried, bottom-right stern. Plain cream background.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 > ✂️ Then crop it into 4 squares (top-left, top-right, bottom-left, bottom-right) and save them next to it as `c04_josefa_expressions_neutral.png`, `c04_josefa_expressions_grateful.png`, `c04_josefa_expressions_worried.png`, `c04_josefa_expressions_stern.png`.
@@ -1494,7 +1506,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 > ⚠️ Make the picture in the 📎 Upload column **first**, so you can use it as the reference here.
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: this is the approved design: match the same face, hair, clothing, colors, accessories and art style exactly.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1505,7 +1517,7 @@ IMPORTANT: this is a character expression sheet, NOT a scene. Show exactly four 
 FORMAT: a 2-by-2 grid of the SAME character's head and shoulders, same outfit and same angle in every square, showing four expressions: top-left stern, top-right doubtful, bottom-left suspicious, bottom-right impressed. Plain cream background.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 > ✂️ Then crop it into 4 squares (top-left, top-right, bottom-left, bottom-right) and save them next to it as `c10_reed_expressions_stern.png`, `c10_reed_expressions_doubtful.png`, `c10_reed_expressions_suspicious.png`, `c10_reed_expressions_impressed.png`.
@@ -1519,7 +1531,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 > ⚠️ Make the picture in the 📎 Upload column **first**, so you can use it as the reference here.
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: this is the approved design: match the same face, hair, clothing, colors, accessories and art style exactly.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1530,7 +1542,7 @@ IMPORTANT: this is a character expression sheet, NOT a scene. Show exactly four 
 FORMAT: a 2-by-2 grid of the SAME character's head and shoulders, same outfit and same angle in every square, showing four expressions: top-left neutral, top-right happy, bottom-left scared, bottom-right brave. Plain cream background.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 > ✂️ Then crop it into 4 squares (top-left, top-right, bottom-left, bottom-right) and save them next to it as `c06_tomas_expressions_neutral.png`, `c06_tomas_expressions_happy.png`, `c06_tomas_expressions_scared.png`, `c06_tomas_expressions_brave.png`.
@@ -1544,7 +1556,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 > ⚠️ Make the picture in the 📎 Upload column **first**, so you can use it as the reference here.
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: this is the approved design: match the same face, hair, clothing, colors, accessories and art style exactly.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1555,7 +1567,7 @@ IMPORTANT: this is a character expression sheet, NOT a scene. Show exactly four 
 FORMAT: a 2-by-2 grid of the SAME character's head and shoulders, same outfit and same angle in every square, showing four expressions: top-left neutral, top-right nervous, bottom-left relieved, bottom-right brave. Plain cream background.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 > ✂️ Then crop it into 4 squares (top-left, top-right, bottom-left, bottom-right) and save them next to it as `c08_will_expressions_neutral.png`, `c08_will_expressions_nervous.png`, `c08_will_expressions_relieved.png`, `c08_will_expressions_brave.png`.
@@ -1567,7 +1579,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/a04_alamo_dawn.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1583,7 +1595,7 @@ The top of the church front is flat and broken, no curved parapet.
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ B-02 · Inside the Treviño home
@@ -1593,7 +1605,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/b02_trevino_home.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1607,7 +1619,7 @@ MOOD & LIGHT: candlelit night, deep indigo shadows, warm and safe but worried.
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ G-03 · Soldiers across the river
@@ -1617,7 +1629,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/g03_soldiers_river.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1633,7 +1645,7 @@ Gonzales in 1835 has only log cabins and simple wooden buildings: no stone churc
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ G-04 · Sneaking path in Gonzales
@@ -1643,7 +1655,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/g04_sneak_path.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1659,7 +1671,7 @@ Gonzales in 1835 has only log cabins and simple wooden buildings: no stone churc
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ P-04 · Hiding in the brush
@@ -1669,7 +1681,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/p04_brush_hide.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1683,7 +1695,7 @@ MOOD & LIGHT: cold blue dawn fog, tense.
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ N-06 · Stuck wagon wheel
@@ -1693,7 +1705,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/scenes/n06_stuck_wagon.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1707,7 +1719,7 @@ MOOD & LIGHT: gray rainy afternoon, straining and urgent.
 FORMAT: a background scene with NO main characters in the front, leaving open space in the lower middle where characters will be added later. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ N-03 · The Declaration on the table
@@ -1717,7 +1729,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/scenes/n03_declaration_paper.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1726,17 +1738,17 @@ SUBJECT: A handwritten document on a rough wooden table beside a quill, an ink p
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ S-02 · Character select background
 
 | 📎 Upload | 📐 Shape | 💾 Save as |
 |---|---|---|
-| `art/reference/ref_character_select_board.png` | Landscape 3:2 | `art/scenes/s02_select_bg.png` |
+| `art/reference/ref_character_select_board.png` (style only) | Landscape 3:2 | `art/scenes/s02_select_bg.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1750,7 +1762,7 @@ MOOD & LIGHT: warm golden afternoon, gentle and inviting.
 FORMAT: a wide, soft background with no characters that fades into plain cream paper toward the edges, quiet and simple so three character panels can sit on top. Wide landscape composition.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, empty generic backgrounds, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ F-02 · Oak branches layer
@@ -1759,17 +1771,19 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 |---|---|---|
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/foreground/f02_oak_branches.png` |
 
+> 🪟 **Transparent background.** If your tool can't do transparency, use plain white and a grown-up will cut it out.
+
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
 SUBJECT: Dark live oak branches with small leaves and a little Spanish moss, drawn with loose ink and watercolor. No people.
 
-FORMAT: only oak branches and leaves along the top and the left and right edges of the picture, on a plain flat white background with nothing else, so it can be cut out and placed in front of other scenes.
+FORMAT: only oak branches and leaves along the top and the left and right edges of the picture, on a fully transparent background with no backdrop and no paper (if your tool can't make transparent pictures, use plain flat white) with nothing else, so it can be cut out and placed in front of other scenes.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ F-03 · Smoke layer
@@ -1778,17 +1792,19 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 |---|---|---|
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/foreground/f03_smoke.png` |
 
+> 🪟 **Transparent background.** If your tool can't do transparency, use plain white and a grown-up will cut it out.
+
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
 SUBJECT: Soft gray watercolor smoke drifting in wisps. No people.
 
-FORMAT: only smoke wisps along the bottom and the left and right edges of the picture, on a plain flat white background with nothing else, so it can be cut out and placed in front of other scenes.
+FORMAT: only smoke wisps along the bottom and the left and right edges of the picture, on a fully transparent background with no backdrop and no paper (if your tool can't make transparent pictures, use plain flat white) with nothing else, so it can be cut out and placed in front of other scenes.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ F-04 · Brush layer
@@ -1797,17 +1813,19 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 |---|---|---|
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/foreground/f04_brush.png` |
 
+> 🪟 **Transparent background.** If your tool can't do transparency, use plain white and a grown-up will cut it out.
+
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
 SUBJECT: Low Texas brush, small bushes and a prickly pear cactus, drawn with loose ink and watercolor. No people.
 
-FORMAT: only brush and bushes along the bottom of the picture, on a plain flat white background with nothing else, so it can be cut out and placed in front of other scenes.
+FORMAT: only brush and bushes along the bottom of the picture, on a fully transparent background with no backdrop and no paper (if your tool can't make transparent pictures, use plain flat white) with nothing else, so it can be cut out and placed in front of other scenes.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ F-05 · Wall edge layer
@@ -1816,17 +1834,19 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 |---|---|---|
 | `art/reference/ref_style_storyboard.png` (style only) | Landscape 3:2 | `art/foreground/f05_wall_edge.png` |
 
+> 🪟 **Transparent background.** If your tool can't do transparency, use plain white and a grown-up will cut it out.
+
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
 SUBJECT: The crumbling edge of an old adobe wall with a few loose bricks. No people.
 
-FORMAT: only a broken adobe wall edge along the left side of the picture, on a plain flat white background with nothing else, so it can be cut out and placed in front of other scenes.
+FORMAT: only a broken adobe wall edge along the left side of the picture, on a fully transparent background with no backdrop and no paper (if your tool can't make transparent pictures, use plain flat white) with nothing else, so it can be cut out and placed in front of other scenes.
 IMAGE SHAPE: wide landscape image, 3:2 aspect ratio (wider than it is tall).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ C-14 · Fleeing family (group)
@@ -1835,17 +1855,19 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 |---|---|---|
 | `art/reference/ref_style_storyboard.png` (style only) | Portrait 2:3 | `art/characters/c14_refugee_family.png` |
 
+> 🪟 **Transparent background.** If your tool can't do transparency, use plain white and a grown-up will cut it out.
+
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
 SUBJECT: A family fleeing in 1836, walking together and carrying bundles: a father with a heavy pack, a mother holding a small child, an older girl carrying a chicken basket. Tired but determined, wearing simple homespun clothes and shawls.
 
-FORMAT: a full-body group of figures walking together, on a plain flat cream background with nothing else, so it can be cut out easily.
+FORMAT: a full-body group of figures walking together, on a fully transparent background with no backdrop and no paper (if your tool can't make transparent pictures, use plain flat white) with nothing else, so it can be cut out easily.
 IMAGE SHAPE: tall portrait image, 2:3 aspect ratio (taller than it is wide).
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ D-16 · Boiling cloths
@@ -1855,7 +1877,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/props/d16_boiling_cloths.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1864,7 +1886,7 @@ SUBJECT: A dented iron pot of water boiling over a small campfire, strips of cle
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ D-17 · Drying gunpowder
@@ -1874,7 +1896,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/props/d17_drying_powder.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1883,7 +1905,7 @@ SUBJECT: A small amount of damp dark gunpowder spread thin on a flat cloth to dr
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ D-07 · Come and Take It flag
@@ -1893,7 +1915,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/props/d07_gonzales_flag.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1904,7 +1926,7 @@ The flag has NO words or letters on it.
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ D-01 · Chrono-Compass, unbroken
@@ -1914,7 +1936,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/props/d01_compass_whole.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1925,17 +1947,17 @@ SUBJECT: The Chrono-Compass, shiny and new, lid open, glowing a steady calm blue
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ D-04 · Rowan's deer pendant
 
 | 📎 Upload | 📐 Shape | 💾 Save as |
 |---|---|---|
-| `art/reference/ref_rowan.png` | Square 1:1 | `art/props/d04_deer_pendant.png` |
+| `art/reference/ref_rowan.png` (motif) | Square 1:1 | `art/props/d04_deer_pendant.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: copy only the object or emblem named in this prompt, in the same art style; do NOT draw its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1944,17 +1966,17 @@ SUBJECT: Rowan's round brass pendant engraved with deer antlers, on a thin leath
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ D-05 · Morgan's horseshoe charm
 
 | 📎 Upload | 📐 Shape | 💾 Save as |
 |---|---|---|
-| `art/reference/ref_morgan.png` | Square 1:1 | `art/props/d05_horseshoe.png` |
+| `art/reference/ref_morgan.png` (motif) | Square 1:1 | `art/props/d05_horseshoe.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: copy only the object or emblem named in this prompt, in the same art style; do NOT draw its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1963,17 +1985,17 @@ SUBJECT: Morgan's small iron horseshoe charm on a braided leather bracelet. No p
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ D-06 · Ellis's fox pendant
 
 | 📎 Upload | 📐 Shape | 💾 Save as |
 |---|---|---|
-| `art/reference/ref_ellis.png` | Square 1:1 | `art/props/d06_fox_pendant.png` |
+| `art/reference/ref_ellis.png` (motif) | Square 1:1 | `art/props/d06_fox_pendant.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: copy only the object or emblem named in this prompt, in the same art style; do NOT draw its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -1982,7 +2004,7 @@ SUBJECT: Ellis's small silver fox-head pendant on a thin dark chain. No people.
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ D-08 · Field journal
@@ -1992,7 +2014,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/props/d08_journal.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -2001,7 +2023,7 @@ SUBJECT: An open leather-bound field journal with blank cream pages, a ribbon bo
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ D-09 · Jonah's letter
@@ -2011,7 +2033,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/props/d09_letter.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -2020,7 +2042,7 @@ SUBJECT: A folded, creased letter sealed with red wax, a little smudged with dir
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ D-10 · Supply satchel
@@ -2030,7 +2052,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/props/d10_satchel.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -2039,7 +2061,7 @@ SUBJECT: A worn brown leather satchel with a buckled flap, a bread loaf and a ro
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ U-02 · Watercolor wash stains
@@ -2049,7 +2071,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/ui/u02_wash_stains.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -2058,7 +2080,7 @@ SUBJECT: Soft overlapping ochre and gray watercolor stains on cream paper. No pe
 FORMAT: a flat, evenly lit, seamless texture of watercolor wash stains, with no objects or drawings, filling the whole picture.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ U-03 · Torn paper edges
@@ -2068,7 +2090,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/ui/u03_torn_edges.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -2077,17 +2099,17 @@ SUBJECT: Rough torn edges of cream paper with soft fibers along the tear. No peo
 FORMAT: a flat, evenly lit, seamless texture of torn paper edges, with no objects or drawings, filling the whole picture.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ U-04 · Ink brush banner
 
 | 📎 Upload | 📐 Shape | 💾 Save as |
 |---|---|---|
-| `art/reference/ref_character_select_board.png` | Square 1:1 | `art/ui/u04_brush_banner.png` |
+| `art/reference/ref_character_select_board.png` (motif) | Square 1:1 | `art/ui/u04_brush_banner.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture shows the approved design. Match it exactly: the same face, hair, clothing, colors, accessories and art style.
+REFERENCE IMAGE: the attached picture: copy only the object or emblem named in this prompt, in the same art style; do NOT draw its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -2096,7 +2118,7 @@ SUBJECT: One wide, rough, horizontal black ink brush stroke with dry-brush edges
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
 
 ### ✅ U-05 · Ink stamp marks
@@ -2106,7 +2128,7 @@ Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot
 | `art/reference/ref_character_select_board.png` (style only) | Square 1:1 | `art/ui/u05_stamps.png` |
 
 ```text
-REFERENCE IMAGE: the attached picture is a STYLE reference only. Copy its drawing, painting and lighting style, but NOT its people, faces, words, panel borders or layout.
+REFERENCE IMAGE: the attached picture: copy only its drawing, painting and lighting style, NOT its people, faces, words, panel borders or layout.
 
 Cinematic storybook illustration for a historical adventure game set in 1830s Texas, like a frame from a hand-painted animated film. Confident ink linework with visible pencil sketch lines underneath, rich watercolor and gouache washes with soft bleeding edges, painted on warm textured cream paper. Expressive characters whose faces and body language show what they feel without words. Environmental storytelling: small details like footprints, scattered belongings, weather and smoke hint at what just happened. Carefully composed like a film shot: one clear focal point, framing elements in the foreground, depth through layers of atmosphere. Dramatic but natural lighting: golden sunlight, long shadows, glowing lanterns, cool indigo shade. Earthy palette of dusty ochre, sienna brown, indigo, smoke gray, sage green, cream and small accents of muted vermilion. Historically grounded, emotional and human.
 
@@ -2115,5 +2137,5 @@ SUBJECT: Three faded, uneven ink rubber-stamp marks on cream paper in a row: a c
 FORMAT: one single object, centered, drawn like a page in an explorer's sketchbook, on a plain cream paper background with nothing else.
 IMAGE SHAPE: square image, 1:1 aspect ratio.
 
-Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, blood, gore, visible injuries.
+Do not include: photorealism, photographs, 3D render, CGI, video-game screenshot, anime, chibi, cartoon mascots, flat vector art, glossy or plastic look, neon colors, lens flare, airbrushed digital look, stiff posed characters staring at the camera, modern objects, text, letters, words, captions, logos, signatures, watermarks, frames or borders, suggestive poses, revealing or form-fitting clothing, romance, blood, gore, visible injuries.
 ```
