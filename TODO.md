@@ -44,7 +44,7 @@ Source assets: [spec v0.3](docs/design/Texas_Fractured_Time_Game_Spec_v0.3.docx)
 - [ ] Transition resolver + deterministic outcomes (same state + input = same result)
 - [ ] `CharacterCatalog` (immutable data) + `CharacterAdvantageResolver` (timing multipliers, extra recovery, detection window, all data-driven)
 - [ ] `EndingResolver` + `EndingEpilogueResolver` (4 families × 3 characters)
-- [ ] **Build-time content validator + graph tests:** implement all 8 checks in [GAME_STATE.md §11](docs/GAME_STATE.md). Reachability is proved by walking legal choice and QTE sequences, never by setting state by hand.
+- [ ] **Build-time content validator + graph tests:** implement all 17 checks in [GAME_STATE.md §11](docs/GAME_STATE.md). Reachability is proved by walking legal choice, QTE and puzzle sequences, never by setting state by hand.
 - [ ] Demo mode: `run_mode`, bridge cards, demo snapshot (GAME_STATE.md, Demo section)
 - [ ] Generate the story graph (`.dot`/`.svg`) from content data on every build. It replaces the hand-made PDF as the living graph.
 

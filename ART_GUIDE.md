@@ -366,7 +366,7 @@ Add a **location block** after `SCENE:` to help the AI. Then check your picture 
 
 **👕 Who wore what (1835–1836)**
 - **Texian volunteers:** everyday frontier clothes (homespun shirts, frock coats, slouch hats, long rifles). Hardly anyone had a uniform.
-- **Mexican army soldiers:** dark blue coats with red trim, white crossbelts, light trousers, tall black shako hats, muskets with bayonets.
+- **Mexican army soldiers:** infantry wore dark blue coats with red trim, white crossbelts, light trousers, tall black shako hats and muskets with bayonets. On campaign, many wore plain white cotton uniforms. The soldiers at Gonzales were **dragoons** (cavalry) with lances, carbines and crested helmets.
 - **Tejano families and riders:** cotton shirts, wide-brimmed hats, rebozo shawls, serapes, leather riding gear.
 - ❌ No cowboy hats like in modern movies, no revolvers (they barely existed yet), no metal buildings or barbed wire.
 
@@ -378,7 +378,7 @@ Add a **location block** after `SCENE:` to help the AI. Then check your picture 
 | 🏰 **The Alamo**, Feb–Mar 1836 | `the old Alamo mission in winter 1836, a roofless weathered stone church with a flat broken top edge, long adobe walls around a big dusty courtyard, wooden cannon platforms` | ⚠️ **The church's famous curved "hump" top was NOT there yet**; it was added in 1850. Make the top **flat and broken**. | No hump, no green lawns, no modern city |
 | 📜 **Washington-on-the-Brazos**, Mar 2 1836 | `an unfinished wooden building with cloth covering the window holes, cold and drafty, men in frock coats around rough wooden tables with papers and ink` | It was freezing that day | No fancy marble hall |
 | ⛪ **Goliad**, Mar 1836 | `the old stone fort Presidio La Bahía at Goliad with its small stone chapel and bell tower` | Quiet, sad, empty; smoke in the distance | No bodies, no violence shown |
-| 🌧️ **Runaway Scrape**, Mar–Apr 1836 | `muddy roads in heavy rain, families fleeing east on foot, in ox carts and covered wagons, swollen brown rivers` | Show many kinds of families: Anglo settlers, Tejano families and enslaved Black people who were also forced to flee | Not snow, but cold rain and mud |
+| 🌧️ **Runaway Scrape**, Mar–Apr 1836 | `muddy roads in heavy rain, families fleeing east on foot, in ox carts and covered wagons, swollen brown rivers` | Show many kinds of families: Anglo settlers, Tejano families and enslaved Black people, most forced east by their enslavers (some escaped toward the Mexican army, which promised freedom) | Not snow, but cold rain and mud |
 | 🌾 **San Jacinto**, Apr 21 1836 | `open prairie beside Buffalo Bayou with live oak trees and marshy grass, spring wildflowers, a Mexican army camp behind a low barricade of packs and saddles` | Afternoon battle, lots of smoke; bluebonnets are OK here (spring) | No mountains, no deserts with cactus. ⚠️ **No modern Texas flag**: it wasn't adopted until 1839. |
 
 ---
