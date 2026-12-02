@@ -12,11 +12,13 @@ A hand-illustrated, choice-driven adventure through the Texas Revolution (1835�
 ```
 ├── README.md            ← you are here
 ├── TODO.md              ← build checklist and open decisions
+├── CLAUDE.md            ← brief for the engineering agent: read order and hard rules
 ├── ART_GUIDE.md         ← art style, characters, rules and fixes
 ├── ART_PROMPTS.md       ← 94 ready-to-paste AI prompts (generated)
 ├── tools/               ← build_art_prompts.py regenerates ART_PROMPTS.md
 ├── docs/
 │   ├── GAME_STATE.md    ← gameplay rules contract: variables, choices, QTEs, endings
+│   ├── tech/            ← technical spec, architecture, implementation plan
 │   ├── script/          ← story script, first draft: every line of dialogue and on-screen text
 │   └── design/          ← original spec (v0.3) and branching graph PDF
 └── art/                 ← all artwork (see art/README.md)

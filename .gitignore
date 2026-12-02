@@ -14,6 +14,8 @@ art/drafts/*
 !art/drafts/.gitkeep
 
 # Node / Vite (for when the game code is added)
+public/assets/
+src/content/generated/
 node_modules/
 dist/
 dist-ssr/

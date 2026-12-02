@@ -1,6 +1,6 @@
 # Game State & Branching Rules
 
-**Status:** design lock v2 (1 Dec 2026), revised after a four-part red-team review (fun, age fit, technical soundness, history and copy accuracy). This doc defines every variable the story engine tracks, every choice, QTE and science puzzle that changes them, and how the ending is picked. Where it differs from the variable table in spec §6, this doc wins. Everything else in spec v0.3 stays authoritative unless §0 says otherwise.
+**Status:** design lock v2.1 (1 Dec 2026; rules changes RC-1 to RC-10 from `reviews/script_redteam_v2.md` approved and applied), revised after a four-part red-team review (fun, age fit, technical soundness, history and copy accuracy). This doc defines every variable the story engine tracks, every choice, QTE and science puzzle that changes them, and how the ending is picked. Where it differs from the variable table in spec §6, this doc wins. Everything else in spec v0.3 stays authoritative unless §0 says otherwise.
 
 **Three sources of truth (keep them separate):**
 
@@ -36,7 +36,7 @@ Audience: middle-school players. Rules are kept simple enough that a player can 
 | Topic | Decision |
 |---|---|
 | Science puzzles are mandatory | When a science cue icon appears, the story waits until the player opens the puzzle. A puzzle can't be skipped. |
-| Ellis's third try | Ellis's third try on a science puzzle **spends her recovery** (`recoveries_left −1`). With no recovery left she gets two tries like everyone else. |
+| Ellis and science puzzles | Superseded by v2: see §3 "Tinkerer". Ellis's second try counts as a first try. Recoveries are never used on science puzzles. |
 | QTE numbers | Press counts, window lengths and stage timings live in content data as tunable values. The technical spec proposes starting values; playtesting adjusts them. Modifiers such as "window +1 s" apply to those values. |
 | Interrogation variant | At `suspicion ≥ 70`, S1 opens with Captain Reed's interrogation. It's a dialogue variant only, with no extra effects. The harder knowledge claim is already covered by `C5_CLAIM` option A. |
 | Save slots | Three. |
@@ -51,7 +51,7 @@ Audience: middle-school players. Rules are kept simple enough that a player can 
   2. **The mission is a chemistry survey.** Historians want evidence only chemistry can read: ink and paper from letters (real conservation scientists check whether old documents are genuine), river water (what made families sick on the Runaway Scrape), and gunpowder residue (where the cannons fired).
   3. **Field Rule #1: "Only use science people already knew in 1836."** Modern knowledge could change history. This is the in-story reason for Time Ripples and the "Known in 1836" labels. Your teammates teach it in the tutorial (and in the demo's cold open). Card line: *"Keeping the future secret isn't lying. It protects people's right to make their own choices."*
 - **Team roles:** Rowan is the sample analyst, Morgan is the field medic and safety officer, and Ellis is the device engineer.
-- **What goes wrong:** a short supervised test trip fails. The fracture is an accident nobody predicted; it is **never** the girl's fault. It throws the girl you pick into 1835 alone, with a cracked device. Dr. Vega takes responsibility and leads the rescue with the two teammates. The lab team sends the "Message from the lab" hints through the compass, and races to reopen the Return Window, which they can only lock onto once she recharges the device.
+- **What goes wrong:** a short supervised test trip fails. The fracture is an accident nobody predicted; it is **never** the girl's fault. It throws the girl you pick into 1835 alone, with a cracked device. Dr. Vega takes responsibility and leads the rescue with the two teammates. The lab team sends the "Message from the lab" hints through the compass, and races to reopen the Return Window. Their lock is stronger once she recharges the device.
 - **Open option:** each science moment could also collect a mission **sample**, and the endings would show what historians learned from it. This isn't adopted yet.
 
 ## 1. Cast & key names
@@ -176,9 +176,9 @@ QTE categories: **stealth** (P0_HIDE, C1_SNEAK, C2_STREETS, S_RECON), **physical
 - **Science and Time Ripples:** science **known in 1836** is safe to use. Explaining an idea that **hadn't been proven yet** raises Time Ripples like any other future knowledge. Every Science Notebook entry says when the idea was known.
 - **`exposeDevice` macro:** `timeline_risk +15`, `suspicion +10`, `device_exposed = true`.
 - **Timeouts:** a timeout picks a named option (`optionId`), which may be a hidden "hesitate" option with no button. A timeout **never** picks an option that causes a death, abandons someone, lowers trust, raises Time Ripples, or is character-only. If the target option's slot is replaced for this character, the base option's effects still apply.
-- **Toasts:** show a toast only for relationship changes, any Time Ripples change, or a meter crossing a band (Eyes on You at 40 and 70, Device Power at 40). Small changes inside one scene are added up into one toast.
+- **Toasts:** show a toast only for relationship changes, any Time Ripples change, a meter crossing a band (Eyes on You at 40 and 70, Device Power at 40), a Field Kit change, or a toast named in §5. Small changes inside one scene are added up into one toast. New Archive records and Science Notebook cards show a small journal stamp, not a toast.
 - **No celebrating death:** no meter, toast or line ever celebrates a death on either side.
-- **Content notes:** before the Alamo (C3) and Goliad (M2), a card says: *"This part of history includes war and loss. Nothing graphic is shown."* It can be skipped; skipping still awards the record. Shown when `settings.contentNotes` is on (default on in Classroom mode).
+- **Content notes:** before the Alamo (C3) and Goliad (M2), a card says: *"This part of history includes war and loss. Nothing graphic is shown."* Buttons: **Continue** / **Skip the hardest part**. Skipping hides only the aftermath narration (the fall lines at the Alamo dawn, the Goliad text). Choices, puzzles, records and Rowan's survivor offer all stay. Shown when `settings.contentNotes` is on (default on in Classroom mode).
 - **Determinism:** same state + same inputs = same result. No random rolls, including answer order.
 - **Accessibility:** `autoSucceedQte` treats every QTE as a success. With timers off, timeout edges never fire.
 
@@ -222,7 +222,7 @@ Riders find you in the brush with the Chrono-Compass glowing.
 | Btn | Option | Effects | QTE |
 |---|---|---|---|
 | A | Help move the cannon | `gonzales_choice=cannon` | C1_CANNON |
-| B | Assist with supplies | `gonzales_choice=supplies`, supplies +1, suspicion −5 | none (you work in plain sight) |
+| B | Carry supplies for the town | `gonzales_choice=supplies`, supplies +1, suspicion −5 | none (you work in plain sight) |
 | X | Stay hidden and observe | `gonzales_choice=observe`, suspicion −5 | C1_SNEAK |
 | Y | Approach the Mexican soldiers | `gonzales_choice=approach`, suspicion +10, records += `gonzales_mexican_view`. Teniente Ortiz explains why he's there and points out a quiet path back: `qte_mods.C1_SNEAK.windowAddMs += 2000`. Toast: "Teniente Ortiz will remember you." | C1_SNEAK |
 
@@ -242,7 +242,7 @@ Riders find you in the brush with the Chrono-Compass glowing.
 | Btn | Option | Effects | QTE |
 |---|---|---|---|
 | A | Escort the family | `bexar_choice=escort`, family_trust +2, suspicion +5 | C2_STREETS (✗ also family_trust −1) |
-| B | Warn the Texian volunteers that a family is in the line of fire | `bexar_choice=warn`, family_trust +1, suspicion +5 | C2_STREETS |
+| B | Warn the Texians a family is inside | `bexar_choice=warn`, family_trust +1, suspicion +5 | C2_STREETS |
 | B *(Ellis)* | Send the patrol the wrong way | `bexar_choice=misdirect`, family_trust +2 | C2_TRICK |
 | X | Give supplies and leave | `bexar_choice=supplies`, supplies −1, family_trust +1 | C2_STREETS |
 | Y | Refuse | `bexar_choice=refuse`, family_trust −1 | C2_STREETS |
@@ -327,7 +327,7 @@ Then: records += `alamo`. If `courier_fate=lost`, the journal adds a memorial: *
 Both outcomes are respectful; neither changes a meter that affects the ending. Shown with a short line linking to the `slavery_in_texas` Archive card.
 
 - **QTE `C4_WAGON`**: physical, alternating rhythm, 10 s (+ `qte_mods`). ✓ supplies +1, suspicion −5, family_trust +1 if `shelter_available` · ✗ supplies −1, device_integrity −10 (Morgan: no device damage).
-- **QTE `C4_CROSSING`**: physical, timed press ("step on the stones"), 5 presses. ✓ supplies +1 · ✗ supplies −1, device_integrity −15.
+- **QTE `C4_CROSSING`**: physical, timed press ("step when the current eases"), holding the rope, 5 presses. ✓ supplies +1 · ✗ supplies −1, device_integrity −15.
 
 **Exit:** records += `runaway_scrape`.
 
@@ -341,7 +341,7 @@ Both outcomes are respectful; neither changes a meter that affects the ending. S
 
 | Btn | Option | Effects |
 |---|---|---|
-| A | Claim local knowledge | **Credible** if `family_trust ≥ 1` (Josefa chooses to vouch for you) **or** (`cover_identity=traveler` and suspicion < 70): `knowledge_claim=credible`, suspicion −10, intel=true. Otherwise `doubted`, suspicion +10. |
+| A | Say you've been watching the roads | **Credible** if `family_trust ≥ 1` (Josefa chooses to vouch for you) **or** (`cover_identity=traveler` and suspicion < 70): `knowledge_claim=credible`, suspicion −10, intel=true. Otherwise `doubted`, suspicion +10. |
 | B | Admit it's a guess | `knowledge_claim=doubted`, suspicion +5 |
 | B *(Ellis)* | Talk your way past the sentry | QTE S_TRICK: ✓ `credible`, intel=true · ✗ `doubted`, suspicion +15 |
 | X | Ask about their plans | `knowledge_claim=doubted` |
@@ -387,6 +387,7 @@ Both outcomes are respectful; neither changes a meter that affects the ending. S
 
 **Order:** `DEMO_COLD_OPEN → P0 → C1 → C3 → BRIDGE_CARDS → DEMO_SNAPSHOT → CHEM_BATTERY → S2`
 
+- **Length:** the demo runs about 13 minutes. Non-essential C1 and C3 narration may be tagged `[full only]` in the script and is left out in demo mode.
 - **Cold open (~45 s):** uses the tutorial lab scene, without the puzzle. Teammates and Dr. Vega's voice, Field Rule #1, the test trip, the fracture.
 - **Bridge cards:** "Béxar, Dec 1835" (shown as a flashback, since it comes before the Alamo by date), "Spring 1836" (Declaration flashback, Goliad, Runaway Scrape) and "Houston's Army".
 - **Snapshot:** the demo never visits C2, the Montage or S1, so every variable they would set keeps its starting value. The snapshot only does two things:
@@ -434,7 +435,7 @@ Result: the companion can only be `courier` (if Jonah left) or `will` (met at P0
 |---|---|
 | **Reading level: grades 5–6** | Sentences of 15 words or fewer. Question ≤ 25 words, each answer ≤ 15 words, notebook card ≤ 50 words. Everyday words, no jargon. |
 | **One science word per moment** | Shown in **bold** with a plain definition. All 9 words collect in a **Science Glossary** page. |
-| **History Glossary** | Texian: an English-speaking settler in Mexican Texas. · Tejano / Tejana: a Mexican Texan man / woman. · Teniente: Spanish for lieutenant, an army officer. · Béxar: the town we now call San Antonio. · Washington-on-the-Brazos: the town where Texas declared independence. · Siege: when an army surrounds a place so no one can leave safely. · Courier: a rider who carries messages. · Dispatch: an official message. Each term is underlined on first use; tap to see the meaning. |
+| **History Glossary** | Texian: an English-speaking settler in Mexican Texas. · Tejano / Tejana: a Mexican Texan man / woman. · Teniente: Spanish for lieutenant, an army officer. · Béxar: the town we now call San Antonio. · Washington-on-the-Brazos: the town where Texas declared independence. · Siege: when an army surrounds a place so no one can leave safely. · Courier: a rider who carries messages. · Dispatch: an official message. · Ford: a shallow place where people can walk across a river. Each term is underlined on first use; tap to see the meaning. |
 | **Figure it out, don't memorize** | The right answer can be worked out from the picture on screen plus the hints. Wrong answers are real misconceptions, not jokes. |
 | **Picture first** | Each puzzle opens on a picture of the problem (props D-11 to D-17, or the scene). Each answer has a small icon as well as words. |
 | **Hints from the lab** | **Y = Hint** shows "Message from the lab team." 2 hints per puzzle. Hints are always free: no penalty, no score. |
@@ -466,7 +467,7 @@ Each block has the exact player text. ✓ = correct, ✗ = wrong (with the "here
 ---
 
 #### 🧪 CHEM_POWDER · Wet Powder *(Gonzales)*
-**Question:** The settlers' gunpowder got soaked in the river. Someone wants to dry it by the campfire. What's the safe way?
+**Question:** The settlers' gunpowder got damp in the river crossing. Someone wants to dry it by the campfire. What's the safe way?
 - **A ✗** Dry it next to the campfire. → ⚠️ **Never! Powder near fire can explode.**
 - **B ✗** Pour dry powder on top. → The wet powder underneath still won't burn.
 - **X ✓** Spread it out thin to dry in the sun, far from any fire.
@@ -604,7 +605,7 @@ Home / Xbox / PS and Share / Create buttons are never mapped (iPadOS uses them).
 
 These records must use this wording (or a teacher-approved edit). All are labeled **Fact** in the Archive.
 
-- **`bexar`** adds: "Tejanos fought on both sides. Juan Seguín's Tejano company carried messages out of the Alamo and later fought at San Jacinto. Other Tejanos sided with Mexico."
+- **`bexar`** adds: "Tejanos fought on both sides. Juan Seguín rode out of the Alamo carrying a call for help, and his Tejano company later fought at San Jacinto. Other Tejanos sided with Mexico."
 - **`slavery_in_texas`** (awarded at M1): "Mexico moved to end slavery in 1829. Many Anglo settlers in Texas held enslaved people and wanted to keep slavery. The 1836 Texas Constitution protected it. In the Runaway Scrape, many enslaved people were forced east. Some escaped toward the Mexican army, hoping for freedom. Historians still debate how much slavery caused the revolution."
 - **`goliad`** adds: "Some Mexicans risked their lives to save prisoners. Francita Alavez, later called the 'Angel of Goliad,' helped hide some. A few Mexican officers helped too."
 - **`native_nations`** (awarded at S1): "Comanche, Cherokee, Karankawa, Tonkawa, Lipan Apache and other nations lived in Texas. In 1836 Sam Houston signed a treaty with the Cherokee. The Texas Senate never approved it. In 1839, Texas forced the Cherokee out."
@@ -673,7 +674,7 @@ Delayed callbacks (spec: "every decision has a traceable consequence"):
 3. **Protector**: `companion_saved = true`
 4. **Observer**: otherwise
 
-**All recaps** add: *"You helped with science people already knew in 1836:"* followed by the first-try ✓ puzzles. Ending screen buttons: **Replay from San Jacinto** and **New run**. `endingsSeen` is updated.
+**All recaps** add: *"You helped with science people already knew in 1836:"* followed by the puzzles answered right on the first try, leaving out 🌀 answers and the tutorial puzzle. Ending screen buttons: **Replay from San Jacinto** and **New run**. `endingsSeen` is updated.
 
 **Team reunion:** Observer and Protector end with the team and Dr. Vega back together in the lab. In Stranded, Dr. Vega and the teammates are still working on the window (hopeful). In Paradox, they're there but something about them is subtly different.
 
@@ -700,7 +701,7 @@ Delayed callbacks (spec: "every decision has a traceable consequence"):
 
 **QTEs per run:** range 3–9 (Ellis up to 10), typically 5–7. Demo 2–5. (Approved exception to spec, §0.)
 
-**8–12 min demo path:** see §5, Demo.
+**Demo path (about 13 min, approved exception to the spec's 8–12):** see §5, Demo.
 
 ## 9. What the player sees (HUD & journal)
 

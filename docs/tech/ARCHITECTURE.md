@@ -1,6 +1,6 @@
 # Architecture
 
-**Texas: Fractured Time** · v1.0 · 1 Dec 2026
+**Texas: Fractured Time** · v1.1 · 1 Dec 2026 · matches GAME_STATE.md design lock v2
 
 How the code is organised. Behaviour is in [TECH_SPEC.md](TECH_SPEC.md). Build order is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
@@ -55,7 +55,8 @@ src/
     science.ts        puzzle try/hint/recovery logic
     qteRules.ts       resolve a QteSpec against state: modifiers, difficulty, recovery eligibility
     endings.ts        resolveEnding(), selectEpilogue(), buildRecap()
-    toasts.ts         StateChange[] → toast list
+    toasts.ts         StateChange[] → toast list (GAME_STATE §4 rule: relationships, ripples, band crossings; summed per scene)
+    matrix.ts         read/write matrix from content (GAME_STATE §6, check 11)
     walker.ts         breadth-first walk of all legal inputs (used by validate and tests)
   systems/
     input/            gamepad polling, keyboard, touch → semantic actions; mapping; glyph set
@@ -104,9 +105,10 @@ type NodeId = string;                    // e.g. "C1_ARRIVE" — same IDs as the
 
 type Node =
   | { kind: 'scene';   id; chapter; stage: StageSpec; lines: Line[]; onEnter?: Effect[]; next: Next }
-  | { kind: 'card';    id; chapter; stage: StageSpec; title: string; dateLine?: string; body?: Line[]; next: Next }
+  | { kind: 'card';    id; chapter; stage: StageSpec; title: string; dateLine?: string; body?: Line[];
+                       contentNote?: boolean; onEnter?: Effect[]; next: Next }   // contentNote cards show only when the setting is on
   | { kind: 'choice';  id; chapter; stage: StageSpec; prompt: string; timerMs: number | null;
-                       timeoutOptionId: string; options: ChoiceOption[] }
+                       timeoutOptionId: string; options: ChoiceOption[] }   // timeout may name a hidden option
   | { kind: 'prompt';  id; chapter; stage: StageSpec; when?: Condition; prompt: string;
                        yes: Branch; no: Branch }                       // small yes/no, no timer
   | { kind: 'qte';     id; chapter; stage: StageSpec; qteId: QteId; leadIn?: Line[];
@@ -122,19 +124,22 @@ type Next   = NodeId | { when: Condition; to: NodeId }[];             // first m
 type ChoiceOption = {
   id: string; slot: 'A' | 'B' | 'X' | 'Y'; label: string;
   showWhen?: Condition;        // character-only options
-  enabledWhen?: Condition;     // e.g. supplies ≥ 1; shown greyed with `lockedReason` otherwise
-  lockedReason?: string;
-  emblem?: CharacterId;
+  hidden?: boolean;            // no button; exists only as a timeout target (C3_hesitate, C5_guess…)
+  hint?: string;               // bracketed one-line hint (C6_FINAL)
+  emblem?: CharacterId;        // the 🌀 marker is derived from effects, never hand-set
   effects: Effect[]; lines?: Line[]; to: Next;
 };
 
 type Line = {
   id: string;                  // stable, e.g. "C1_ARRIVE.03" — used for seen-text and read-aloud
-  speaker: 'NARRATION' | 'YOU' | 'LAB' | 'T1' | 'T2' | 'COMPANION' | CastId | { extra: string };
+  speaker: 'NARRATION' | 'YOU' | 'LAB' | 'VEGA' | 'T1' | 'T2' | 'COMPANION' | CastId | { extra: string };
   face?: string;               // validated against the speaker's portrait set
   text: string;                // may contain [companion], [name]
   byCharacter?: Partial<Record<CharacterId, string>>;   // the [R] / [M] / [E] variants
+  byLab?: Partial<Record<CharacterId, string>>;         // the [lab=R|M|E] variants: which teammate is in the lab
   when?: Condition;
+  hard?: boolean;              // hidden when the player picks "Skip the hardest part" on a content note
+  fullOnly?: boolean;          // left out in demo mode
 };
 
 type StageSpec = {
@@ -163,7 +168,7 @@ type Effect =
   | { set: StateKey; to: unknown }
   | { unlock: 'record' | 'note'; id: string }
   | { macro: 'exposeDevice' }
-  | { qteMod: QteId; addMs?: number; removeStages?: number }
+  | { qteMod: QteId; windowAddMs?: number; windowMultiply?: number; stageDelta?: number }   // writes run-state qte_mods
   | { when: Condition; then: Effect[]; else?: Effect[] }
   | { toast: string };                        // custom toast in addition to generated ones
 ```
@@ -171,7 +176,7 @@ type Effect =
 **Rules for content authors (the engineering agent):**
 
 - Transcribe `docs/script/` faithfully. Node IDs match the script headings. Do not rewrite dialogue.
-- Numbers and outcomes come from GAME_STATE.md, never from the script's toast lines.
+- Numbers, outcomes, node order and puzzle answer slots come from GAME_STATE.md, never from the script. The first-draft script predates rules v2; where they differ, the rules win.
 - The scene graph is written **once**. Character differences are `byCharacter` text, `showWhen` options and data in `characters.ts`. No per-character copies of nodes.
 - Character advantages (multipliers, extra recovery, puzzle bonuses) live in `characters.ts` and are read by `qteRules.ts` and `science.ts`. No `if (character === 'ellis')` inside scene data except `showWhen` and `byCharacter`.
 
@@ -180,28 +185,36 @@ Once content is transcribed, **`src/content` is the source of truth for text**. 
 ## 5. Core engine
 
 ```ts
-type Session = { state: RunState; cursor: Cursor; pendingQteMods: QteMods; logs: Logs };
+type Session = { state: RunState;            // includes qte_mods
+                 cursor: Cursor;
+                 interaction?: { kind: 'puzzle'; attempt: 1 | 2; hintsShown: number; eliminated: string[] };
+                 logs: { choiceLog; qteLog; puzzleLog; visitedNodes } };
 
 type Request =                             // what the shell must do next
   | { kind: 'lines';   stage: StageSpec; lines: ResolvedLine[] }
   | { kind: 'card';    stage: StageSpec; title: string; dateLine?: string; lines: ResolvedLine[] }
   | { kind: 'choice';  stage: StageSpec; prompt: string; timerMs: number | null; options: ResolvedOption[] }
   | { kind: 'prompt';  stage: StageSpec; prompt: string }
-  | { kind: 'science'; stage: StageSpec; puzzle: ResolvedPuzzle }     // includes canCrossOut, triesAllowed
+  | { kind: 'science'; stage: StageSpec; puzzle: ResolvedPuzzle;      // answers in fixed order, 🌀 flags, eliminated[]
+                       attempt: 1 | 2; hintsShown: number; feedback?: ResolvedLine[] }
   | { kind: 'qte';     stage: StageSpec; spec: ResolvedQteSpec; prompt: string }
-  | { kind: 'offerRecovery'; for: 'qte' | 'science' }
+  | { kind: 'offerRecovery'; qteId: QteId }                          // QTEs only; never for S_EXTRACT (automatic)
+  | { kind: 'notice';  text: string }                                // ripple warnings at 40 and 60, lab boost
   | { kind: 'ending';  ending: EndingId; recap: Recap; lines: ResolvedLine[] };
 
 type Event =
   | { type: 'advanced' }
   | { type: 'chose'; optionId: string; timedOut: boolean; atMs: number }
   | { type: 'answeredPrompt'; yes: boolean }
-  | { type: 'scienceResult'; result: 'correct' | 'ripple' | 'wrong'; tries: number; hintsUsed: number; usedCrossOut: boolean }
+  | { type: 'opened' }                                               // player opened the science cue
+  | { type: 'hintRequested' }
+  | { type: 'answered'; answerId: 'A' | 'B' | 'X' }
   | { type: 'qteResult'; success: boolean }
   | { type: 'recoveryAnswer'; use: boolean };
 
-start(pack: ContentPack, character: CharacterId, mode: RunMode): StepResult
-step(pack: ContentPack, session: Session, event: Event): StepResult
+start(pack: ContentPack, character: CharacterId, mode: RunMode, opts: RunOptions): StepResult
+step(pack: ContentPack, session: Session, event: Event, opts: RunOptions): StepResult
+type RunOptions = { timersOff: boolean; classroomMode: boolean; contentNotes: boolean };
 type StepResult = { session: Session; request: Request; changes: StateChange[]; toasts: string[]; saveHere: boolean };
 ```
 
@@ -210,7 +223,9 @@ type StepResult = { session: Session; request: Request; changes: StateChange[]; 
 - `resolve` nodes run inside `step` and never reach the shell.
 - Lines arrive already filtered by `when`, with `byCharacter` and `[companion]` substituted.
 - `ResolvedQteSpec` already includes every modifier from TECH_SPEC §8 except the accessibility settings, which belong to the shell.
-- The science try loop (wrong → hint → retry) runs in the UI. The core receives one final `scienceResult` per puzzle, or an `offerRecovery` round-trip for Ellis.
+- **The science try loop lives in the core**, one event per answer or hint, so tries and hints are saved and a reload cannot reset them. Rowan's crossed-out answer, Ellis's "try 2 counts as try 1" and the first-try bonuses are applied here from `characters.ts` and the puzzle data.
+- The `S_EXTRACT` retry ladder (lab boost, then recovery, then fail) is resolved in the core; the shell just receives the next `qte` request.
+- Classroom mode and `autoSucceedQte` are shell settings passed into `start`/`step` as `RunOptions`, because Classroom mode changes which paths are legal.
 
 ## 6. Shell
 
@@ -235,11 +250,11 @@ loop:
 
 ## 7. State and saves
 
-`RunState` is exactly the table in GAME_STATE.md §2a, with the initial values in §10. Sets are stored as sorted arrays.
+`RunState` is exactly the table in GAME_STATE.md §2a (including `qte_mods`), with the initial values in §10. Save records hold the §2b fields and the profile the §2c fields. Sets are stored as sorted arrays.
 
 ```
 IndexedDB "fractured-time"
-  runs     key: slot (1|2|3)      value: { current: SaveRecord, backup?: SaveRecord }
+  runs     key: slot (1|2|3|"san_jacinto")   value: { current: SaveRecord, backup?: SaveRecord }
   profile  key: "profile"         value: Profile
 SaveRecord = { schemaVersion, contentVersion, timestamp, session }
 ```
@@ -261,13 +276,13 @@ No fetch handler falls through to the network for same-origin files once install
 | Layer | Tool | What |
 |---|---|---|
 | Core + content | Vitest | Conditions, effects, clamps, each resolve rule, ending priority, epilogue selection, toasts |
-| Narrative | Vitest + `core/walker.ts` | The 14 validation checks, over every legal path, for 3 characters × 2 modes |
+| Narrative | Vitest + `core/walker.ts` | GAME_STATE §11 checks 1–16 and TECH_SPEC T1–T5, over every legal path, for 3 characters × 2 modes × Classroom on/off |
 | QTE | Vitest, fake clock | Each pattern: success, fail, modifiers, pause, accessibility |
 | Storage | Vitest + fake-indexeddb | Atomic write, backup fallback, migration, export/import |
 | App | Playwright (WebKit, Chromium) | Scripted full run per character, offline install and resume, no off-origin requests |
 | Device | Manual checklist | Controller matrix, performance, standalone mode on the target iPad |
 
-The walker de-duplicates on `(nodeId, RunState, pendingQteMods)` with logs excluded, so the state space stays small even though the number of raw paths is huge.
+The walker de-duplicates on `(nodeId, RunState, interaction)` with logs excluded, so the state space stays small even though the number of raw paths is huge.
 
 ## 10. Debug tools (dev builds only)
 
@@ -282,6 +297,7 @@ A toggleable overlay: current node, full state, jump to node, set a variable, fo
 | Preact for the overlay, Phaser only for the stage | Text, focus and accessibility are far easier in DOM; Phaser does what it is good at |
 | One persistent StageScene | Scenes differ only by data; avoids a Phaser scene per chapter |
 | Toasts generated from state changes | One rule table; they can't drift from the effects |
+| Puzzle tries tracked in the core and saved | A reload must not reset the two-try limit |
 | Stage is 3:2 with paper bands | Matches every painting; no cropping, no re-generation |
 | Portraits and props stay on paper | Fits the field-notes look and avoids cutting out 60 images |
 | Toolchain in Node, cut-outs in Python | Reuses the existing `tools/` Python and keeps the app build to one runtime |

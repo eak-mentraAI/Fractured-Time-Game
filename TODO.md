@@ -19,12 +19,16 @@ Source assets: [spec v0.3](docs/design/Texas_Fractured_Time_Game_Spec_v0.3.docx)
 
 **Resolved (1 Dec 2026, pre-engineering review)**
 - [x] **Script:** first draft written in [docs/script/](docs/script/README.md) (dialogue, chapter cards, archive entries, toasts, tutorial, 12 epilogues, recap).
-- [ ] **Script review:** read the draft, and say yes or no to the 9 story inventions listed in docs/script/README.md. Engineering can use the draft as-is in the meantime.
+- [x] **Script v2 pass:** done. The script now matches rules v2 and applies the judge's plan in [docs/reviews/script_redteam_v2.md](docs/reviews/script_redteam_v2.md).
+- [ ] **Script review:** read the second draft; say yes or no to the 6 story inventions in docs/script/README.md. (Rules changes RC-1 to RC-10 were approved and applied on 1 Dec 2026; the rules doc is now v2.1.) Word budget: trimmed; `python3 tools/script_wordcount.py` estimates about 2,640 story words on a typical path against the 2,900 cap.
 - [x] **Cut-outs:** portraits, props and icons stay on their cream paper and are shown as field-note cards. Only the 9 full-body pictures get background removal in the asset pipeline (reviewed by a person).
 - [x] **Audio and fonts:** the audio system is built and wired to events, but the first build ships silent. Two open-licence fonts are bundled. Sound comes in M3.
 - [x] **Jonah full body (C-01) redone.** The old `c01_jonah_body.png` was a copy of his expression sheet. The new one was generated with his approved expression sheet as the reference.
 
+- [x] **Technical docs written:** [spec](docs/tech/TECH_SPEC.md), [architecture](docs/tech/ARCHITECTURE.md), [implementation plan](docs/tech/IMPLEMENTATION_PLAN.md) and the agent brief in [CLAUDE.md](CLAUDE.md). Where this checklist and the plan differ, the plan wins.
+
 **Still open**
+- [ ] Where to host the game (default: GitHub Pages from this repository).
 - [ ] Target iPad model and iPadOS version; pair the controller and test it in Safari **and** as an installed home-screen app (M0).
 - [ ] Who runs the AI art generation, and which tool (affects reference-image support and image sizes).
 - [ ] Voiceover vs. text-only (assuming text + captions).
@@ -36,7 +40,7 @@ Source assets: [spec v0.3](docs/design/Texas_Fractured_Time_Game_Spec_v0.3.docx)
 - [ ] Vite + TypeScript (strict) + Phaser 3 scaffold, ESLint/Prettier, Vitest
 - [ ] Folder layout per spec §8: `src/content`, `src/core`, `src/systems/input`, `src/systems/qte`, `src/presentation`, `src/storage`, `src/offline`, `tests/`
 - [ ] Lint rule / test that blocks `core/` from importing `phaser` or the DOM
-- [ ] Landscape-first layout with a fixed design resolution (e.g. 2048×1536 / 4:3 iPad), letterboxing, safe-area insets
+- [ ] Landscape-first layout with a fixed 1536×1024 (3:2) stage that matches the paintings, paper-texture bands outside it, safe-area insets
 - [ ] Bundle local fonts: one hand-lettered display face + one highly legible face for timed prompts (no Google Fonts at runtime)
 - [ ] Debug overlay: current node, state values, jump-to-node, set-state (dev builds only)
 

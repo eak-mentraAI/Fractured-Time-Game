@@ -1,14 +1,14 @@
 # 08 · Endings
 
-Rules: GAME_STATE.md §7. Checked in this order, first match wins:
+Rules: GAME_STATE.md §7. `S2_RESOLVE_ENDING` checks in this order, first match wins:
 
-1. **Stranded**: extraction did not succeed
+1. **Stranded**: the escape did not succeed (or you used the compass's last power)
 2. **Paradox**: Time Ripples at 70 or more
 3. **Protector**: your companion was saved
 4. **Observer**: otherwise
 
-Each ending plays: **ending card → what happens → the team → your girl's epilogue → recap**.
-`[companion]` is Jonah, Tomás or Will. T1 and T2 are the two teammates (see README).
+Each ending plays: **ending card → what happens → the team and Dr. Vega → your girl's epilogue → recap**.
+`[companion]` is Jonah, Tomás or Will. T1 and T2 are the two teammates.
 
 ---
 
@@ -20,35 +20,35 @@ Each ending plays: **ending card → what happens → the team → your girl's e
 
 NARRATION: Cold stone under your hands. Field lights. The hum of the lab.
 T1 (happy): She's back! SHE'S BACK!
-T2 (happy): Six months of history in forty minutes of lab time. You look terrible. It's wonderful.
-NARRATION: The skyline of San Antonio glows in the distance. Every tower is where it should be.
-T1 (neutral): History's exactly where you left it. We checked. Twice.
-YOU (neutral): I watched. I remembered. I think that was the job.
+VEGA: Got her. She's home. Somebody call her family. Seven months of history in forty minutes.
+T2 (happy): Did you bring us a souvenir?
+YOU (happy): Rule One. Only memories.
 T2 (neutral): And [companion]?
 [if final_choice = leave] YOU (worried): Other people pulled them out. I ran for the window. I'll always know that.
-[if final_choice = help] YOU (worried): I tried. I couldn't move the cart. Other people pulled them out.
+[if final_choice = help] YOU (worried): I tried. I couldn't do it. Other people pulled them out.
 
 ### Epilogue · Rowan
 🖼 r04_rowan_epilogue
 NARRATION: Rowan fills three notebooks before she sleeps. Faces. Hands. Who spoke and who stayed silent.
-[if goliad_testimony] NARRATION: On the first page she writes the words of a boy in the reeds at Goliad. *Tell someone that soldier let me live.* Now someone knows.
-[else] NARRATION: She keeps thinking about the quiet at Goliad. There was a story there she didn't stop to hear.
-[if courier_trust ≥ 1] NARRATION: And she draws Jonah's shaking hand on the bag strap, so she never forgets what brave looks like.
+[if goliad_testimony] NARRATION: On page one she writes a survivor's words from Goliad: *Tell someone that boy let me live.* Now someone knows.
+[if not goliad_testimony] NARRATION: She keeps thinking about the quiet at Goliad. Was there a story there she didn't stop to hear?
+[if courier_trust ≥ 1] NARRATION: She draws Jonah's shaking hand on the bag strap, so she never forgets him.
 
 ### Epilogue · Morgan
 🖼 m04_morgan_epilogue
 NARRATION: Morgan sits a long while with her hands open in her lap. They are used to carrying someone.
 [if montage_choice = wagon or wounded] NARRATION: She thinks of the river road, and the people who got a little farther because she stopped.
 [if bexar_choice = escort] NARRATION: She thinks of six dark streets in Béxar, and a boy's hand in his mother's.
-[if final_choice = leave] NARRATION: At the last moment she chose the window. She isn't sure yet whether she forgives herself. She thinks she might.
-[if final_choice = help] NARRATION: At the last moment she went back, and wasn't strong enough. Someone else was. She's learning that still counts.
+[if final_choice = leave] NARRATION: At the end she chose the window. She thinks she might forgive herself.
+[if final_choice = help] NARRATION: At the end she went back, and wasn't strong enough. Someone else was. She's learning that still counts.
 
 ### Epilogue · Ellis
 🖼 e04_ellis_epilogue
 NARRATION: Ellis takes the Chrono-Compass apart on the lab bench before anyone can stop her.
-[if bexar_choice = misdirect] NARRATION: She grins, remembering a whole patrol running toward a river for no reason at all.
-[if recovery used] NARRATION: "Okay. New idea." It worked. It usually does.
-NARRATION: She slipped through a whole war without leaving a mark. The one thing she couldn't outsmart was how it felt.
+[if bexar_choice = misdirect] NARRATION: She remembers a whole patrol running toward a river. It worked. She still wishes she hadn't needed to.
+[if S_TRICK ✓] NARRATION: Will Carter guarded her all the way to the scouts. She hopes he tells that story.
+[if final_choice = leave] NARRATION: She got through a whole war without a scratch. Her feelings were harder.
+[if final_choice = help] NARRATION: She had no plan for that cart. She tried anyway. That part she'd keep.
 
 **Recap line:** *You got home, and you kept the past the way it was. A true witness.*
 
@@ -58,88 +58,81 @@ NARRATION: She slipped through a whole war without leaving a mark. The one thing
 🖼 x02_end_protector → p01_research_site · bodies: T1, T2
 
 **Ending card:** THE ONE WHO STAYED A MOMENT
-**Sub-line:** You came home. And somebody is alive because you didn't hurry.
+**Sub-line:** You came home. And somebody is safe because you didn't hurry.
 
-NARRATION: Cold stone under your hands. Field lights. The hum of the lab.
-T1 (happy): She's back! SHE'S BACK!
-T2 (worried): You cut that close. The window was down to four seconds. What were you *doing*?
+NARRATION: For a second, someone is still holding your hand. Then it's T1's.
+T2 (worried): The window was down to four seconds! What were you *doing*?
 YOU (happy): Helping a friend.
-T1 (neutral): History's still in one piece. Whoever it was, the world had room for them.
-NARRATION: Later, T2 finds something in an old county record and brings it to you without a word.
-- [companion = courier] NARRATION: *Jonah Pryor, mail rider, 1820–1894. Carried the post for fifty years. Never lost a letter.*
-- [companion = tomas] NARRATION: *Tomás Treviño, schoolteacher, Béxar County. Remembered for telling his students about "the girl who always knew where to go."*
-- [companion = will] NARRATION: *William Carter, farmer and father of nine. Said he owed his life to a stranger and named a daughter for her.*
+VEGA: History is still in one piece. Whoever it was, the world had room for them. Well done.
+NARRATION: Later, T2 finds an old county record and brings it to you without a word.
+- [companion = courier] NARRATION: *Jonah Pryor, mail rider. Carried the post for fifty years. Never lost a letter.*
+- [companion = tomas] NARRATION: *Tomás Treviño, schoolteacher. He told his students about "the girl who always knew where to go."*
+- [companion = will] NARRATION: *William Carter, farmer. Said he owed his life to a stranger, and named a daughter for her.*
 
 ### Epilogue · Rowan
 🖼 r04_rowan_epilogue
 NARRATION: Rowan was sent to observe. For once, she stepped out from the edge of the crowd.
-[if goliad_testimony] NARRATION: She carried home a survivor's words from Goliad, and one saved life from San Jacinto. Both go in the record.
+[if goliad_testimony] NARRATION: She carried home a survivor's words from Goliad, and one safe friend from San Jacinto. Both go in the record.
 NARRATION: "A good witness," she writes, "notices when it's time to stop only watching."
 
 ### Epilogue · Morgan
 🖼 m04_morgan_epilogue
-NARRATION: Morgan has a bruise on her shoulder the exact shape of a cart rail. She's a little proud of it.
+[if final_choice = help] NARRATION: Morgan has a bruise on her shoulder. She's a little proud of it.
 - [companion = courier] NARRATION: Jonah carried letters for everyone else. Somebody needed to carry him, just once.
 - [companion = tomas] NARRATION: She promised Josefa nothing out loud. She kept the promise anyway.
 - [companion = will] NARRATION: Will kept saying he'd think of something. In the end, she was the something.
-[if montage_choice = wagon or wounded] NARRATION: A wagon, a river, a cart. Wherever people were stuck, Morgan got them moving.
+[if montage_choice = wagon or wounded] NARRATION: A wagon, a river, a friend. Wherever people were stuck, Morgan got them moving.
 
 ### Epilogue · Ellis
 🖼 e04_ellis_epilogue
-NARRATION: Ellis had the whole escape planned to the second. Then she threw the plan away for a person.
-[if S_TRICK succeeded or bexar_choice = misdirect] NARRATION: She tricked a patrol, a sentry and a war. She couldn't trick herself into leaving a friend.
+[if final_choice = help] NARRATION: Ellis had the whole escape planned to the second. Then she threw the plan away for a person.
+[if final_choice = hide] NARRATION: Ellis found a third way: save them *and* go home. It cost power, and somebody saw. She'd still do it.
+[if S_TRICK ✓ or bexar_choice = misdirect] NARRATION: She out-thought a patrol and a captain. She couldn't out-think leaving a friend.
 NARRATION: "Backup plans," she tells the others, "are for things. Not people."
 
 **Recap line:** *You got home, and you saved [companion] on the way. You helped without breaking history.*
 
 ---
 
-## 🌅 STRANDED — "A New Old Life"
-🖼 x03_end_stranded
+## 🌅 STRANDED — "The Window Will Open Again"
+🖼 x03_end_stranded → p01_research_site · bodies: T1, T2
 
-**Ending card:** A NEW OLD LIFE
-**Sub-line:** The window closed. The story didn't.
+**Ending card:** THE WINDOW WILL OPEN AGAIN
+**Sub-line:** The window closed. The rescue didn't stop.
 
-*Opening line by cause:*
-- [final_choice = give_device] NARRATION: The compass never glowed again. You knew it wouldn't. You'd do it again.
-- [device power was 0] NARRATION: The compass never woke. No window ever opened in the oaks.
-- [otherwise] NARRATION: You missed the window by the width of your own fingertips.
+NARRATION: The window flickers shut. But the compass still blinks.
+[if final_choice = give_device] NARRATION: You chose to help instead of escape. You'd choose it again.
+*Where you wait:*
+- [family_trust ≥ 1] NARRATION: The Treviños keep their word. You have a door in Texas. Tomás shows you the good hiding places.
+- [else, companion_saved] NARRATION: [companion]'s family takes you in without one question.
+- [else] NARRATION: A kind family gives you a corner by their fire, and a share of the work.
+NARRATION: Every evening you check the compass. Every evening, the small light blinks back.
 
-NARRATION: Summer comes to a country that is three months old. People are building again.
-*Where you live:*
-- [family_trust ≥ 1] NARRATION: The Treviños keep their word. You have a door in Texas. Tomás shows you all the good hiding places.
-- [else, companion_saved] NARRATION: [companion]'s family takes you in without one question. You saved their own. That's all they need to know.
-- [else] NARRATION: A family from the river road gives you a corner of their cabin and a share of the work.
-NARRATION: You know a great deal about clean water and clean bandages. Out here, that makes you worth your weight in gold.
-NARRATION: And every evening you check the old brass compass. Just in case.
-
-🖼 p01_research_site · bodies: T1, T2 · *(night; a wall covered in notes)*
-NARRATION: Two hundred years away, a lab light is still on.
-T1 (determined): Attempt two hundred and twelve. Again.
-T2 (determined): Again. We don't stop. She wouldn't stop for us.
+🖼 p01_research_site · bodies: T1, T2 *(night; a wall covered in notes)*
+T1 (determined): Signal found. It's faint, but it's her.
+VEGA ✉: This is Dr. Vega. We see your light. Your family knows we're coming for you. Hold on.
+T2 (determined): We don't stop. She wouldn't stop for us.
+**Card:** Dr. Vega and your team are locking on. *To be continued…*
 
 ### Epilogue · Rowan
 🖼 r04_rowan_epilogue
-NARRATION: Rowan keeps a journal that nobody in 1836 can quite explain. It is very, very detailed.
-[if goliad_testimony] NARRATION: The Goliad survivor's words are in it. One day a historian will find them and wonder who wrote them down.
-NARRATION: If she can't carry the record home, she'll leave it where the future can find it.
+NARRATION: While she waits, Rowan keeps a journal nobody in 1836 can quite explain. It is very detailed.
+[if goliad_testimony] NARRATION: The Goliad survivor's words are in it, safe, ready to bring home.
 
 ### Epilogue · Morgan
 🖼 m04_morgan_epilogue
-NARRATION: By autumn, people ride half a day to ask "the young doctor" about a fever or a bad well.
-[if companion_saved] NARRATION: [companion] tells everyone who'll listen exactly how she earned that name.
-NARRATION: Morgan was trained to keep a team safe. Now she has a whole county.
+NARRATION: While she waits, Morgan shows people how to clean water and wrap a cut. Simple things. 1836 things.
+[if companion_saved] NARRATION: [companion] tells everyone who'll listen how she earned their trust.
 
 ### Epilogue · Ellis
 🖼 e04_ellis_epilogue
-NARRATION: Ellis has copper, iron, salt, and all the time in the world. She is building a bigger battery.
-[if final_choice = give_device] NARRATION: She gave away her only way home in one second flat. She has not once called it a mistake.
+NARRATION: While she waits, Ellis stacks copper and iron and salty cloth. A bigger battery means a brighter signal.
+[if final_choice = give_device] NARRATION: She gave up her ride home in one second flat. She has not once called it a mistake.
 NARRATION: "Stranded," she says, "is just a puzzle with a long timer."
 
-**Recap lines (pick by cause):**
-- *You gave your device away to save [companion]. That was your choice, and it was a brave one.*
-- *Your device ran out of power, so the window home never opened.*
-- *You didn't reach the window in time. Your friends in the lab are still trying.*
+**Recap lines:**
+- [final_choice = give_device] *You chose to help instead of escape. Your team is coming for you.*
+- [otherwise] *You didn't reach the window in time. Your team is locking on. To be continued…*
 
 ---
 
@@ -149,54 +142,52 @@ NARRATION: "Stranded," she says, "is just a puzzle with a long timer."
 **Ending card:** NOT QUITE HOME
 **Sub-line:** You made it back. But back to where?
 
-NARRATION: Cold stone under your hands. Field lights. The hum of the lab. You're home!
-NARRATION: Then you look at the skyline. There's a tower you've never seen. The river runs on the wrong side of it.
+NARRATION: Cold stone under your hands. Field lights. The hum of the… Institute?
+NARRATION: There's a tower on the skyline you've never seen. The river runs on the wrong side of it.
 T1 (happy): She's back! Welcome home to the Temporal Archaeology *Institute*!
 YOU (worried): Institute? It's a lab. It's always been a lab.
-T2 (neutral): …Are you feeling all right? It's been the Institute since 1911.
+VEGA: Are you feeling all right? It's been the Institute since 1911.
 NARRATION: T1 is wearing your pendant. She says it's always been hers.
 [if device_exposed] NARRATION: In the hallway hangs an old painting: a girl holding a blue star. The label says *Texas folk legend, 1836.*
 [if knowledge_claim = exposed] NARRATION: On the shelf is a history book you've never heard of: *The Prophet of San Jacinto.*
-[if cover_identity = truth] NARRATION: In a glass case sits a settler's diary, open to one line: *Met a girl who said she came from tomorrow.*
-YOU (worried): I told them too much. I showed them too much. And time noticed.
-T2 (neutral): You keep staring at us. Did something happen back there?
-YOU (neutral): …I'll tell you everything. I think I have to start from the beginning.
+[if cover_identity = truth] NARRATION: In a glass case, a settler's diary lies open: *Met a girl who said she came from tomorrow.*
+YOU (worried): I told them too much. And time noticed.
+VEGA: Sit down. Tell us everything, from the beginning. We'll work out what changed. Together.
 
 ### Epilogue · Rowan
 🖼 r04_rowan_epilogue
-NARRATION: Rowan starts a list titled *Things That Are Different.* By midnight it is four pages long.
-NARRATION: She notices everything. That used to feel like a gift. Tonight it feels like counting cracks.
-NARRATION: But a careful list is where every repair begins.
+NARRATION: Rowan starts a list called *Things That Are Different.* By midnight it is four pages long.
+NARRATION: A careful list is where every repair begins.
 
 ### Epilogue · Morgan
 🖼 m04_morgan_epilogue
-NARRATION: Morgan tried to protect people with the truth. The truth turned out to be the dangerous part.
-[if companion_saved] NARRATION: [companion] lived. She holds on to that. Whatever else changed, that part she'd keep.
+NARRATION: Morgan tried to help by telling the future. Some things weren't hers to tell.
+[if companion_saved] NARRATION: [companion] is safe. Whatever else changed, that part she'd keep.
 NARRATION: "Next time," she says, "I'll help with my hands. Not with what I know."
 
 ### Epilogue · Ellis
 🖼 e04_ellis_epilogue
-NARRATION: Ellis was always the clever one. This time she was too clever, too loudly, in front of too many people.
-NARRATION: She studies the strange new skyline for a long minute. Then she pulls out a notebook.
-NARRATION: "Okay," she says. "New idea."
+NARRATION: Ellis studies the strange new skyline for a long minute. Too many people saw too much of what she knows.
+[if final_choice = hide] NARRATION: The compass blazing in the grove. That was probably the last straw.
+NARRATION: Then she pulls out a notebook. "Okay," she says. "New idea."
 
-**Recap line:** *You got home, but you shared too much about the future. Time noticed. Home isn't quite the home you left.*
+**Recap line:** *You changed too much. Time noticed.*
+**Then list every Time Ripples source from this run**, one line each:
+*🌀 You told the riders the truth. · 🌀 Someone saw the compass glow. · 🌀 You warned Jonah what would happen. · 🌀 You explained germs thirty years early. · 🌀 You led people with the compass map. · 🌀 You told Captain Reed the future. · 🌀 You used the compass in front of [companion].*
 
 ---
 
 ## RECAP SCREEN
 
 **Heading:** YOUR JOURNEY
-**Layout:** ending card · your girl's emblem · "Why this ending?" line · key choices · counts · buttons
-
-**"Why this ending?"** uses the recap line above.
+**Layout:** ending card · your girl's emblem · "Why this ending?" (the recap line) · key choices · 1836 science · counts · buttons
 
 **Key choices** (one line each, built from what you did):
 
 | When | Line |
 |---|---|
-| cover = louisiana | You said you came from Louisiana. |
-| cover = confused | You said you didn't understand what had happened. |
+| cover = traveler | You said you were a traveler. |
+| cover = confused | You didn't know what to say. Will Carter walked you to town. |
 | cover = fled | You ran from the riders. |
 | cover = truth | You told the riders the truth. 🌀 |
 | gonzales = cannon | You helped move the Gonzales cannon. |
@@ -208,22 +199,29 @@ NARRATION: "Okay," she says. "New idea."
 | bexar = misdirect | You sent a whole patrol the wrong way. 🦊 |
 | bexar = supplies | You shared your supplies with the Treviños. |
 | bexar = refuse | You walked away from the Treviños. |
+| letter = listened | You listened to Jonah's letter home. |
 | courier_fate = safe | Jonah rode out of the Alamo with the letter. |
-| courier_fate = injured | Jonah got out of the Alamo, hurt, covering your escape. |
+| courier_fate = injured | Jonah got out of the Alamo with you, hurt. |
 | courier_fate = lost | Jonah stayed at the Alamo. 🕯 |
+| goliad_testimony | You listened to a survivor at Goliad. 🦌 |
 | montage = wagon | You freed a wagon on the Runaway Scrape. |
 | montage = wounded | You cared for the sick and hurt on the river road. |
-| montage = crossing | You led everyone to a safer crossing. 🌀 |
+| montage = crossing (map) | You led everyone to a safer crossing. 🌀 |
+| montage = crossing (Tomás) | You followed Tomás to a ford he knew. |
 | montage = leave | You kept walking on the river road. |
+| road = shared | You shared your food with Lucy and Isaac. |
 | claim = credible | Captain Reed believed you. |
 | claim = doubted | Captain Reed didn't believe you. |
 | claim = exposed | You told Captain Reed what was going to happen. 🌀 |
+| companion picked | You asked [companion] to stay close. |
 | final = help | You went back for [companion]. |
 | final = leave | You ran for the window. |
 | final = hide | You saved [companion], and let them see the device. 🌀 |
-| final = give_device | You gave [companion] your only way home. |
+| final = give_device | You used the compass's last power to save [companion]. |
 
-**Counts:** Archive **x / 9** · Science Notebook **x / 9** · Time Ripples: **Calm / Rippling / Breaking**
+**1836 science:** *You helped with science people already knew in 1836:* then one line per puzzle you got right first try, with a ⭐ (not 🌀 answers, not the tutorial puzzle).
+
+**Counts:** Archive **x / 11** · Science Notebook **x / 9** · Endings found **x / 12**
 
 **Closing line:** *History can't be changed. But you can choose how you witness it.*
-**Buttons:** Play again as someone else · Read your Field Notes · Title screen
+**Buttons:** Replay from San Jacinto · New run

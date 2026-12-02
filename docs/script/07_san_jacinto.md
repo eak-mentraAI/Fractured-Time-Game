@@ -1,126 +1,112 @@
 # 07 · S2 — Eighteen Minutes
 
-Rules: GAME_STATE.md §5, S2. History anchor: the Battle of San Jacinto, April 21, 1836.
+Rules: GAME_STATE.md §5, S2. Order: `entry → BATTLE_CARD → C6_FINAL → S_HELP (A only) → S_EXTRACT (unless Y) → S2_RESOLVE_ENDING`.
+History anchor: the Battle of San Jacinto, April 21, 1836.
 The battle is seen from the treeline, through smoke and distance. No fighting is shown up close.
 
 ### S2_CARD
 **Chapter card:** EIGHTEEN MINUTES
 **Date line:** San Jacinto · April 21, 1836 · Late afternoon
 
-### S2_COMPANION
-🖼 j03_battlefield (before the smoke) · body + portrait of the companion
+### S2_ENTRY
+🖼 j03_battlefield · body + portrait of the companion
 
-*One of three, by the `companion` rule:*
+*Your companion is the one you chose at camp. If you weren't asked: Jonah if he got out of the Alamo; else Tomás if the Treviños trust you; else Will. The game autosaves here ("San Jacinto").*
 
-**Jonah** (`courier_fate` = safe or injured)
-JONAH (neutral): I've a dispatch for the far end of the line, and I'm not riding past that prairie alone.
+**Jonah**
+JONAH (neutral): I have a message for the far end of the line. I'm not walking past that prairie alone.
 [if injured] JONAH (neutral): Leg's still stiff. Don't let me fall off anything.
-JONAH (hopeful): Walk with me as far as the oaks? You're good luck. Strange luck, but good.
 
-**Tomás** (else, `family_trust ≥ 1`)
-TOMÁS (brave): Mamá sent me with water for Papá's company. Look, I have a card in my hat, like Seguín's men!
-YOU (worried): Tomás, you should not be this close.
-TOMÁS (happy): Then walk with me, and I'll be safe. You always know where to go.
+**Tomás**
+TOMÁS (brave): I have water for Papá's company. He's with Seguín's men. My uncle is over there, with the other army.
+YOU (worried): Stay by the wagons with me, Tomás. Not one step closer.
 
-**Will** (otherwise)
-[full game] WILL (nervous): Captain says I'm to guard the supply carts by the oaks. And to keep an eye on you. Both at once.
-[demo] WILL (nervous): Halt! Oh. You're a girl. I'm Will Carter. I'm seventeen. I'm guarding these supply carts.
-WILL (brave): Stay by me. If it starts, I'll… well. I'll think of something.
+**Will**
+WILL (nervous): Captain says I'm to guard the supply carts by the oaks. And keep an eye on you. Both at once.
+WILL (brave): Stay by me. If it starts, I'll think of something.
 
-### S2_BATTLE
+### BATTLE_CARD
 🖼 j03_battlefield · front: f03_smoke
 
-NARRATION: Half past four. The Mexican camp is resting. Nobody there expects an attack this late in the day.
-NARRATION: The Texian line walks out across the prairie, quiet, hidden by a rise in the ground and the tall grass.
-NARRATION: Then two small cannons fire, and nine hundred voices shout at once.
-**Lettered on screen:** "REMEMBER THE ALAMO! REMEMBER GOLIAD!"
-NARRATION: Smoke swallows everything. It is over in about eighteen minutes.
-NARRATION: But the anger did not stop when the battle did. Many soldiers who tried to surrender were not spared.
-NARRATION: Historians don't look away from that part. Neither should a witness.
-NARRATION: General Santa Anna was captured the next day. Texas had won its independence from Mexico.
-TOAST: 📜 Archive: San Jacinto
+NARRATION: The Mexican camp is resting. The Texian line crosses the prairie, hidden by tall grass.
+NARRATION: Two small cannons fire. Nine hundred voices shout, "Remember the Alamo! Remember Goliad!"
+NARRATION: Smoke swallows everything. The battle lasts about eighteen minutes.
+NARRATION: Afterward, Texian soldiers killed many Mexican soldiers who were trying to surrender or escape. Anger made the killing worse.
+NARRATION: A witness should remember that part too.
+NARRATION: Santa Anna was captured the next day. Texas had won the war. Mexico would refuse to accept that for years.
+📜 Archive: San Jacinto
 
-### S2_WINDOW
+### C6_FINAL
 🖼 j04_return_window · body: companion
 
-[if return_window] NARRATION: In the oak grove, the air begins to turn. A ring of blue-white light opens like an eye.
-[if return_window] LAB ✉: WINDOW IS OPEN! We can hold it for ninety seconds! RUN!
-[if not return_window] NARRATION: You reach the oak grove. The compass is dark and cold. No light opens in the trees.
-[if not return_window] YOU (worried): Come on. Please. … Nothing.
+NARRATION: In the oak grove, the air begins to turn. A ring of blue-white light opens like an eye.
+VEGA ✉: The window is open! We can hold it for ninety seconds. Come home!
 
-NARRATION: Behind you, a crash. A runaway supply cart has tipped over at the edge of the trees.
-NARRATION: [companion] is on the ground beside it, coat pinned under the cart. The dry grass around it is starting to burn.
-COMPANION LINE:
-- JONAH (scared): I'm stuck! Go on, go! Don't you dare miss it on my account!
-- TOMÁS (scared): I can't get loose! I can't—! Help!
-- WILL (nervous): I'm all right! I'm— no. No, I'm stuck. I'm really stuck.
+NARRATION: Loose horses and a runaway supply wagon crash through the edge of camp. The wagon tips.
+NARRATION: [companion] is pinned against it as the horses thunder past.
+- JONAH (scared): I'm stuck! Go! Don't you dare miss it on my account!
+- TOMÁS (scared): I can't get out! Help!
+- WILL (nervous): I'm all right! I'm— no. I'm stuck. I'm really stuck.
 
-**▶ CHOICE `C6_FINAL`** "What will you do?"
+**▶ CHOICE `C6_FINAL`** "What will you do?" (timeout → A)
 
-- **A · Help your companion**
-  YOU (determined): I'm not leaving you under a cart. Hold on!
-  → **QTE `S_HELP`**, then `S_EXTRACT` (harder: you've used up time)
-- **A · Shield them** *(Morgan only · 🐴)*
-  YOU (determined): Get behind me. I'll hold the cart. You pull!
-  NARRATION: You plant your boots and take the whole weight of it on your shoulder.
-  → **QTE `S_HELP`** (wider window), then `S_EXTRACT`
-- **B · Leave immediately**
+- **A · Help your companion** *[Risky]*
+  [R] YOU (determined): I saw it tip before anyone. Hold still!
+  [M] YOU (determined): I've got you. Let's go.
+  [E] YOU (determined): New plan: you, out of there, right now.
+  → **S_HELP**
+- **A · Shield them** *[Risky]* *(Morgan only · 🐴)*
+  YOU (determined): Get behind me. I'll hold it. You move!
+  NARRATION: You plant your boots and take the whole weight on your shoulder.
+  → **S_HELP**
+- **B · Leave right now** *[Safe for you]*
   YOU (worried): I'm sorry. I'm so sorry. I can't miss it.
-  NARRATION: You run for the light. Behind you, soldiers are already sprinting toward the cart.
-  → `S_EXTRACT` (easier: you have the most time)
-- **X · Hide them and activate**
-  NARRATION: You tear the coat free and drag [companion] into the grove with you, out of the smoke.
+  NARRATION: You run for the light. Behind you, soldiers are already sprinting to help.
+- **X 🌀 · Hide them and activate** *[Costs power. Someone may see.]*
+  NARRATION: You pull [companion] free and into the grove, out of the way.
   YOU (determined): Stay down. Don't be scared of the light.
-  [if return_window] NARRATION: You raise the compass. It blazes. [companion] sees everything.
-  [if not return_window] NARRATION: You raise the compass. It gives one last weak, blue flicker. [companion] sees it.
+  NARRATION: You raise the compass. It blazes, and dims. [companion] sees everything.
   COMPANION: What… what *are* you?
   YOU (neutral): A friend. From a long way off. Remember me kindly.
   TOAST: 🌀 Time ripples. They saw the device.
-  → `S_EXTRACT`
-- **Y · Give them the device**
-  LAB ✉: The emergency field! One burst! It protects whoever's holding it! But it uses EVERYTHING!
+- **Y · Use the compass's last power to save them** *[You can't go home this way]*
+  VEGA ✉: The safety pulse! It will protect whoever holds it. But it takes everything the cell has.
   NARRATION: You press the compass into [companion]'s hands. Blue light folds around them like a shell.
-  NARRATION: The fire passes over. The cart lifts and rolls away. And the compass goes dark for good.
-  NARRATION: In the grove, the window flickers once, and closes.
-  YOU (neutral): Worth it.
-  → **ending** (no extraction)
+  NARRATION: The horses swerve past. The light shrinks to a tiny, slow blink.
+  NARRATION: In the grove, the window flickers shut.
+  YOU (determined): They'll find another way to reach me. I know they will.
+  → **S2_RESOLVE_ENDING** (no escape scene)
 
-### S2_HELP_QTE
+### S_HELP *(after A)*
 🖼 j03_battlefield · front: f03_smoke
 
 **▶ QTE `S_HELP`**
-**Prompt:** Lift! Tap **left, right, left, right** in rhythm. The fire is coming!
-- ✓ NARRATION: The cart tips. The coat tears free. [companion] scrambles out and you both run.
+**Prompt:** Lift! The horses are coming! Tap **left, right, left, right**!
+- ✓ NARRATION: [companion] scrambles free, and you both run.
   - JONAH (hopeful): You came back. Nobody comes back. You came back!
   - TOMÁS (happy): I knew it! I told Mamá you always come!
   - WILL (relieved): I owe you my life. I've never owed anybody that before.
 - ✗ NARRATION: You can't shift it. Then other hands are there: two soldiers, heaving. They pull [companion] clear.
   NARRATION: Safe. But not because of you, and there's no time left to say goodbye.
 
-### S2_EXTRACT_QTE
+### S_EXTRACT
 🖼 j04_return_window → p02_vortex
 
-*(skipped if the window never opened, or after Y)*
-
-LAB ✉: Sixty seconds! Follow our signal!
+VEGA ✉: Sixty seconds! Follow our signal!
 **▶ QTE `S_EXTRACT`** (2 to 5 stages, by the difficulty rule)
-**Prompts:** ① Through the smoke! ② Over the fallen oak! ③ Hold the compass steady… ④ Match the pulse! ⑤ JUMP!
-*[if intel]* NARRATION: You know this ground. Every safe step of it.
-*[if device_integrity < 40]* NARRATION: The compass sputters in your hand. The window shudders with it.
+**Prompts:** ① Through the smoke! ② Over the fallen oak! ③ Around the marsh! ④ Hold the compass steady… ⑤ JUMP!
+[if intel] NARRATION: You know this ground. Every safe step of it.
+[if device_integrity < 40] NARRATION: The compass sputters in your hand. The window shudders with it.
 
 - ✓ NARRATION: Light. Wind. The sound of a thousand pages turning at once.
-  → **ending**
-- ✗ *(recovery left)* NARRATION: You stumble. The window starts to close—
+- ✗ *(lab boost: Device Power 40 or more, once)* NARRATION: You stumble. The window starts to close—
+  VEGA ✉: Not yet it doesn't. Boosting the signal. Go again, straight at the light!
+  *(retry at the easiest level)*
+- ✗ *(second chance: Ellis, once)* 
   YOU (determined): Okay. New idea.
-  TOAST: 🦊 Second chance!
   *(retry, one step easier)*
-- ✗ *(no recovery)* NARRATION: Your fingers touch the edge of the light. And then it isn't there.
-  NARRATION: Just an oak grove, and smoke, and evening coming on.
-  LAB ✉: …lost the lock… keep trying… we will not stop tr…
-  → **ending**
+- ✗ *(nothing left)* NARRATION: Your fingers touch the edge of the light. Then it isn't there.
+  NARRATION: The window flickers shut. But the compass still blinks.
 
-### S2_NO_WINDOW *(only if the window never opened)*
-*Plays after the choice resolves (A, B or X). Y already has its own lines.*
-NARRATION: You stand in the grove a long time. No light comes.
-NARRATION: The compass sits in your palm like any old piece of brass.
-→ **ending**
+### S2_RESOLVE_ENDING
+*No text. The game works out the ending here (GAME_STATE.md §7), then plays it from 08_endings.md.*

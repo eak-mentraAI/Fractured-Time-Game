@@ -1,84 +1,78 @@
 # 01 · P0 — The Fracture
 
-Rules: GAME_STATE.md §5, P0. If the tutorial was skipped, start at `P0_FALL`.
+Rules: GAME_STATE.md §5, P0. Order: `P0_INTRO → P0_COVER → P0_HIDE (skipped if truth)`.
 
-### P0_FALL
-🖼 p02_vortex · prop card: d02_compass_cracked
+### P0_INTRO
+*The launch plays here so that skipped-tutorial and demo runs see it too.*
+🖼 p01_research_site → p02_vortex
 
-NARRATION: Light. Wind. The sound of a thousand pages turning at once.
-NARRATION: Then cold ground, wet leaves, and birdsong.
+VEGA: Power cell steady. Opening the window in three… two…
+NARRATION: The compass glows blue. Then it glows *too* blue.
+VEGA: The cell is overloading. That's my mistake, not yours. Shutting down—
+NARRATION: The glass cracks. The world tears like paper.
 
-### P0_WAKE
-🖼 p03_woods_riders · front: f04_brush · portrait: YOU
+🖼 p03_woods_riders · front: f04_brush · prop card: d02_compass_cracked
 
 **Card:** Somewhere in Texas · Late September 1835
 
+NARRATION: Cold ground. Wet leaves. Birdsong.
 YOU (worried): Ow. Okay. I'm okay.
-  [R] Oak trees. Morning light. No city sounds at all.
-  [M] Nothing broken. Arms, legs, head. Good.
-  [E] Well. That was not ten minutes of calm watching.
-NARRATION: The Chrono-Compass lies in the grass. Its glass is cracked. Its glow flickers.
-YOU (worried): No, no, no. Don't be broken.
-LAB ✉: …an you hear… cell is cracked… stay hid…
-NARRATION: The message breaks up. Then you hear hoofbeats.
-
-### P0_RIDERS
-🖼 p03_woods_riders
-
-NARRATION: Three riders come through the trees. Farmers, by the look of them, with long rifles.
+  [R] Oak trees. Morning light. Hoofprints in the mud. Fresh ones.
+  [M] Arms, legs, head. Nothing broken. Good.
+  [E] Well. That was not ten calm minutes.
+NARRATION: The Chrono-Compass lies in the grass, cracked and flickering.
+LAB ✉: …can you hear… cell is cracked… stay hid…
+NARRATION: Hoofbeats. Three riders, and a skinny boy on foot.
 RIDER: You there! Girl! Where did you come from?
-NARRATION: The compass is still glowing in your hand. You hide it behind your back.
 
-**▶ CHOICE `P0_COVER`** "Where did you come from?"
+### P0_COVER
+**▶ CHOICE `P0_COVER`** "Where did you come from?" (timeout → B)
 
-- **A · "I'm traveling from Louisiana."**
-  YOU (neutral): Louisiana, sir. I got separated from my family on the road.
-  RIDER: Louisiana! Long walk. Well, you've picked a poor week for it.
+- **A · "I'm traveling. I got separated from my people."**
+  YOU (neutral): I'm traveling, sir. I got separated from my people on the road.
+  RIDER: You picked a poor week for it. Follow this trail east to Gonzales.
 - **B · "I… don't understand."**
-  YOU (worried): I… I don't know. I don't understand what happened.
-  RIDER: Hit your head, did you? Poor thing looks lost as a calf.
+  YOU (worried): I… I don't understand what happened.
+  WILL (nervous): She's lost, Pa. I'll walk her in. Let me water the horses first.
+  NARRATION: The riders go ahead. The boy leads two horses down to the creek.
 - **X · "Run!"**
-  NARRATION: You bolt for the brush.
+  NARRATION: You bolt for the thick brush. You know exactly where you're going to hide.
   RIDER: Hey! Come back! We mean no harm!
-- **Y · "Tell the truth."**
+- **Y 🌀 · "Tell the truth."**
   YOU (determined): I'm from the future. Almost two hundred years from now.
-  NARRATION: The riders stare. One of them laughs. One of them doesn't.
-  RIDER: …Girl's had too much sun.
+  NARRATION: The riders stare. One laughs. One doesn't.
+  RIDER: Girl's had too much sun. Harmless. Leave her be.
+  NARRATION: They don't search you. They ride on, shaking their heads.
   TOAST: 🌀 Time ripples. Someone will remember what you said.
-  **First-time card:** *Time Ripples grow when people in the past learn about the future. Too many ripples, and home won't be the home you left.*
 
-### P0_NEWS
-*(skipped if X · Run)*
-RIDER: We're riding to Gonzales. Soldiers are coming for the town's cannon.
-RIDER: Follow this trail east and you'll reach town by noon. Stay off the river road.
-NARRATION: They ride on. Then the compass sparks, bright as a lantern.
-
-### P0_GLOW
+### P0_HIDE *(skipped if you told the truth)*
 🖼 p04_brush_hide · front: f04_brush
 
-NARRATION: More riders on the trail. If they see that glow, there will be questions you can't answer.
+NARRATION: The compass sparks, bright as a lantern. More riders are coming.
 **▶ QTE `P0_HIDE`**
-**Prompt:** Hide! Follow the arrows to duck into the brush and cover the light.
+**Prompt:** Hide the light! Follow the arrows.
 
-- ✓ NARRATION: You fold both hands over the compass and hold your breath. The riders pass.
-  YOU (neutral): Okay. Nobody saw. Nobody saw.
+- ✓ NARRATION: You fold both hands over the compass and hold your breath. Nobody sees.
 - ✗ NARRATION: Blue light spills through your fingers. A rider turns in his saddle and stares.
   RIDER 2: What in the world was that?
-  NARRATION: He rides on, but he looks back twice.
   TOAST: 🌀 Someone saw the device.
 
 ### P0_LAB
 🖼 p04_brush_hide · prop card: d02_compass_cracked
 
-LAB ✉: Got you! Signal's weak. Are you hurt?
-YOU (neutral): I'm fine. The compass isn't.
-LAB ✉: The power cell cracked. We can't open a window home until you recharge it.
-LAB ✉: And it's stuck. It keeps grabbing onto big moments in history. It will pull you forward.
-YOU (worried): Pull me forward? To when?
-LAB ✉: We don't know yet. Stay hidden. Remember Rule One. We're working on it.
+VEGA ✉: This is Dr. Vega. This is not your fault. We are bringing you home.
+LAB ✉: The power cell cracked. We can't open a window until you recharge it.
+  [lab=M] Are you hurt? Answer that first.
+  [lab=E] On the bright side, I've always wanted to fix something from two hundred years away.
+  [lab=R] Tell us what you see. Everything.
+LAB ✉: And the compass is stuck on big moments in history. It will pull you forward.
+YOU (worried): Forward to when?
+VEGA ✉: We don't know yet. Stay hidden. Remember Rule One.
 YOU (determined): Then I'd better see where I am.
   [R] Gonzales. A cannon. I think I know this story.
-  [M] A town means people. People means I can help someone.
-  [E] A town means supplies. Supplies means I can fix this.
+  [M] A town means people. People I can help.
+  [E] A town means supplies. Supplies mean I can fix this.
+
+[if confused] WILL (nervous): Ready? I'm headed to Gonzales anyway. I'm Will. Will Carter. It's not far.
 
 → **C1_CARD**

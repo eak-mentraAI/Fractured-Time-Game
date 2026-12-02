@@ -1,139 +1,122 @@
 # 03 · C2 — Road to Béxar
 
-Rules: GAME_STATE.md §5, C2. History anchor: the Battle of Béxar, December 5–9, 1835. *Not in the demo.*
+Rules: GAME_STATE.md §5, C2. Order: `entry → C2_FAMILY → C2_STREETS or C2_TRICK → CHEM_INK → exit`.
+History anchor: the Battle of Béxar, December 5–9, 1835. *Not in the demo.*
 
 ### C2_CARD
 **Chapter card:** ROAD TO BÉXAR
 **Date line:** San Antonio de Béxar · December 7, 1835
 
-### C2_ARRIVE
-🖼 b01_bexar_street · portrait: YOU
-
-NARRATION: Cold. Bare trees. Stone and adobe houses with flat roofs, and smoke over all of them.
-YOU (worried): It was October a minute ago.
-LAB ✉: Two months just went by for everyone but you. Try not to mention that.
-NARRATION: The Texian army has been camped outside this town since autumn. Two days ago, they came in.
-NARRATION: Now the fight goes house by house. The Mexican army holds the plazas. Families hold their breath.
-
-[if gonzales_choice = cannon] TEXIAN VOLUNTEER: Hey, I know you! The cannon girl from Gonzales! Keep your head down, friend.
-[if gonzales_choice = cannon] TOAST: 👁 A friendly face. They trust you a little more.
-
-### C2_TOMAS
+### C2_ENTRY
 🖼 b03_night_alley · body: c05_tomas_body
 
-NARRATION: A straw hat pokes around a corner. Under it, a boy of about eleven.
-TOMÁS (brave): Psst. You're not a soldier. Are you lost?
-YOU (neutral): A little. Is it safe here?
-TOMÁS (scared): No. Come inside. Quick, before the patrol comes back.
+TOMÁS (brave): Psst. You're not a soldier. Come inside, quick, before the patrol comes back!
+NARRATION: Cold. Smoke over flat roofs. It was October a minute ago.
+LAB ✉: Two months just passed for everyone but you. Don't mention that.
+[if gonzales_choice = cannon] TEXIAN VOLUNTEER: Hey, the cannon girl from Gonzales! Keep your head down, friend.
 
-### C2_HOME
 🖼 b02_trevino_home · body: c03_josefa_body · portraits: JOSEFA, TOMÁS
-
-JOSEFA (stern): Tomás! I said stay away from the door. … And who is this?
-[if gonzales_choice = approach] JOSEFA (neutral): Wait. I know you. Gonzales, by the river. You spoke to the teniente like he was a person.
+JOSEFA (stern): Tomás! I said stay away from the door. And who is this?
+[if gonzales_choice = approach] JOSEFA (neutral): Wait. The soldiers from Gonzales spoke of a girl who talked kindly with their teniente. That was you?
 [if gonzales_choice = approach] JOSEFA (grateful): Not many did. Sit. You are welcome here.
-[if gonzales_choice = approach] TOAST: Josefa remembers you.
-YOU (neutral): I'm just passing through. Why haven't you left?
-JOSEFA (worried): Left to where? My husband Mateo rides with Captain Seguín, with the Texians.
-JOSEFA (worried): My brother wears the blue coat, with the army. This war runs right through my kitchen.
-TOMÁS (neutral): The Texians are digging through the house next door. Wall by wall. We can hear them.
-JOSEFA (stern): And the patrol walks our street every hour. My sister's house is behind the church. It is safer there.
-JOSEFA (neutral): But it is six streets away. And I have a son.
-  [R] YOU (worried): She keeps one hand on his shoulder. She hasn't let go since I walked in.
+[if gonzales_choice = approach] TOAST: Josefa has heard good things about you.
+JOSEFA (worried): The Texians fight house by house now.
+JOSEFA (worried): My husband Mateo rides with Seguín's Texians. My brother wears the blue coat. This war runs through my kitchen.
+TOMÁS (neutral): The Texians are digging through the wall next door. We can hear them.
+JOSEFA (stern): My sister's house is safer. But it is six streets away, and I have a son.
+  [R] YOU (worried): She hasn't taken her hand off his shoulder. What is she most afraid of?
   [M] YOU (determined): Six streets. I've carried heavier things farther.
-  [E] YOU (neutral): Six streets, one patrol, one hour between rounds. That's a puzzle. I like puzzles.
+  [E] YOU (neutral): Six streets, one patrol, one hour between rounds. That's a puzzle.
 
-**▶ CHOICE `C2_FAMILY`** "What will you do?"
+### C2_FAMILY
+**▶ CHOICE `C2_FAMILY`** "What will you do?" (timeout → X)
 
 - **A · Escort the family**
   YOU (determined): I'll walk you there. All six streets.
+    [R] I'll go first and watch every corner.
+    [M] Hold my hand, Tomás. Nobody gets left.
+    [E] Six streets, one patrol. I've got a plan.
   JOSEFA (grateful): You do not even know us.
-  YOU (neutral): I know enough.
   TOAST: Josefa will remember that.
-- **B · Warn the soldiers**
-  YOU (determined): The fighters next door don't know anyone's in here. I'll tell them.
+- **B · Warn the Texians a family is inside**
   NARRATION: You knock on the wall, three times, and call through the crack.
-  TEXIAN VOICE: A family? In there? … Hold your fire, boys! Go around! Go around!
+  TEXIAN VOICE: A family? In there? Hold your fire, boys! Go around!
   TEXIAN VOICE: How'd you know where we were coming through, girl?
-  TOAST: Josefa will remember that. 👁 So will the Texians.
+  TOAST: Josefa will remember that.
 - **B · Send the patrol the wrong way** *(Ellis only · 🦊)*
-  YOU (happy): Give me two minutes and that patrol will be on the wrong side of town.
-  TOMÁS (happy): How?
-  YOU (neutral): By telling them exactly what they hope to hear.
-  → **QTE `C2_TRICK`**
-- **X · Give supplies and leave** *(needs Field Kit ≥ 1)*
+  YOU (happy): Give me two minutes. That patrol will be on the wrong side of town.
+  TOAST: Josefa will remember that.
+  → **C2_TRICK**
+- **X · Give supplies and leave**
   YOU (neutral): I can't stay. But take this. Salt, clean cloth, a little food.
-  JOSEFA (neutral): Thank you. It is more than most have offered. Go with God.
-  TOAST: 🎒 Field Kit −1 · Josefa will remember that.
+  JOSEFA (neutral): It is more than most have offered. Go with God.
+  TOAST: Josefa will remember that.
 - **Y · Refuse**
-  YOU (worried): I'm sorry. I can't get mixed up in this.
-  JOSEFA (stern): No. Of course not. Nobody can. Tomás, the door.
+  YOU (worried): I'm sorry. If soldiers catch me, I may never get home. I can't risk it.
+  JOSEFA (stern): Of course. Nobody can help. Tomás, the door.
   TOAST: Josefa will remember that.
 
-### C2_STREETS_QTE
+### C2_STREETS
 🖼 b03_night_alley · front: f05_wall_edge
 
-*Lead-in line by choice:*
-- A: NARRATION: Josefa holds Tomás's hand. You go first. Lantern light swings at the far corner.
-- B / X / Y: NARRATION: Now you have to cross the town alone. The patrol's lantern swings at the far corner.
+- A: NARRATION: Josefa holds Tomás's hand. You go first, corner by corner.
+- B / X / Y: NARRATION: Now you have to cross the town alone, corner by corner.
 
 **▶ QTE `C2_STREETS`**
-**Prompt:** Move in the dark. **Freeze** when the lantern swings your way.
-- ✓ A: NARRATION: Six streets. Not one shout. Josefa's sister pulls all three of you through the door.
+**Prompt:** Pick the dark turns! Follow the arrows.
+- ✓ A: NARRATION: Six streets. Not one shout. Josefa's sister pulls all three of you inside.
   ✓ others: NARRATION: You reach the edge of town without a sound.
-- ✗ SOLDIER: ¡Alto! Who goes there?
+- ✗ SOLDIER: ¡Alto! Stop! … Only children. Go home, quickly, before my sergeant sees you.
   NARRATION: You run. Your pocket slams against a wall. The compass cracks a little more.
-  [A only] NARRATION: Tomás trips in the dark. Josefa catches him, but the look she gives you is not a happy one.
-  TOAST: 👁 People are watching you. 🔋 The device is damaged.
+  [A only] NARRATION: Tomás trips in the dark. Josefa catches him and gives you a hard look.
   [A only] TOAST: Josefa will remember that.
 
-**▶ QTE `C2_TRICK`** *(Ellis only)*
-**Prompt:** The sergeant asks which way the rebels ran. Pick your moment, and point!
-- ✓ YOU (neutral): That way, señor! Dozens of them! Toward the river!
-  NARRATION: The whole patrol clatters off toward the river. Josefa and Tomás walk six quiet streets.
-  TOMÁS (happy): You are the best liar I have ever met.
-  YOU (happy): I prefer "strategist."
-- ✗ SERGEANT: The river? We just came from the river. … Who are you, girl?
-  NARRATION: You talk fast and back away faster. The family slips out while he's busy glaring at you.
-  TOAST: 👁 People are watching you.
+### C2_TRICK *(Ellis only)*
+🖼 b03_night_alley
 
-### C2_INK
+**▶ QTE `C2_TRICK`**
+**Prompt:** The sergeant asks which way the rebels ran. Pick your moment, and point!
+- ✓ NARRATION: The whole patrol clatters off toward the river. Josefa and Tomás walk six quiet streets.
+  TOMÁS (happy): You fooled a whole patrol!
+  YOU (neutral): I don't like tricking people. Tonight it kept you safe.
+- ✗ SERGEANT: The river? We just came from the river. Who are you, girl?
+  NARRATION: You back away fast. The family slips out while he's busy glaring at you.
+
+### CHEM_INK
 🖼 b03_night_alley · prop card: d15_invisible_ink · 🧪 flask cue
 
-NARRATION: From the alley you saw something useful: the soldiers have left the north road unguarded.
-NARRATION: Josefa needs to know. A water-carrier boy will take her a note. But the checkpoint reads every note.
+NARRATION: At a checkpoint you overhear it: tonight they search the homes of Seguín's men.
+WATER BOY: I carry notes for a coin. But they read everything, señorita.
 
 **▶ SCIENCE `CHEM_INK`** (text in GAME_STATE.md §5c)
 
-- ✓ NARRATION: The checkpoint soldier turns the page over twice, shrugs, and waves the boy through.
-  NARRATION: That night, by a candle, brown words bloom on the paper: *North road is open.*
+- ✓ NARRATION: The soldier turns the blank page over twice, shrugs, and waves the boy through.
+  NARRATION: Josefa warms the paper on the hearth stones. Brown words appear. She hides Mateo's letters.
+  JOSEFA (grateful): They are searching for strangers too. Inside, quickly. You hide with us tonight.
   TOAST: Josefa will remember that.
-  [Ellis] NARRATION: You even wrote a boring shopping list on top in real ink. The soldier read it and yawned.
-  [Ellis] TOAST: 🦊 👁 Nobody suspects a thing.
-- ✗ *(after second wrong answer)* NARRATION: The soldier reads your note out loud, and laughs, and keeps it.
-  NARRATION: Next time: lemon juice. It dries invisible and turns brown when the paper is warmed.
-  TOAST: 👁 People are watching you.
+  [Ellis, first try] NARRATION: You even wrote a boring shopping list on top in real ink. The soldier yawned.
+- ✗ *(after second wrong answer)* NARRATION: The soldier reads your note, laughs, and keeps it.
+  WATER SELLER: My mother hid letters with lemon juice. Dry, it shows nothing. Warm it, and it turns brown.
+  *(Small print: at home, an adult warms the paper with an iron. Never a flame.)*
 
-### C2_END
+### C2_EXIT
 🖼 b01_bexar_street
 
 **Date line:** December 9, 1835
 
-NARRATION: A white flag goes up over the plaza. The Mexican army agrees to leave Béxar and march south.
-NARRATION: The Texians cheer. Many of them pack up and go home. They think the war is over.
-YOU (worried): It isn't. It's barely begun.
+NARRATION: A white flag goes up over the plaza. The Mexican general asks for terms. Within days his army marches south.
 
 [if family_trust ≥ 1] 🖼 b02_trevino_home
-[if family_trust ≥ 1] JOSEFA (grateful): Listen to me. Wherever you are from, you have a door in Texas now. Ours.
+[if family_trust ≥ 1] JOSEFA (grateful): Wherever you are from, you have a door in Texas now. Ours.
 [if family_trust ≥ 1] TOMÁS (happy): And I'll show you the good hiding places!
 [if family_trust ≥ 1] TOAST: 🏠 The Treviños will shelter you.
-[if family_trust ≤ 0] NARRATION: On your way out of town you pass the Treviño house. The shutters are closed. Nobody waves.
+[if family_trust ≤ 0] NARRATION: You pass the Treviño house on your way out. The shutters are closed. Nobody waves.
+[if family_trust ≥ 1] TOMÁS (neutral): Mamá says the soldiers will come back. Do you think so?
+[if family_trust ≥ 1] YOU (worried): I think your mamá is very smart.
+📜 Archive: The Battle of Béxar
 
-TOAST: 📜 Archive: The Battle of Béxar
-
-### C2_SKIP
-NARRATION: The compass sparks again. Winter deepens around you like someone turning a dial.
-LAB ✉: Here it comes. Next stop is a big one. We're sorry.
+NARRATION: The compass sparks again. Winter deepens.
+VEGA ✉: Next stop is a hard one. I'm sorry.
 YOU (worried): Why are you sorry?
 
-→ **C3_CARD**
+→ **CONTENT_NOTE_C3**

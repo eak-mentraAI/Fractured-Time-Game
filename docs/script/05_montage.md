@@ -1,48 +1,44 @@
 # 05 · M — Spring 1836
 
-Rules: GAME_STATE.md §5, M. Three short parts in date order. *Not in the demo (replaced by bridge cards).*
-
-### M_CARD
-**Chapter card:** SPRING 1836
-**Sub-line:** Three things you need to see
+Rules: GAME_STATE.md §5, M. *Not in the demo (replaced by bridge cards).*
+M3 order: `C4_AID → M3_ROAD → PHYS_LEVER (A only) → C4_WAGON (A only) → C4_CROSSING (unless C4_WAGON ✓ or X) → CHEM_WATER → exit`.
 
 ---
 
 ## M1 · The Declaration (compass echo)
 
-### M1_ECHO
-🖼 n02_declaration_hall · blue "echo" tint over the picture · prop card: n03_declaration_paper
+### M1_DECLARATION
+🖼 n02_declaration_hall · fx: blue "echo" tint · prop card: n03_declaration_paper
 
 **Card:** MEANWHILE · March 2, 1836 · Washington-on-the-Brazos
 **Small print:** *Four days before the Alamo fell. The compass is replaying a recording. You are not there.*
 
-LAB ✉: The compass logged this while you were inside the walls. You should see it.
-NARRATION: An unfinished wooden building. Cloth nailed over the window holes. It is freezing.
-NARRATION: Fifty-nine men sign a paper that says Texas is no longer part of Mexico. It is a new country.
-NARRATION: Two of the signers, José Antonio Navarro and José Francisco Ruiz, were born in Béxar. Texas was their home first.
-NARRATION: The men inside the Alamo never found out. They were still fighting for a country that had just changed its name.
-NARRATION: The same meeting wrote a constitution. It promised freedom, and it also protected slavery. Both things are true.
-  [R] YOU (neutral): Fifty-nine names. I wonder whose names aren't on it.
-  [M] YOU (neutral): Freedom for some. I'll remember that part too.
-  [E] YOU (neutral): They signed it in a room with no windows, in a war they were losing. That takes nerve.
-TOAST: 📜 Archive: The Declaration
+NARRATION: A freezing, unfinished room, with cloth nailed over the window holes. The delegates approve a paper: Texas is a new country.
+NARRATION: Their new constitution also protected slavery. The men inside the Alamo never found out.
+  [R] YOU (neutral): About sixty names. I wonder whose names aren't on it.
+  [M] YOU (neutral): Freedom. I want to know who it was for.
+  [E] YOU (neutral): A freezing room, cloth for windows, a war they were losing. That takes nerve.
+📜 Archive: The Declaration · Slavery in Texas
 
 ---
 
 ## M2 · Goliad
+
+### CONTENT_NOTE_M2 *(content note; shown when content notes are on)*
+**Card:** *This part of history includes war and loss. Nothing graphic is shown.*
+**Buttons:** A · Continue — B · Skip the hardest part
+*Skipping hides only the lines marked `[hard]` below. Choices, puzzles and records all stay.*
 
 ### M2_GOLIAD
 🖼 n04_goliad_chapel
 
 **Date line:** Goliad · March 27, 1836 · Evening
 
-NARRATION: The compass sets you down beside an old stone fort and its chapel. It is quiet. Too quiet.
-NARRATION: About four hundred Texian soldiers surrendered near here after a battle on the open prairie.
-NARRATION: They believed they would be sent home. This morning, on orders from General Santa Anna, most of them were killed.
-NARRATION: Some Mexican officers argued against that order. A woman named Francita Alavez hid prisoners and saved their lives.
-NARRATION: Texans would call her the Angel of Goliad. Cruelty and courage wore the same uniform that day.
-YOU (worried): I'm not going any closer. I've seen enough to remember.
-TOAST: 📜 Archive: Goliad
+NARRATION: An old stone fort and its chapel. It is quiet. Too quiet.
+[hard] NARRATION: Hundreds of Texian prisoners were held here. This morning, on General Santa Anna's orders, most of them were killed.
+[hard] NARRATION: Some Mexicans risked their lives to save prisoners. Francita Alavez hid some of them.
+[hard] NARRATION: On the same day, some people were cruel and some were brave.
+📜 Archive: Goliad
 
 ### M2_SURVIVOR *(Rowan only · 🦌)*
 🖼 n04_goliad_chapel · front: f04_brush
@@ -53,9 +49,9 @@ NARRATION: Wait. In the reeds by the river: a breath. Someone is hiding.
 - **Yes**
   SURVIVOR: Don't shout. Please. I ran when the smoke was thick. I swam the river.
   SURVIVOR: A soldier saw me go. A boy my own age. He looked right at me. And he looked away.
-  SURVIVOR: Tell someone I was here. Tell someone that boy let me live.
+  SURVIVOR: Tell someone that boy let me live.
   YOU (neutral): I'll write it down. Every word.
-  TOAST: 🦌 📜 Archive: A Voice from Goliad
+  🦌 📜 Archive: A Voice from Goliad
 - **No**
   NARRATION: You leave the reeds alone. Whoever it is deserves their hiding place.
 
@@ -63,133 +59,124 @@ NARRATION: Wait. In the reeds by the river: a breath. Someone is hiding.
 
 ## M3 · The Runaway Scrape
 
-### M3_ROAD
+### M3_ARRIVE
 🖼 n05_runaway_road · body: c14_refugee_family
 
-**Date line:** East Texas · Early April 1836
+**Date line:** East Texas · March–April 1836
 
-NARRATION: Rain. Mud to the ankles. A whole country on the road at once, walking east.
-NARRATION: When news of the Alamo and Goliad spread, families grabbed what they could carry and ran from the army.
-NARRATION: Anglo settlers. Tejano families. Enslaved Black people, forced to run with the people who held them.
-NARRATION: Some of them slipped away toward the Mexican army instead, because Mexico had outlawed slavery.
-NARRATION: People called it the Runaway Scrape. Many got sick. Some never reached the other side.
-
-[if courier_fate = safe] 🖼 portrait: JONAH
-[if courier_fate = safe] JONAH (hopeful): Hey! HEY! It's me! I got the letter through! I've been riding messages for the army since.
-[if courier_fate = safe] YOU (happy): Jonah! You made it!
-[if courier_fate = safe] JONAH (neutral): They're camped east of here. I'll look for you there. Don't get stuck in this mud!
-
-### M3_PROBLEM
-🖼 n05_runaway_road
-
-NARRATION: Ahead, the road meets a flooded brown river. And three problems at once.
-NARRATION: A wagon is sunk to its axle in the mud.
-[if shelter_available] NARRATION: You know that wagon. That's Tomás on the seat, and Josefa pulling at the wheel.
+NARRATION: Rain. Mud to the ankles. A whole country on the road at once, walking east, away from the army.
+[if courier_fate = safe] JONAH (hopeful): HEY! It's me! I got the letter through! I ride messages for the army now.
+[if courier_fate = safe] JONAH (neutral): They're camped up on the Brazos. I'll look for you when they move. Don't get stuck!
+NARRATION: Ahead, a flooded brown river. A wagon sunk to its axle. Sick and hurt people under a dripping canvas.
 [if shelter_available] TOMÁS (scared): It's you! Help us! Mamá, it's our friend!
-NARRATION: Beside the road, sick and hurt people lie under a dripping canvas.
-[if courier_fate = injured] NARRATION: One of them wears a tan hat. Jonah. His leg is bound and he's gray in the face.
-NARRATION: And at the river, everyone is fighting over one rope and one crossing.
+[if courier_fate = injured] NARRATION: One of the people under the canvas wears a tan hat. Jonah. He's hurt, and very tired.
 
-**▶ CHOICE `C4_AID`** "Who do you help?"
+### C4_AID
+**▶ CHOICE `C4_AID`** "Who do you help?" (timeout → B)
 
 - **A · Free the stuck wagon**
   YOU (determined): That wagon isn't moving without help. Let's go.
-  → `PHYS_LEVER` → `C4_WAGON` → `C4_CROSSING`
 - **A · Lift the wheel yourself** *(Morgan only · 🐴)*
-  YOU (determined): Everybody off the wagon. I'll take the wheel. I've got it.
+  YOU (determined): Everybody off the wagon. I'll take the wheel.
   [if shelter_available] JOSEFA (worried): It is too heavy for one girl!
   YOU (happy): Good thing I'm not just any girl.
-  → `PHYS_LEVER` → `C4_WAGON` → `C4_CROSSING`
 - **B · Help the wounded**
   YOU (determined): Who's looking after these people? … Then I am.
-  NARRATION: Clean cloth. Salt water. A dry blanket moved under the canvas. Small things, done carefully.
-  [if supplies ≥ 1] TOAST: 🎒 Field Kit −1
-  TOAST: 👁 They trust you a little more.
+    [R] Who's hurt worst? Tell me, and I'll start there.
+  NARRATION: Clean cloth. Salt water. A dry blanket. Small things, done carefully.
   [if courier_fate = injured] JONAH (hopeful): I knew you'd turn up. You always turn up.
-  [if courier_fate = injured] YOU (neutral): Hold still. This leg needs a clean wrap.
   [if courier_fate = injured] TOAST: Jonah will remember that.
-  → `C4_CROSSING`
-- **X · Find another crossing**
-  NARRATION: You step behind a tree and wake the compass. Its map glows: a shallow ford, half a mile north.
+- **X 🌀 · Find another crossing (use the device's map)** *(shown unless the Treviños shelter you)*
+  NARRATION: Behind a tree, you wake the compass. Its map glows: a shallow ford, half a mile north.
   YOU (neutral): Everyone! This way! There's a better place to cross!
-  NARRATION: They follow you. Nobody asks how you knew. Yet.
-  NARRATION: At the ford the water is only knee deep. Every wagon and every family gets across.
+  NARRATION: They follow you. Nobody asks how you knew. Yet. Every family gets across.
   TOAST: 🌀 Time ripples. You led them with knowledge from the future.
-  → `M3_WATER`
+- **X · Follow Tomás to a ford he knows** *(shown if the Treviños shelter you)*
+  TOMÁS (brave): My uncle showed me a shallow place! I can take everyone!
+  YOU (happy): Lead on. I'll bring up the back.
+  NARRATION: Tomás walks at the front like a small general. Every family gets across.
 - **Y · Continue on**
-  YOU (worried): I can't fix this. I have to get to the army camp.
+  YOU (worried): The compass is almost dead. If I stop, I might never get home.
   [if shelter_available] NARRATION: Tomás watches you walk past. He doesn't call out again.
   [if shelter_available] TOAST: Josefa will remember that.
-  → `C4_CROSSING`
 
-### M3_LEVER *(only after A)*
+### M3_ROAD
+🖼 n05_runaway_road · body: c15_lucy_isaac
+
+NARRATION: A woman and a boy walk the other way. West, against the whole crowd.
+LUCY: I'm Lucy. This is my son, Isaac. Everybody's running from that army. We're walking toward it.
+LUCY: Mexico's army says anyone who reaches them is free. So we're going to them.
+ISAAC: We walk at night. Mama planned the whole way.
+
+**▶ CHOICE `M3_ROAD`** (timeout → B)
+
+- **A · Share food from your kit**
+  LUCY: Thank you. We'll remember the girl who shared.
+- **B · Wish them a safe journey**
+  YOU (neutral): Safe road to you both.
+  LUCY: And to you.
+  NARRATION: Isaac waves until the rain hides him.
+
+📜 *Read more in your Archive: Slavery in Texas*
+
+### PHYS_LEVER *(only after A)*
 🖼 n06_stuck_wagon · ⚙️ lever cue
 
-NARRATION: The wheel is buried deep. Four people heaving on it have moved it exactly nowhere.
+NARRATION: Four people heaving on the wheel have moved it exactly nowhere.
 
 **▶ SCIENCE `PHYS_LEVER`** (text in GAME_STATE.md §5c)
 
 - ✓ NARRATION: A fence pole, a flat rock, and one good idea. The axle creaks upward.
-  [Morgan] NARRATION: With your weight on the long end of the pole, it rises like it weighs nothing.
-  [Morgan] TOAST: 🐴 Extra time on the wagon.
-- ✗ *(after second wrong answer)* NARRATION: A long pole over a rock would do it: a lever. For now, you'll have to do it the hard way.
+- ✗ *(after second wrong answer)* WAGON DRIVER: A long pole over a rock would do it. No time now. We do it the hard way.
 
-### M3_WAGON_QTE
+### C4_WAGON *(only after A)*
 🖼 n06_stuck_wagon
 
 **▶ QTE `C4_WAGON`**
-**Prompt:** Heave! Tap **left, right, left, right** in rhythm to free the wheel.
-- ✓ NARRATION: With a great sucking sound, the mud lets go. The wagon rolls.
+**Prompt:** Heave! Tap **left, right, left, right** to free the wheel.
+- ✓ NARRATION: The mud lets go with a great sucking sound. The wagon rolls straight on across the shallows, and you ride with it.
   [if shelter_available] JOSEFA (grateful): Twice now. Twice you have come when we needed someone.
   [if shelter_available] TOAST: Josefa will remember that.
-  [if not shelter_available] WAGON DRIVER: Bless you, girl. Here, take some of this. We'd have lost it all anyway.
-  TOAST: 🎒 Field Kit +1 · 👁 They trust you a little more.
-- ✗ NARRATION: The wheel drops back. A crate slides off and bursts open in the mud.
-  TOAST: 🎒 Field Kit −1
+  [if not shelter_available] WAGON DRIVER: Bless you, girl. Take some of this. We'd have lost it all anyway.
+  → **CHEM_WATER**
+- ✗ NARRATION: The wheel drops back. A crate bursts open in the mud. It takes six more people and most of an hour.
   [not Morgan's option] NARRATION: You land on your side. On the compass.
-  [not Morgan's option] TOAST: 🔋 The device is damaged.
-  NARRATION: It takes six more people and most of an hour, but the wagon comes free in the end.
+  → **C4_CROSSING**
 
-### M3_CROSSING_QTE
+### C4_CROSSING *(skipped after a freed wagon or a ford)*
 🖼 n07_river_crossing
 
-NARRATION: The river is fast and brown and cold. One rope. One chance to keep your feet.
+NARRATION: The river is fast and brown. One rope stretches across it, and everyone is waiting their turn.
 **▶ QTE `C4_CROSSING`**
-**Prompt:** Hold the rope! Tap **left, right** in rhythm. Don't let go!
-- ✓ NARRATION: Step. Pull. Step. Pull. Then gravel under your boots, and the far bank.
-- ✗ NARRATION: The current takes your legs. You go under, come up coughing, and drag yourself out downstream.
+**Prompt:** Hold the rope. Step when the current eases! Five steps.
+- ✓ NARRATION: Step. Pull. Step. Then gravel under your boots. A family on the bank shares their bread with you.
+- ✗ NARRATION: The current knocks your feet out. You hold the rope and pull yourself to the bank, dripping.
   NARRATION: Your bag is lighter. The compass is full of river.
-  TOAST: 🎒 Field Kit −1 · 🔋 The device is badly damaged.
 
-### M3_WATER
+### CHEM_WATER
 🖼 n07_river_crossing · prop card: d14_water_filter · 🧪 flask cue
 
-NARRATION: On the far bank, families fill their cups straight from the muddy river.
-MOTHER: It's all there is. My little one's been sick since Tuesday.
+MOTHER: Muddy river water is all there is. My little one's been sick since Tuesday.
 
 **▶ SCIENCE `CHEM_WATER`** (text in GAME_STATE.md §5c)
 
 - ✓ NARRATION: Settle. Filter. Boil. By nightfall a dozen families are doing it your way.
-  TOAST: 👁 They trust you a little more.
   [if shelter_available] JOSEFA (grateful): Tomás will drink this. Thank you.
   [if shelter_available] TOAST: Josefa will remember that.
-  [Morgan] NARRATION: A grandmother presses a warm corn cake into your hands and won't take no.
-  [Morgan] TOAST: 🐴 🎒 Field Kit +1
-- ✗ *(after second wrong answer)* NARRATION: A child near you gets worse in the night. You use your own clean cloth and salt to help.
-  NARRATION: Next time: let it settle, pour it through sand and charcoal, and boil it.
-  TOAST: 🎒 Field Kit −1
+  [Morgan, first try] NARRATION: A grandmother presses a warm corn cake into your hands and won't take no.
+- ✗ *(after second wrong answer)* NARRATION: Families keep drinking the muddy water. You share your clean cloth and salt where you can.
+  GRANDMOTHER: Let it settle. Sand and charcoal. Then boil. That is how my mother did it.
 
-### M3_END
+### M3_EXIT
 🖼 n05_runaway_road
 
-NARRATION: East, always east. Behind you, the army of Santa Anna. Ahead, somewhere, the army of Sam Houston.
-  [R] YOU (neutral): I've been counting faces. I want to remember that they were people, not a line in a book.
-  [M] YOU (neutral): Every one of them got a little farther today. That has to count for something.
-  [E] YOU (neutral): Everyone's running. Sooner or later, somebody has to turn around.
-TOAST: 📜 Archive: The Runaway Scrape
+NARRATION: East, always east. Somewhere behind you, both armies. Nobody knows which way Houston will turn.
+  [R] YOU (neutral): I've been counting faces. They're people. Not a line in a book.
+  [M] YOU (neutral): Every one of them got a little farther today.
+  [E] YOU (neutral): Everyone's running. Sooner or later, somebody turns around.
+📜 Archive: The Runaway Scrape
 
-### M3_SKIP
 NARRATION: The compass sparks, weaker than before. The rain stops. The road dries.
-LAB ✉: Last jump. We think. You're low on power. Find a way to recharge and we can bring you home.
+VEGA ✉: One more jump, we think. You're low on power. Recharge it, and we can bring you home.
 
 → **S1_CARD**
