@@ -311,11 +311,13 @@ If `return_window=false` → `extraction_result=fail`.
 
 **How a science puzzle works** (interaction kind `science_puzzle`, with a `discipline` of `chemistry`, `biology` or `physics`)
 - A short illustrated problem with three answers on A / B / X. **No timer.** It's a thinking puzzle, not a reflex test.
-- After answering, a **Science Notebook card** explains the real chemistry in 2–3 sentences written for middle schoolers. It's labeled **Known in 1836** or **Not discovered until [year]**.
-- A wrong answer is a fail edge (the story continues) and **still unlocks the note**, so the player always learns the science.
+- After answering, a **Science Notebook card** explains the real science in plain words. It's labeled **Known in 1836** or **Not discovered until [year]**.
+- **Two tries:** a first wrong answer shows a friendly "here's why" line plus Hint 1, then lets the player try again. Only a **second** wrong answer takes the ✗ effect. Then the right answer is shown and explained, and the story continues.
+- Either way the note **unlocks**, so the player always learns the science.
+- The exact words players see are in **§5c**. The tables below are the designer view.
 - **🧪 Science cue:** whenever a science puzzle is available, a glowing icon appears at the edge of the screen: a **flask** for chemistry (U-09), a **leaf under a hand lens** for biology (U-10), a **lever** for physics (U-11). Pressing INTERACT (or tapping the icon) opens the puzzle. The girls never carry visible gear, so the icon is how players learn "science can help here."
 - Specialty bonuses are in §3.
-- **Safety rule:** the game explains concepts and safe practice. It never gives step-by-step recipes for anything dangerous (gunpowder is only discussed as "fuel + oxidizer + heat", never mixed or made). Wrong answers that would be unsafe get a clear "never do this" note.
+- **Safety rule:** the game explains concepts and safe practice. It never gives step-by-step recipes for anything dangerous (gunpowder is only discussed through the fire triangle: fuel, air and heat; it's never mixed or made). Wrong answers that would be unsafe get a clear "never do this" note.
 
 | ID | Where | Problem | Answers (✓ = correct) | ✓ effect | ✗ effect | Science note |
 |---|---|---|---|---|---|---|
@@ -334,7 +336,7 @@ If `return_window=false` → `extraction_result=fail`.
 | `PHYS_LEVER` | Montage, Runaway Scrape, if you chose **A** (free the wagon) | The wheel is too heavy to lift. | A: wedge a long pole under the axle over a rock and push down on the far end ✓ (lever and fulcrum) · B: push harder on the wheel itself ✗ · X: pull from the front with the oxen and everyone at once ✗ (sinks deeper) | C4_WAGON window +1 s; **Morgan:** +2 s instead | none | `simple_machines`: a long lever lets a small push lift a heavy load. *Known in 1836* (Archimedes!). |
 | `BIO_BIRDS` | S1 recon, before S_RECON | Where are the hidden sentries? | A: watch where the birds stop singing and fly away ✓ · B: listen for snoring ✗ · X: walk straight in to check ✗ | S_RECON window +2 s; **Rowan:** also intel=true even if the QTE fails | none | `animal_behavior`: birds go quiet and flee when people are near, which gives hidden people away. *Known in 1836.* |
 
-Ellis's recovery (§3) can be spent to retry any failed science puzzle once.
+Ellis's recovery (§3) gives her a third try on any science puzzle.
 
 ### Demo — bridge and snapshot
 
@@ -353,6 +355,162 @@ In demo mode, after C3 the player sees three short bridge cards: "Béxar, Dec 18
 | `historical_records` | += `bexar`, `declaration`, `goliad`, `runaway_scrape` | Bridge cards count as witnessed |
 
 Result: the companion can only be `courier` (if Jonah left) or `will` (met for the first time in S2). **Never Tomás**, because the player never met him. No scene in the demo refers to Béxar, the Scrape or the camp, except through the bridge cards.
+
+## 5c. Science moments: what the player sees (middle-school ready)
+
+### Accessibility rules (every science moment)
+
+| Rule | What it means |
+|---|---|
+| **Reading level: grades 5–6** | Sentences of 15 words or fewer. Question ≤ 25 words, each answer ≤ 15 words, notebook card ≤ 50 words. Everyday words, no jargon. |
+| **One science word per moment** | Shown in **bold** with a plain definition. All 9 words collect in a **Glossary** page in the Science Notebook. |
+| **Figure it out, don't memorize** | The right answer can be worked out from the picture on screen plus the hints. No trivia that has to be known in advance. |
+| **Picture first** | Each puzzle opens on a picture of the problem (chemistry props D-11 to D-17, or the scene). Each answer has a small icon as well as words. |
+| **Hints from the lab** | A **Hint** button shows "Message from the lab" from the two teammates back in the present. There are 2 hints per puzzle. Hints are free: no penalty, no score. |
+| **Two tries** | First wrong answer: a kind "here's why" line, then Hint 1, then try again. Second wrong answer: the story continues on the ✗ path and the right answer is explained. (Ellis gets a third try.) |
+| **Read to me** | 🔊 button on every question, answer, hint and card (built-in iPad speech, works offline). Captions always on. |
+| **Safety first** | Unsafe answers always get a red **⚠️ Never do this** line. The game never gives recipes for anything dangerous. |
+| **Try it with an adult** | Safe experiments get a small box with an at-home version kids can do with a grown-up. |
+| **No time pressure** | Science moments are never timed, whatever the timer setting. |
+
+### The nine science moments
+
+Each block has the exact player text. ✓ = correct, ✗ = wrong (with the "here's why" line), 🌀 = correct but raises Time Ripples.
+
+---
+
+#### 🧪 CHEM_INDICATOR · Acid or Base? *(tutorial, in the lab)*
+**Question:** One of these jars holds an acid. How can you find it safely?
+- **A ✓** Add a few drops of purple cabbage juice. Look for pink.
+- **B ✗** Taste each one. → ⚠️ **Never taste lab chemicals!**
+- **X ✗** Sniff each jar up close. → ⚠️ **Never sniff chemicals up close.**
+
+**Hint 1:** Some plant juices change color when they touch an acid.
+**Hint 2:** Purple cabbage juice turns pink in acids.
+
+**Notebook card:** **Indicator**: something that changes color to show acids and bases. Cabbage juice turns pink in acids, like vinegar. It turns green in bases, like baking soda water. ✔ *Known in 1836*
+
+**Try it with an adult:** Boil chopped purple cabbage and save the juice. Add it to vinegar, then to baking soda water. Watch the colors!
+
+---
+
+#### 🧪 CHEM_POWDER · Wet Powder *(Gonzales)*
+**Question:** The gunpowder got soaked crossing the river. Now it won't burn. What should the settlers do?
+- **A ✓** Spread it out thin to dry in the sun, far from any fire.
+- **B ✗** Dry it next to the campfire. → ⚠️ **Never! Powder near fire can explode.**
+- **X ✗** Pour dry powder on top. → The wet powder underneath still won't burn.
+
+**Hint 1:** Fire needs three things. Water is blocking one of them.
+**Hint 2:** What dries things safely, without a flame?
+
+**Notebook card:** **Fire triangle**: fire needs fuel, air and heat. Take one away and the fire stops. Water cools things down and blocks the air, so wet powder can't burn. ✔ *Known in 1836*
+
+---
+
+#### 🧪 CHEM_INK · Secret Message *(Béxar)*
+**Question:** You need to warn Josefa. Soldiers read every note. How do you hide your message?
+- **A ✓** Write it in lemon juice. Josefa can warm the paper to read it.
+- **B ✗** Write it in plain water. → Water dries and leaves nothing to read.
+- **X ✗** Write it in ink, but very small. → The soldiers can still read it.
+
+**Hint 1:** Some juices are invisible when dry, but change when they get hot.
+**Hint 2:** Think of a sour fruit.
+
+**Notebook card:** **Chemical change**: when a substance turns into something new. Dry lemon juice is invisible. Heat changes it and turns it brown before the paper browns. That's invisible ink! ✔ *Known in 1836*
+
+**Try it with an adult:** Write with lemon juice and a cotton swab. Let it dry. An adult warms the paper with a hair dryer or a warm iron.
+
+---
+
+#### 🧪 CHEM_WOUNDS · Clean Bandages *(the Alamo)*
+**Question:** The doctor has hurt men to help, but only dirty cloths. What do you suggest?
+- **A ✓** Boil the cloths and the water first.
+- **B 🌀** Explain germs and bacteria to the doctor. → True, but nobody in 1836 knew about germs yet. *Time ripples…*
+- **X ✗** Pack the cut with gunpowder. → That was an old folk remedy. It doesn't help.
+
+**Hint 1:** What does very hot water do to dirty things?
+**Hint 2:** You can help without sharing ideas from the future.
+
+**Notebook card:** **Germs**: tiny living things, too small to see, that can make cuts infected. Boiling kills them. In 1836 people knew boiling made things cleaner. Scientists didn't prove germs cause infections until the 1860s. ✔ *Boiling: known in 1836* · ✖ *Germs: not discovered until the 1860s*
+
+---
+
+#### 🧪 CHEM_WATER · Muddy Water *(Runaway Scrape)*
+**Question:** Families are drinking muddy river water, and kids are getting sick. How can you make it safe?
+- **A ✓** Let the mud settle. Pour it through sand and charcoal. Then boil it.
+- **B ✗** Strain it through a cloth. → That removes mud, but not the germs.
+- **X ✗** Add a pinch of gunpowder. → ⚠️ **Never! That makes it worse.**
+
+**Hint 1:** Mud and germs are two different problems. You need to fix both.
+**Hint 2:** One step traps the dirt. Another step kills the germs.
+
+**Notebook card:** **Filter**: something that lets water through but traps dirt. Sand and gravel trap mud. Charcoal grabs smells and some chemicals. Boiling kills germs. ✔ *Known in 1836*
+
+**Try it with an adult:** Layer gravel, sand and charcoal in a cut plastic bottle. Pour muddy water through and see it come out clearer. ⚠️ Don't drink it!
+
+---
+
+#### 🧪 CHEM_BATTERY · Make Electricity *(Houston's camp)*
+**Question:** The Chrono-Compass is running out of power. How can you make electricity in 1836?
+- **A ✓** Stack copper coins and iron washers, with salty wet cloth between them.
+- **B ✗** Rub it with a wool blanket. → That only makes a tiny spark of static.
+- **X ✗** Leave it out in the sun. → It doesn't have solar panels!
+
+**Hint 1:** Two different metals plus salt water can make electricity.
+**Hint 2:** Look at the coins and washers in your field kit.
+
+**Notebook card:** **Battery**: something that turns chemical energy into electricity. Two different metals in salt water react and push electricity through a wire. Alessandro Volta built the first battery this way in 1800. ✔ *Known in 1836*
+
+**Try it with an adult:** Push a copper coin and a zinc nail into each of 3 lemons. Link the lemons in a chain with wires to light a small LED. (One lemon isn't quite enough!)
+
+---
+
+#### ⚙️ PHYS_SOUND · Flash, Then Boom *(the Alamo)*
+**Question:** You see a cannon flash, then hear the boom later. When is it safe to sneak out?
+- **A ✓** Count the seconds from flash to boom. Go when the guns are far away.
+- **B ✗** Run the moment you see a flash. → The flash doesn't tell you how close it is.
+- **X ✗** Wait for total silence. → During a siege, silence never comes.
+
+**Hint 1:** Light travels much faster than sound.
+**Hint 2:** More seconds between flash and boom means farther away.
+
+**Notebook card:** **Speed of sound**: sound travels about 1 mile every 5 seconds. Light reaches you almost instantly. Count the seconds and divide by 5 to get the miles. It works for thunder too! ✔ *Known in 1836*
+
+**Try it with an adult:** In the next thunderstorm, safely indoors, count from lightning to thunder. Divide by 5.
+
+---
+
+#### ⚙️ PHYS_LEVER · Stuck Wagon *(Runaway Scrape)*
+**Question:** The wagon wheel is stuck deep in mud. It's too heavy to lift. What do you do?
+- **A ✓** Push a long pole under the axle, over a rock, and press down.
+- **B ✗** Push harder on the wheel. → It's still too heavy.
+- **X ✗** Have everyone pull from the front. → The wheel just sinks deeper.
+
+**Hint 1:** A long pole and a rock can make you stronger.
+**Hint 2:** Think of a seesaw.
+
+**Notebook card:** **Lever**: a bar that turns on a point called a **fulcrum**. A long lever lets a small push lift something heavy. A seesaw is a lever! ✔ *Known in 1836, and in ancient Greece*
+
+**Try it with an adult:** Put a ruler over a pencil and stack books on one end. Push the other end. Move the pencil and try again.
+
+---
+
+#### 🌿 BIO_BIRDS · Hidden Sentries *(near San Jacinto)*
+**Question:** Guards are hiding in the trees. How can you find them without being seen?
+- **A ✓** Watch where the birds stop singing and fly away.
+- **B ✗** Listen for snoring. → Guards on duty stay awake.
+- **X ✗** Walk in and look. → They would see you first!
+
+**Hint 1:** Animals notice people before we do.
+**Hint 2:** Listen to the birds.
+
+**Notebook card:** **Animal behavior**: how animals act. Birds go quiet and fly away when people come near. Scientists and trackers use clues like this to find animals, and people! ✔ *Known in 1836*
+
+**Try it with an adult:** Sit still outside for five minutes and listen. Then walk around. Do the birds change?
+
+---
+
+**Teacher check:** before release, a science teacher should confirm each card's accuracy and wording, and map each moment to the class's standards (for example, Texas middle-school TEKS on physical vs. chemical changes, mixtures, energy and waves).
 
 ## 6. Read / write matrix (the at-a-glance view)
 
@@ -490,3 +648,4 @@ Run on every build against the real content data. **Reachability is proved by pl
 7. The full path and the demo path both complete for every character, within the time budget.
 8. The story graph (`.dot` / `.svg`) is generated from the same data and attached to the build.
 9. Every full run hits at least 5 chemistry puzzles plus at least 1 biology and 1 physics moment (the demo: at least 3 chemistry and 1 physics), and every puzzle has a Science Notebook note with a "Known in 1836?" label.
+10. **Readability check** on all science text (§5c limits): word counts per question, answer and card, sentences of 15 words or fewer, and a Flesch-Kincaid grade of 6 or lower. Every unsafe wrong answer carries a ⚠️ line.

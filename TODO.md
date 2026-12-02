@@ -109,6 +109,7 @@ Follow the v0.3 flow: Title → Select → Tutorial → Fracture → Gonzales �
 - [ ] **C6 Eighteen Minutes, Apr 21 1836:** companion choice (help / leave / hide & activate / give device); multi-stage extraction QTE
 - [ ] **Endings:** Observer / Protector / Stranded / Paradox illustrated cards + 12 character epilogue lines
 - [ ] **Science puzzles** (critical requirement): 6 chemistry + 3 biology/physics, per GAME_STATE.md §5b, each with a Science Notebook card labeled "Known in 1836?"; science cue icons (flask / leaf / lever)
+- [ ] Science moments use the exact player text, hints and accessibility rules in GAME_STATE.md §5c (grade 5–6 reading level, 2 tries, lab hints, read-aloud, "Try it with an adult")
 - [ ] Science teacher review of every Science Notebook card (accuracy, grade level, safety wording)
 - [ ] Delayed callbacks: saved courier or helped family reappears later (at least 2)
 - [ ] Each character: ≥2 visibly different dialogue/interaction moments (acceptance gate #3)
